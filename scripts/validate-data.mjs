@@ -58,6 +58,43 @@ const walk = (v, p) => { if (typeof v === "string") { if (/[–—]/.test(v)) er
 walk(D, "");
 
 for (const sc of scopes) { const newest = (D.news || []).filter(e => e.scope === sc).map(e => e.date).sort().pop(); const age = newest ? Math.round((Date.parse(D.meta.updated) - Date.parse(newest)) / 864e5) : null; if (age === null) warn.push(`no ${sc} news at all`); else if (age > 30) warn.push(`${sc} news is ${age} days old`); }
+
+// Live tracking config (read by the app and by scripts/track.mjs)
+const T = D.tracking;
+if (!T) err("tracking block is missing (see HANDOFF-MUSE.md, Live tracker)");
+else {
+  if (!isUrl(T.history)) err("tracking.history must be the raw URL of flights.json on the tracker branch");
+  if (!str(T.callsign)) err("tracking.callsign is required, for example FVJ");
+  const regs = new Set();
+  (T.watch || []).forEach((w, i) => { if (!/^5N-[A-Z0-9]{3}$/.test(w.reg || "")) err(`tracking.watch[${i}].reg must look like 5N-CFZ`); if (regs.has(w.reg)) err(`tracking.watch has ${w.reg} twice`); regs.add(w.reg); if (!str(w.type)) err(`tracking.watch[${i}] needs a type code such as B738 or CRJ9`); });
+  if (!(T.areas || []).length || !T.areas.every(a => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite))) err("tracking.areas must be a list of [lat, lon, radius in nautical miles], radius up to 250");
+  else if (T.areas.some(a => a[2] > 250)) err("tracking.areas radius cannot exceed 250 nautical miles");
+  const codes = new Set();
+  (T.airports || []).forEach((a, i) => { if (!/^[A-Z]{3}$/.test(a.c || "") || !str(a.n) || !Number.isFinite(a.lat) || !Number.isFinite(a.lon)) err(`tracking.airports[${i}] needs c (3 letters), n, lat, lon`); codes.add(a.c); });
+  (T.hubs || []).forEach(h => { if (!codes.has(h)) err(`tracking.hubs ${h} is not in tracking.airports`); });
+}
+
+// Crash Course quiz (optional): keys must be real section ids, shapes must be right
+try {
+  const cctx = { window: {} };
+  vm.runInNewContext(readFileSync(join(dirname(file), "course.js"), "utf8"), cctx);
+  const ids = new Set(cctx.window.DROVJ_COURSE.parts.flatMap(p => p.sections.map(x => x.id)));
+  const qctx = { window: {} };
+  vm.runInNewContext(readFileSync(join(dirname(file), "quiz.js"), "utf8"), qctx);
+  const Q = qctx.window.DROVJ_QUIZ || {};
+  for (const [id, list] of Object.entries(Q)) {
+    if (!ids.has(id)) err(`quiz.js has questions for ${id}, which is not a section in course.js`);
+    list.forEach((q, i) => {
+      const at = `quiz ${id} question ${i + 1}`;
+      if (!str(q.q) || !str(q.why)) err(`${at} needs q and why`);
+      if (!Array.isArray(q.o) || q.o.length !== 3 || new Set(q.o).size !== 3) err(`${at} needs 3 different options`);
+      if (![0, 1, 2].includes(q.a)) err(`${at} needs a as 0, 1 or 2`);
+      if (/[–—·]/.test(JSON.stringify(q))) err(`${at} contains a dash or middle dot`);
+    });
+  }
+  const missing = [...ids].filter(id => id !== "sources" && !Q[id]);
+  if (missing.length) warn.push(`no quiz questions for sections ${missing.join(", ")}`);
+} catch (e) { if (e.code !== "ENOENT") err("quiz.js or course.js could not be read: " + e.message); }
 warn.forEach(w => console.warn("warning: " + w));
 if (errs.length) { console.error(`${errs.length} problem(s):\n- ` + errs.join("\n- ")); process.exit(1); }
 console.log(`data.js ok. updated ${D.meta.updated}, ${D.news.length} news, ${D.log.length} log, ${D.team.length} team, ${g.length} terms.`);
