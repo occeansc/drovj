@@ -158,3 +158,9 @@ Questions about scope or standards go to the owner. When the sources disagree, s
 ## Writing `meta.read`
 
 Today shows only the first two or more sentences of `meta.read` (about 330 characters), and the rest sits behind "Read more". Put the key message in the first two sentences, keep the whole paragraph under about 420 characters, and write plain sentences ending in a full stop.
+
+## Crash Course (Reference tab)
+
+The Aviation Crash Course lives in `data/course.js` as `window.DROVJ_COURSE = {updated, title, subtitle, intro:[paragraphs], parts:[{title, sections:[{id, title, paras:[...]}]}]}`. It is lazy-loaded only when the Crash Course tab opens, so daily load is unaffected. The reading experience (hero, progress, search, bookmarks, font size, in-place glossary sheets) is code in `assets/app.js` and `assets/app.css`; glossary terms are matched from the glossary in `data/data.js` at render time, first mention per section, so definitions always match the glossary and the glossary itself stays word for word.
+
+Monthly refresh (1st of the month): edit only `data/course.js`, keep the structure above exactly, update `updated`, validate with `node --check data/course.js` and `node scripts/validate-data.mjs`, push only that file. Section ids and titles drive read progress and bookmarks on devices, so keep existing ids stable when editing text.
