@@ -43,7 +43,7 @@ All content lives in `data/data.js`. Edit only that file on a normal day. Total 
 ### What not to touch
 
 - The `glossary` array. It is word for word and the owner controls it.
-- Any file other than `data/data.js`, unless the owner asks. If you must change code (`index.html`, `assets/`, `manifest.webmanifest`, icons), bump `VERSION` in `sw.js` or installed apps will keep the old files.
+- Any file other than `data/data.js`, unless the owner asks. If you must change code (`index.html`, `assets/`, `manifest.webmanifest`, icons), installed apps pick the change up on their next open (code and data are fetched network-first, so no version bump is needed).
 
 ## 4. Where to look, by tier
 
@@ -153,3 +153,8 @@ Fuel reading: update `dials.fuel.lagos`, `inland` (low and high), the `series` e
 At handoff the open questions were: 5N-CFY entry into service, 5N-CGA delivery, Kano and Yola status, the Libreville, Abidjan and Monrovia launches, the NCAA September to November table, and the third CRJ1000.
 
 Questions about scope or standards go to the owner. When the sources disagree, say so in the data rather than choosing silently.
+
+
+## Writing `meta.read`
+
+Today shows only the first two or more sentences of `meta.read` (about 330 characters), and the rest sits behind "Read more". Put the key message in the first two sentences, keep the whole paragraph under about 420 characters, and write plain sentences ending in a full stop.
