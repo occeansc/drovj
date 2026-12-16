@@ -145,7 +145,7 @@ function briefItems() {
   out.push({k: "fleet aircraft plane planes 737 crj boeing induction registration seats", q: "What is the fleet?",
     a: `${fleetCount()} aircraft in service: ${list(types)}. ${pipe.length ? pipe.map(s => s[0].toUpperCase() + s.slice(1)).join(". ") + "." : ""}`.trim()});
   out.push({k: "route routes airport airports destination destinations fly flying accra banjul " + r.map(i => i.name.toLowerCase()).join(" "), q: "Where do we fly?",
-    a: `Domestic: ${list(dom)}. Regional: ${list(reg)}.${names("suspended").length ? ` Suspended: ${list(names("suspended"))}.` : ""}${names("announced").length ? ` Announced, not launched: ${list(names("announced"))}.` : ""}${names("unverified").length ? ` Unverified: ${list(names("unverified"))}.` : ""}`});
+    a: `Domestic: ${list(dom)}. Regional: ${list(reg)}.${names("suspended").length ? ` Suspended: ${list(names("suspended"))}.` : ""}${names("announced").length ? ` Announced, not launched: ${list(names("announced"))}.` : ""}${names("unverified").length ? ` Awaiting verification: ${list(names("unverified"))}.` : ""}`});
   const lead = m.rows.filter(x => !x.focus).map(x => `${x.name} (${nf(x.flights)} flights)`);
   const accra = a.rows.map(x => x.weekly != null ? `${x.name} about ${x.weekly} a week` : `${x.name} ${String(x.text).toLowerCase()}`);
   out.push({k: "competitor competitors rival rivals market share air peace united nigeria accra cally gateway state", q: "How do we compare?",
@@ -170,7 +170,7 @@ function buildIndex() {
   (w.open || []).forEach(x => idx.push({type: "Awaiting verification", title: x.title, text: x.text, href: `#dial-${x.dial || 1}`}));
   D.fleet.inService.forEach(x => idx.push({type: "Fleet", title: `${x.type}${x.reg ? " " + x.reg : ""}${x.qty > 1 ? " x" + x.qty : ""}`, text: `In service. ${x.seats} seats${x.qty > 1 ? " each" : ""}. ${x.note || ""}`, href: "#fleet"}));
   D.fleet.pipeline.forEach(x => idx.push({type: "Fleet", title: `${x.type} ${x.reg}`, text: `${x.status === "arrived" ? "Arrived, not in service" : "Secured abroad"}. ${x.note} ${x.flag || ""}`, href: "#fleet"}));
-  const stat = {operating: "Operating", unverified: "Unverified", suspended: "Suspended", announced: "Announced, not launched", dropped: "Dropped", target: "Longer-term target"};
+  const stat = {operating: "Operating", unverified: "Awaiting verification", suspended: "Suspended", announced: "Announced, not launched", dropped: "Dropped", target: "Longer-term target"};
   r.forEach(x => idx.push({type: "Routes", title: x.name, text: `${stat[x.status] || x.status}${x.scope ? ", " + x.scope : ""}. ${x.note || ""}`, href: "#routes", url: x.url}));
   (DATA.news || []).forEach(x => idx.push({type: "News", title: x.source, text: x.text, date: x.date, url: x.url, extra: SCOPES[x.scope] || ""}));
   (DATA.team || []).forEach(x => idx.push({type: "People", title: x.name || x.source || "Team", text: x.text, date: x.date, url: x.url}));
@@ -512,10 +512,10 @@ function aboutBody() {
   return `<div class="about">
     <section class="card"><h2>How to read it</h2><ul class="keys">
       <li><span class="chip ok">${ic("check")}Solid</span><span>Real today: flying, operating or published.</span></li>
-      <li><span class="chip dash">${ic("clock")}Dashed</span><span>Promised or unverified. Not yet real.</span></li>
+      <li><span class="chip dash">${ic("clock")}Dashed</span><span>Announced or not confirmed yet. Not operating yet.</span></li>
       <li><span class="age old">3 months old</span><span>Readings older than 45 days are flagged. Every number shows its age.</span></li>
       <li><span class="chip acc">${ic("star")}Saved</span><span>Stars keep news, people and terms in Updates, on this device.</span></li></ul></section>
-    <section class="card"><h2>Data</h2><dl class="kv"><dt>Updated</dt><dd>${esc(fmt(DATA.meta.updated))}</dd><dt>Baseline</dt><dd>${esc(DATA.meta.baseline || "")}</dd><dt>News items</dt><dd>${n}</dd>
+    <section class="card"><h2>Data</h2><dl class="kv"><dt>Updated</dt><dd>${esc(fmt(DATA.meta.updated))}</dd><dt>Coverage</dt><dd>${esc(DATA.meta.baseline || "")}</dd><dt>News items</dt><dd>${n}</dd>
       <dt>Checked</dt><dd id="chk">${state.checked ? esc(state.checked) : "On open"}</dd></dl>
       <div class="actions" style="margin-top:14px"><button type="button" class="btn ghost" data-act="refresh">${ic("refresh")}Check for updates</button></div></section>
     <section class="card"><h2>Sources</h2><p style="margin-bottom:12px">Public sources only. Links open in a new tab.</p><div class="srcs">${[...srcs].map(([n, u]) => `<a href="${esc(safe(u))}" target="_blank" rel="noopener noreferrer">${esc(n)}${ic("ext")}</a>`).join("")}</div></section>
