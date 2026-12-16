@@ -653,12 +653,11 @@ function courseHome(C, all, read, marks) {
   return `<div class="course-home">
     <section class="chero">
       <div class="chero-in">
-        <p class="ckick light">Reference, long read</p>
         <h2>${esc(C.title)}</h2>
         <p class="chero-sub">${esc(C.subtitle)}</p>
         <div class="chero-meta">
           <span>${all.length} sections</span><span>About ${totalMins} min in total</span>
-          <span>Updated ${esc(fmt(C.updated))}</span><span>Refreshed monthly</span>
+          <span>Updated ${esc(fmt(C.updated))}</span>
         </div>
         <div class="chero-act">
           <button type="button" class="btn primary" data-act="coursesec" data-v="${esc(cont.id)}">${done ? "Continue reading" : "Start reading"}${ic("chevron")}</button>
@@ -680,11 +679,11 @@ function courseHome(C, all, read, marks) {
 function courseHomeBody(C, all, read, marks, marked, five, about) {
   return `
       ${marked.length ? `<section class="cmarks"><h3 class="chead">${ic("star")} Bookmarked</h3><div class="card"><ul class="ctoc">${marked.map(s => cRow(s, read, marks)).join("")}</ul></div></section>` : ""}
-      ${five.length ? `<section class="cfive card"><p class="ckick">Start here</p><h3>The whole subject in five sentences</h3>
+      ${five.length ? `<section class="cfive card"><h3>The whole subject in five sentences</h3>
         <ol>${five.map(f => `<li>${mdInline(f, new Set())}</li>`).join("")}</ol>
-        ${about ? `<p class="cfive-about">${esc(about)}</p>` : ""}</section>` : ""}
+</section>` : ""}
       ${courseContents(C, all, read, marks)}
-      <p class="cfoot">Industry terms with a dotted underline open their glossary definition in place, so reading is never interrupted.</p>`;
+`;
 }
 function courseReading(C, all, sec, read, marks) {
   const idx = sec.idx, prev = all[idx - 1], next = all[idx + 1];
