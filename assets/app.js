@@ -299,13 +299,13 @@ function routesPanel() {
   const rn = dom.filter(i => i.note).map(i => `<b>${esc(i.name)}.</b> ${esc(i.note)}${i.url ? ` <a href="${esc(safe(i.url))}" target="_blank" rel="noopener noreferrer">Source${ic("ext")}</a>` : ""}`);
   const rl = arr => `<ul class="rl">${arr.map(i => `<li><b>${esc(i.name)}</b><span>${esc(i.note || "")}</span></li>`).join("")}</ul>`;
   return `<div class="hero"><span class="big num">${dom.length}</span><span class="per">domestic airports and ${reg.length} regional routes operating</span></div>
-    <div class="grp"><h3><span class="chip ok">${ic("check")}Operating</span>Domestic</h3>${lines(dom, "op")}${rn.length ? `<p class="rnote">${rn.join("<br>")}</p>` : ""}</div>
-    <div class="grp"><h3><span class="chip ok">${ic("check")}Operating</span>Regional</h3>${rl(reg)}</div>
-    ${by("unverified").length ? `<div class="grp"><h3><span class="chip dash">${ic("q")}Unverified</span></h3>${lines(by("unverified"), "un", "q")}</div>` : ""}
-    ${by("suspended").length ? `<div class="grp"><h3><span class="chip bad">${ic("pause")}Suspended</span></h3>${rl(by("suspended"))}</div>` : ""}
-    ${by("announced").length ? `<div class="grp"><h3><span class="chip dash">${ic("info")}Announced, not launched</span></h3>${lines(by("announced"), "an")}</div>` : ""}
-    ${by("dropped").length ? `<div class="grp"><h3><span class="chip plain">${ic("x")}Dropped</span></h3>${lines(by("dropped"), "dr")}</div>` : ""}
-    ${by("target").length ? `<div class="grp"><h3><span class="chip plain">${ic("target")}Longer-term targets</span></h3>${lines(by("target"), "tg")}</div>` : ""}`;
+    <div class="grp"><h3 class="glabel ok">${ic("check")}Operating now<span class="gsub">Domestic</span></h3>${lines(dom, "op")}${rn.length ? `<p class="rnote">${rn.join("<br>")}</p>` : ""}</div>
+    <div class="grp"><h3 class="glabel ok">${ic("check")}Operating now<span class="gsub">Regional</span></h3>${rl(reg)}</div>
+    ${by("unverified").length ? `<div class="grp"><h3 class="glabel hold">${ic("q")}Awaiting verification<span class="gsub">Not confirmed operating</span></h3>${lines(by("unverified"), "un", "q")}</div>` : ""}
+    ${by("suspended").length ? `<div class="grp"><h3 class="glabel bad">${ic("pause")}Suspended</h3>${rl(by("suspended"))}</div>` : ""}
+    ${by("announced").length ? `<div class="grp"><h3 class="glabel hold">${ic("info")}Announced, not launched</h3>${lines(by("announced"), "an")}</div>` : ""}
+    ${by("dropped").length ? `<div class="grp"><h3 class="glabel plain">${ic("x")}Dropped</h3>${lines(by("dropped"), "dr")}</div>` : ""}
+    ${by("target").length ? `<div class="grp"><h3 class="glabel plain">${ic("target")}Longer-term targets</h3>${lines(by("target"), "tg")}</div>` : ""}`;
 }
 function dial3() {
   const f = D.fleet, S = shorts();
