@@ -10,11 +10,12 @@ The first page, **Today**, holds only what changes: the read, the four key numbe
 
 | Page | What it holds |
 | --- | --- |
-| Today | The read, key numbers, new since your last visit, coming up, open questions, latest news, term of the day, Brief me |
+| Today | The read, key numbers, a live fleet line, new since your last visit, coming up, open questions, latest news, term of the day, Keep learning, Brief me |
+| Live | Which ValueJet aircraft are in the air now, a schematic radar, and flights seen today, this week, month, quarter and overall |
 | Dials | Jet A1 price, flight delays, fleet and routes, competitors, plus industry context for Global and Africa, each with a one-line summary |
 | Updates | News, People (only when there are entries), the data log, Saved items |
-| Search | One search over news, log, fleet, routes, dials and the glossary, with ready answers |
-| Reference | The 49-term glossary (word for word) and About (how to read it, sources, install steps) |
+| Search | One search over news, log, fleet, routes, dials, live and the glossary, with ready answers. Open it from the magnifier at the top of any page, or the Search button on Today |
+| Reference | The 49-term glossary (word for word), the Aviation Crash Course (with self-check questions, links into the dials, and a short route) and About |
 
 ## Put it online (GitHub Pages)
 
@@ -69,8 +70,15 @@ data/data.js          all content
 manifest.webmanifest  install details
 sw.js                 offline support
 icons/, splash/       app icon and iPhone launch screens
-scripts/              data validator
+scripts/              data validator, fleet tracker and its tests
+data/course.js        Crash Course text (loaded when needed)
+data/quiz.js          Crash Course self-check questions
+assets/live.js        the Live page
+.github/workflows/    validate.yml (checks) and track.yml (fleet log every 10 minutes)
+vercel.json           stops Vercel deploying the tracker branch
 ```
+
+Tests: `node scripts/validate-data.mjs` and `node --test scripts/track.test.mjs`.
 
 No build step, no dependencies. To try it locally: `python3 -m http.server` in this folder, then open `http://localhost:8000`.
 
@@ -81,3 +89,9 @@ No build step, no dependencies. To try it locally: `python3 -m http.server` in t
 - Each tab remembers its scroll position; tapping the active tab returns to the top.
 - On phones, pull down at the top of any page to refresh.
 - A new version is applied the next time the app is opened.
+
+## Live
+
+Live positions come from public ADS-B aggregators, asked directly by the browser by aircraft registration (adsb.lol first, then airplanes.live and adsb.fi). Day, week, month and quarter totals come from a log that `.github/workflows/track.yml` writes every 10 minutes to the `tracker` branch. Setup is in [HANDOFF-MUSE.md](HANDOFF-MUSE.md), section "Live tracker".
+
+Everything on Live is observed, never announced. A flight is counted only when a receiver saw the aircraft, so totals are a floor and not a count of every flight.
