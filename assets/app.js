@@ -724,7 +724,7 @@ function courseBody() {
     if (!courseLoading) {
       courseLoading = true;
       const s = document.createElement("script");
-      s.src = "data/course.js";
+      s.src = "data/course.js?v=" + Date.now();
       s.onload = () => { courseLoading = false; if (state.ref === "course") render(true); };
       s.onerror = () => { courseLoading = false; const el = $(".course-loading"); if (el) el.innerHTML = "<b>Could not load the course</b>Check your connection and reopen this tab."; };
       document.head.appendChild(s);
