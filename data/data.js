@@ -4,7 +4,7 @@ window.DROVJ_DATA = {
   "updated": "2026-12-16",
   "baseline": "Baseline verified 12 to 13 Dec 2026. News checked to 16 Dec 2026. Global and Africa context added 16 Dec 2026.",
   "schema": 2,
-  "read": "Jet A1 is about NGN 1,800 a litre in Lagos, and airlines are warning of a liquidity crisis by March 2027. ValueJet was the least delayed of the big three in the last NCAA table. Eight aircraft are in service, with a second 737-800 on the ground in Lagos awaiting induction. The V-Pass deadline closes on 31 December. Globally, IATA now expects industry profit to fall to USD 13.9 billion in 2027 on a record fuel bill."
+  "read": "Jet A1 is about NGN 1,800 a litre in Lagos, airlines are seeking a fuel subsidy, and some festive one way fares now top NGN 400,000. Eight aircraft are in service, with two more Boeing 737-800s, 5N-CGA and 5N-CFY, on the ground in Lagos awaiting induction. Air Peace began London to Owerri flights on 15 December and announced a Lagos to Manchester permit for 30 March 2027, while Enugu Air London Gatwick flights were suspended days after launch. The V-Pass deadline closes on 31 December. Globally, IATA expects industry profit to fall to USD 13.9 billion in 2027, with African carriers forecast to lose USD 100 million."
  },
  "dials": {
   "fuel": {
@@ -101,7 +101,7 @@ window.DROVJ_DATA = {
     }
    ],
    "notes": [
-    "Latest table published. No September to November table found as of 13 Dec 2026.",
+    "Latest table published. No September to November table found as of 16 Dec 2026.",
     "Carriers dispute NCAA flight counts."
    ],
    "source": {
@@ -111,7 +111,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-13",
+    "date": "2026-12-15",
     "kind": "checked"
    },
    "inService": [
@@ -142,26 +142,28 @@ window.DROVJ_DATA = {
    "pipeline": [
     {
      "type": "Boeing 737-800",
-     "reg": "5N-CFY",
+     "reg": "5N-CGA",
      "status": "arrived",
-     "note": "Arrived in Lagos about 12 Dec 2026. One source calls it the third 737-800. This brief records it as the second arrival.",
+     "note": "Landed in Lagos on 10 Dec 2026, per NewsAero report of 15 Dec. Not yet in commercial service.",
      "flag": "Induction status unverified"
     },
     {
      "type": "Boeing 737-800",
-     "reg": "5N-CGA",
-     "status": "abroad",
-     "note": "Still in the United States at last report."
+     "reg": "5N-CFY",
+     "status": "arrived",
+     "note": "Landed in Lagos on 12 Dec 2026, per NewsAero report of 15 Dec. Not yet in commercial service.",
+     "flag": "Induction status unverified"
     }
    ],
    "source": {
     "name": "NewsAero",
-    "url": "https://newsaero.info/en/article/compagnies/nigerias-valuejet-secures-third-boeing-737-800"
+    "url": "https://travelnews.africa/news-single.html?id=18927",
+    "via": "travelnews.africa"
    }
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-13",
+    "date": "2026-12-15",
     "kind": "checked"
    },
    "items": [
@@ -241,11 +243,13 @@ window.DROVJ_DATA = {
     },
     {
      "name": "Libreville",
-     "status": "announced"
+     "status": "announced",
+     "note": "Planned in the short term per NewsAero, 15 Dec 2026. No start date found."
     },
     {
      "name": "Abidjan",
-     "status": "announced"
+     "status": "announced",
+     "note": "Planned in the short term per NewsAero, 15 Dec 2026. No start date found."
     },
     {
      "name": "Monrovia",
@@ -253,7 +257,8 @@ window.DROVJ_DATA = {
     },
     {
      "name": "Douala",
-     "status": "dropped"
+     "status": "announced",
+     "note": "Planned in the short term per NewsAero, 15 Dec 2026. No start date found. Previously recorded as dropped, so status needs operating evidence."
     },
     {
      "name": "Kenya",
@@ -267,7 +272,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-13",
+    "date": "2026-12-15",
     "kind": "checked"
    },
    "market": {
@@ -479,6 +484,104 @@ window.DROVJ_DATA = {
    "url": "https://businessday.ng/aviation/article/airlines-expanded-fleets-fail-to-ground-nigerias-flight-delays/?amp",
    "added": "2026-12-15",
    "text": "August 2026 table: ValueJet 56.7 percent delayed, least of the big three."
+  },
+  {
+   "date": "2026-12-16",
+   "scope": "nigeria",
+   "source": "The Punch",
+   "via": "freelanews.com",
+   "url": "https://freelanews.com/detty-december-south-east-south-south-airfares/",
+   "added": "2026-12-16",
+   "text": "Some festive one way economy fares top NGN 400,000, with ValueJet quoted at NGN 326,667 for Lagos to Owerri on 18 December and NGN 393,000 for Lagos to Enugu."
+  },
+  {
+   "date": "2026-12-15",
+   "scope": "firm",
+   "source": "NewsAero",
+   "via": "travelnews.africa",
+   "url": "https://travelnews.africa/news-single.html?id=18927",
+   "added": "2026-12-16",
+   "text": "Boeing 737-800s 5N-CGA and 5N-CFY landed in Lagos on 10 and 12 December respectively and are not yet in commercial service."
+  },
+  {
+   "date": "2026-12-15",
+   "scope": "nigeria",
+   "source": "Prime Business Africa",
+   "url": "https://www.primebusiness.africa/air-peace-gets-uk-permit-for-lagos-manchester-route-to-launch-30-march-2027/",
+   "added": "2026-12-16",
+   "text": "Air Peace announced on Instagram a UK permit for Lagos to Manchester flights from 30 March 2027, a permit not independently verified with the UK regulator at press time."
+  },
+  {
+   "date": "2026-12-15",
+   "scope": "nigeria",
+   "source": "Prime Business Africa",
+   "url": "https://www.primebusiness.africa/air-peace-gets-uk-permit-for-lagos-manchester-route-to-launch-30-march-2027/",
+   "added": "2026-12-16",
+   "text": "Air Peace commenced London to Owerri flights on 15 December."
+  },
+  {
+   "date": "2026-12-13",
+   "scope": "nigeria",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/enugu-airs-london-ambitions-stall-on-identity-clash/",
+   "added": "2026-12-16",
+   "text": "Enugu Air Lagos to London Gatwick flights, launched on 10 December, were disrupted and rescheduled after UK regulators raised concerns over its operating arrangement."
+  },
+  {
+   "date": "2026-12-15",
+   "scope": "nigeria",
+   "source": "TheCable",
+   "url": "https://www.thecable.ng/harmattan-haze-disrupts-air-peace-lagos-flights/",
+   "added": "2026-12-16",
+   "text": "Air Peace warned of delays to flights into and out of Lagos on 15 December because harmattan haze reduced visibility."
+  },
+  {
+   "date": "2026-12-15",
+   "scope": "nigeria",
+   "source": "ch-aviation",
+   "url": "https://www.ch-aviation.com/news/175046-nigerian-airlines-seek-fuel-subsidy-amid-financial-woes",
+   "added": "2026-12-16",
+   "text": "Nigerian airlines urged the federal government to subsidise aviation fuel for at least three months, warning of a financial crisis by March 2027."
+  },
+  {
+   "date": "2026-12-14",
+   "scope": "nigeria",
+   "source": "The Sun",
+   "url": "https://thesun.ng/pebec-2026-ranking-faan-leads-aviation-agencies-at-68-6-nama-scores-59-ncaa-47/",
+   "added": "2026-12-16",
+   "text": "In the 2026 PEBEC business facilitation assessment, FAAN scored 68.6 percent, NAMA 59.0 percent and the NCAA 47.0 percent."
+  },
+  {
+   "date": "2026-12-11",
+   "scope": "africa",
+   "source": "ch-aviation",
+   "url": "https://www.ch-aviation.com/news/174992-iata-warns-un-tax-proposal-threatens-airline-connectivity",
+   "added": "2026-12-16",
+   "text": "IATA warned that a UN tax proposal could force airlines to file in more than 100 jurisdictions and forecast African net margins falling to minus 0.4 percent in 2027."
+  },
+  {
+   "date": "2026-12-10",
+   "scope": "africa",
+   "source": "ATC News",
+   "url": "https://atcnews.org/ethiopian-airlines-takes-over-afraa-presidency-and-will-host-the-2027-afraa-aga/",
+   "added": "2026-12-16",
+   "text": "Ethiopian Airlines will hold the AFRAA presidency for 2027 and host the 59th AFRAA Annual General Assembly in Addis Ababa in November 2027."
+  },
+  {
+   "date": "2026-12-15",
+   "scope": "global",
+   "source": "Boeing",
+   "url": "https://boeing.mediaroom.com/2026-12-15-Boeing-delivers-first-737-7-to-Southwest-Airlines",
+   "added": "2026-12-16",
+   "text": "Boeing delivered the first 737-7 to Southwest Airlines on 15 December, with entry into revenue service planned for the first quarter of 2027."
+  },
+  {
+   "date": "2026-12-14",
+   "scope": "global",
+   "source": "FlightGlobal",
+   "url": "https://www.flightglobal.com/airlines/2026/12/iata-confident-on-fuel-supply-but-not-expecting-oil-market-normalisation/",
+   "added": "2026-12-16",
+   "text": "IATA expects jet fuel shortages to be avoided but rates the disruption threat as high, with the industry fuel bill set to rise 18 percent in 2027."
   }
  ],
  "watch": {
@@ -500,17 +603,18 @@ window.DROVJ_DATA = {
     "title": "Airline liquidity warning",
     "text": "Airlines warn of a liquidity crisis by March 2027 without intervention.",
     "dial": 1
+   },
+   {
+    "date": "2027-03-30",
+    "title": "Air Peace Lagos to Manchester announced start",
+    "text": "Announced on Instagram on 15 Dec 2026. Permit not independently verified at press time.",
+    "dial": 4
    }
   ],
   "open": [
    {
-    "title": "5N-CFY entry into service",
-    "text": "Arrived in Lagos about 12 Dec. Induction is unverified.",
-    "dial": 3
-   },
-   {
-    "title": "5N-CGA delivery",
-    "text": "Secured, still in the United States at last report.",
+    "title": "5N-CGA and 5N-CFY entry into service",
+    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 15 Dec. Induction is unverified.",
     "dial": 3
    },
    {
@@ -519,23 +623,41 @@ window.DROVJ_DATA = {
     "dial": 3
    },
    {
-    "title": "Libreville, Abidjan, Monrovia",
-    "text": "Announced, not launched.",
+    "title": "Libreville, Abidjan, Douala and Monrovia",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 15 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 13 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 16 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
     "title": "Third CRJ1000",
     "text": "Reportedly going to Aero Contractors. Unverified.",
     "dial": 4
+   },
+   {
+    "title": "Enugu Air London Gatwick resumption",
+    "text": "Suspended or disrupted days after the 10 Dec 2026 launch over its operating arrangement. Resumption date unknown.",
+    "dial": 4
+   },
+   {
+    "title": "Air Peace Manchester permit",
+    "text": "Announced for 30 Mar 2027. Permit details were not independently verified with the UK regulator at press time.",
+    "dial": 4
    }
   ]
  },
- "team": [],
+ "team": [
+  {
+   "date": "2026-12-04",
+   "name": "Capt. Mary Ogbebor",
+   "text": "ValueJet announced her promotion to Captain on its official LinkedIn page.",
+   "added": "2026-12-16",
+   "url": "https://www.linkedin.com/posts/valuejet_a-proud-moment-for-valuejet-and-another-remarkable-activity-7534645057174282240-PiMv"
+  }
+ ],
  "log": [
   {
    "date": "2026-12-16",
@@ -644,6 +766,52 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-15",
    "text": "Lagos to Cotonou to Malabo suspended."
+  },
+  {
+   "date": "2026-12-15",
+   "section": "fleet",
+   "added": "2026-12-16",
+   "text": "Fleet updated: 5N-CGA landed in Lagos on 10 Dec and 5N-CFY on 12 Dec. Both await induction and are not in commercial service. This resolves the earlier 5N-CGA delivery question.",
+   "source": "NewsAero",
+   "url": "https://travelnews.africa/news-single.html?id=18927"
+  },
+  {
+   "date": "2026-12-15",
+   "section": "fleet",
+   "added": "2026-12-16",
+   "text": "Douala moved from dropped to announced after NewsAero listed it with Abidjan and Libreville as planned in the short term, with no start dates.",
+   "source": "NewsAero",
+   "url": "https://travelnews.africa/news-single.html?id=18927"
+  },
+  {
+   "date": "2026-12-16",
+   "section": "news",
+   "added": "2026-12-16",
+   "text": "News checked to 16 Dec across firm, Nigeria, Africa and global tiers, including official social channels. Twelve items added.",
+   "source": "The Punch",
+   "url": "https://freelanews.com/detty-december-south-east-south-south-airfares/"
+  },
+  {
+   "date": "2026-12-15",
+   "section": "competitors",
+   "added": "2026-12-16",
+   "text": "Air Peace began London to Owerri flights and announced Lagos to Manchester from 30 Mar 2027, while Enugu Air London Gatwick flights were suspended days after launch.",
+   "source": "Prime Business Africa",
+   "url": "https://www.primebusiness.africa/air-peace-gets-uk-permit-for-lagos-manchester-route-to-launch-30-march-2027/"
+  },
+  {
+   "date": "2026-12-04",
+   "section": "team",
+   "added": "2026-12-16",
+   "text": "Capt. Mary Ogbebor promotion to Captain added from ValueJet official LinkedIn.",
+   "source": "ValueJet on LinkedIn",
+   "url": "https://www.linkedin.com/posts/valuejet_a-proud-moment-for-valuejet-and-another-remarkable-activity-7534645057174282240-PiMv"
+  },
+  {
+   "date": "2026-12-16",
+   "section": "delays",
+   "added": "2026-12-16",
+   "text": "No NCAA September to November delays table found as of 16 Dec. August 2026 remains the latest."
   }
  ],
  "glossary": [
