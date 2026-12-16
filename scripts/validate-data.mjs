@@ -20,6 +20,7 @@ const fresh = (f, p) => { if (!f || !isDate(f.date) || !["reading", "checked"].i
 if (!D) { console.error("window.DROVJ_DATA is missing"); process.exit(1); }
 if (!isDate(D.meta?.updated)) err("meta.updated must be YYYY-MM-DD");
 if (!str(D.meta?.read)) err("meta.read (the one paragraph on Today) is required");
+if (str(D.meta?.read) && D.meta.read.length > 520) console.warn(`warning: meta.read is ${D.meta.read.length} characters; keep it near 420 and put the key message in the first two sentences`);
 const d = D.dials || {};
 for (const k of ["fuel", "delays", "fleet", "routes", "competitors"]) if (!d[k]) err(`dials.${k} is missing`);
 if (d.fuel) { fresh(d.fuel.fresh, "fuel"); if (typeof d.fuel.lagos !== "number") err("fuel.lagos must be a number"); if (!Array.isArray(d.fuel.inland) || d.fuel.inland.length !== 2) err("fuel.inland must be [low, high]"); }
