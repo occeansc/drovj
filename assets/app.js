@@ -167,7 +167,7 @@ function buildIndex() {
     .concat(D.industry ? [["industry", "Dial 5", "Industry context", sh.ind, 5]] : []).forEach(([k, no, t, s, n]) => idx.push({type: "Dials", title: `${no}, ${t}`, text: s, href: `#dial-${n}`, extra: {fuel: "fuel jet a1 price naira", delays: "delays delayed ncaa on-time", fleet: "fleet aircraft routes airports", competitors: "competitors market share accra v-pass", industry: "global africa industry iata afraa profit saatm continent world"}[k]}));
   const w = DATA.watch || {};
   (w.dates || []).forEach(x => idx.push({type: "Coming up", title: x.title, text: x.text, href: `#dial-${x.dial || 1}`}));
-  (w.open || []).forEach(x => idx.push({type: "Open questions", title: x.title, text: x.text, href: `#dial-${x.dial || 1}`}));
+  (w.open || []).forEach(x => idx.push({type: "Awaiting verification", title: x.title, text: x.text, href: `#dial-${x.dial || 1}`}));
   D.fleet.inService.forEach(x => idx.push({type: "Fleet", title: `${x.type}${x.reg ? " " + x.reg : ""}${x.qty > 1 ? " x" + x.qty : ""}`, text: `In service. ${x.seats} seats${x.qty > 1 ? " each" : ""}. ${x.note || ""}`, href: "#fleet"}));
   D.fleet.pipeline.forEach(x => idx.push({type: "Fleet", title: `${x.type} ${x.reg}`, text: `${x.status === "arrived" ? "Arrived, not in service" : "Secured abroad"}. ${x.note} ${x.flag || ""}`, href: "#fleet"}));
   const stat = {operating: "Operating", unverified: "Unverified", suspended: "Suspended", announced: "Announced, not launched", dropped: "Dropped", target: "Longer-term target"};
@@ -179,7 +179,7 @@ function buildIndex() {
   idx.forEach(i => i.hay = (i.title + " " + i.text + " " + (i.extra || "")).toLowerCase());
   return idx;
 }
-const GROUP_ORDER = ["Dials", "Coming up", "Open questions", "News", "People", "Fleet", "Routes", "Log", "Glossary"];
+const GROUP_ORDER = ["Dials", "Coming up", "Awaiting verification", "News", "People", "Fleet", "Routes", "Log", "Glossary"];
 function runSearch(q) {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) return {groups: [], answers: []};
@@ -383,7 +383,7 @@ function today() {
       <span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></span><span class="in ${cls}">${esc(x.monthOnly ? monthRel(x.key) : inDays(x.n))}</span></a></li>`;
   }).join("")}</ul></div></section>` : "";
   const oq = ((DATA.watch || {}).open || []);
-  const oqHtml = oq.length ? `<section class="sec o2"><header><h2>Open questions</h2></header><div class="card oq"><ul>${oq.map(x => `<li><a href="#dial-${x.dial || 1}"><span class="q">${ic("q")}</span><span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></span><span class="go">${ic("chevron")}</span></a></li>`).join("")}</ul></div></section>` : "";
+  const oqHtml = oq.length ? `<section class="sec o2"><header><h2>Awaiting verification</h2></header><div class="card oq"><ul>${oq.map(x => `<li><a href="#dial-${x.dial || 1}"><span class="q">${ic("q")}</span><span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></span><span class="go">${ic("chevron")}</span></a></li>`).join("")}</ul></div></section>` : "";
   const news = (DATA.news || []).filter(e => e.scope !== "global" && e.scope !== "africa").sort((a, b) => byDate(a, b, DATA.news)).slice(0, 3);
   const newsHtml = news.length ? `<section class="sec o3"><header><h2>Latest news</h2><a class="more" href="#news">All news</a></header><div class="card"><ul class="nl">${news.map(e => newsRow(e, "news")).join("")}</ul></div></section>` : "";
   const people = (DATA.team || []).slice().sort((a, b) => byDate(a, b, DATA.team)).slice(0, 3);
