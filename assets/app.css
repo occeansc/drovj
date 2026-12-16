@@ -710,3 +710,5 @@ button.term.cterm:hover{color:var(--accent-text);background:var(--accent-soft);b
 .cring{display:flex;flex-direction:column;align-items:center;justify-content:center}
 .cring svg{width:100%;height:100%}
 .cring-v,.cring-l{position:relative;z-index:1;white-space:nowrap}
+
+.cring-l{font-size:9.5px;padding:0}
