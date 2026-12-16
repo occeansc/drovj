@@ -1,0 +1,896 @@
+/* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
+window.DROVJ_DATA = {
+ "meta": {
+  "updated": "2026-12-16",
+  "baseline": "Baseline verified 12 to 13 Dec 2026. News checked to 16 Dec 2026. Global and Africa context added 16 Dec 2026.",
+  "schema": 2,
+  "read": "Jet A1 is about NGN 1,800 a litre in Lagos, and airlines are warning of a liquidity crisis by March 2027. ValueJet was the least delayed of the big three in the last NCAA table. Eight aircraft are in service, with a second 737-800 on the ground in Lagos awaiting induction. The V-Pass deadline closes on 31 December. Globally, IATA now expects industry profit to fall to USD 13.9 billion in 2027 on a record fuel bill."
+ },
+ "dials": {
+  "fuel": {
+   "fresh": {
+    "date": "2026-12-10",
+    "kind": "reading"
+   },
+   "lagos": 1800,
+   "inland": [
+    2000,
+    2400
+   ],
+   "series": [
+    {
+     "label": "Feb 2026",
+     "sub": "Lagos, before the spike",
+     "value": 900,
+     "kind": "hollow"
+    },
+    {
+     "label": "May 2026",
+     "sub": "Peak, as claimed",
+     "value": 3300,
+     "kind": "claim"
+    },
+    {
+     "label": "10 Dec 2026",
+     "sub": "Lagos",
+     "value": 1800,
+     "kind": "solid",
+     "focus": true
+    },
+    {
+     "label": "10 Dec 2026",
+     "sub": "Inland",
+     "range": [
+      2000,
+      2400
+     ],
+     "kind": "range"
+    }
+   ],
+   "costShare": [
+    55,
+    60
+   ],
+   "warning": {
+    "date": "2026-12-10",
+    "text": "Airlines warned of a liquidity crisis by March 2027 without intervention."
+   },
+   "notes": [
+    "February is the level operators say they paid, per Air Peace chairman Allen Onyema, reported Dec 2026.",
+    "The May peak is a claim. Reports differ."
+   ],
+   "source": {
+    "name": "Leadership",
+    "url": "https://1stafrika.com/2026/12/13/nigerias-domestic-airlines-fuel-costs-festive-fares-and-a-warning-for-march-2027/",
+    "via": "1stafrika.com"
+   }
+  },
+  "delays": {
+   "period": "August 2026",
+   "published": "2026-09-13",
+   "fresh": {
+    "date": "2026-09-13",
+    "kind": "reading"
+   },
+   "rows": [
+    {
+     "name": "ValueJet",
+     "flights": 767,
+     "delayedPct": 56.7,
+     "cancellations": 3,
+     "focus": true
+    },
+    {
+     "name": "Air Peace",
+     "flights": 1864,
+     "delayedPct": 71.4,
+     "cancellations": null
+    },
+    {
+     "name": "United Nigeria",
+     "flights": 1231,
+     "delayedPct": 76.6,
+     "cancellations": null
+    },
+    {
+     "name": "National average",
+     "flights": 7961,
+     "delayedPct": 59.9,
+     "cancellations": 36,
+     "ref": true
+    }
+   ],
+   "notes": [
+    "Latest table published. No September to November table found as of 13 Dec 2026.",
+    "Carriers dispute NCAA flight counts."
+   ],
+   "source": {
+    "name": "NCAA via BusinessDay",
+    "url": "https://businessday.ng/aviation/article/airlines-expanded-fleets-fail-to-ground-nigerias-flight-delays/?amp"
+   }
+  },
+  "fleet": {
+   "fresh": {
+    "date": "2026-12-13",
+    "kind": "checked"
+   },
+   "inService": [
+    {
+     "type": "CRJ700",
+     "qty": 1,
+     "seats": 70
+    },
+    {
+     "type": "CRJ900",
+     "qty": 4,
+     "seats": 90
+    },
+    {
+     "type": "CRJ1000",
+     "qty": 2,
+     "seats": 100,
+     "note": "Cally Air aircraft, operated by ValueJet under its own AOC since Aug 2025."
+    },
+    {
+     "type": "Boeing 737-800",
+     "reg": "5N-CFZ",
+     "qty": 1,
+     "seats": 175,
+     "note": "Entered service 5 Oct 2026. Single class, no premium cabin evidenced."
+    }
+   ],
+   "pipeline": [
+    {
+     "type": "Boeing 737-800",
+     "reg": "5N-CFY",
+     "status": "arrived",
+     "note": "Arrived in Lagos about 12 Dec 2026. One source calls it the third 737-800. This brief records it as the second arrival.",
+     "flag": "Induction status unverified"
+    },
+    {
+     "type": "Boeing 737-800",
+     "reg": "5N-CGA",
+     "status": "abroad",
+     "note": "Still in the United States at last report."
+    }
+   ],
+   "source": {
+    "name": "NewsAero",
+    "url": "https://newsaero.info/en/article/compagnies/nigerias-valuejet-secures-third-boeing-737-800"
+   }
+  },
+  "routes": {
+   "fresh": {
+    "date": "2026-12-13",
+    "kind": "checked"
+   },
+   "items": [
+    {
+     "name": "Lagos",
+     "status": "operating",
+     "scope": "domestic",
+     "note": "Hub, MMA2. Regional flights moved to MM2 from 7 Dec 2026.",
+     "url": "https://www.instagram.com/p/DgfJFFwKjDr/"
+    },
+    {
+     "name": "Abuja",
+     "status": "operating",
+     "scope": "domestic"
+    },
+    {
+     "name": "Port Harcourt",
+     "status": "operating",
+     "scope": "domestic"
+    },
+    {
+     "name": "Owerri",
+     "status": "operating",
+     "scope": "domestic"
+    },
+    {
+     "name": "Jos",
+     "status": "operating",
+     "scope": "domestic"
+    },
+    {
+     "name": "Calabar",
+     "status": "operating",
+     "scope": "domestic"
+    },
+    {
+     "name": "Benin City",
+     "status": "operating",
+     "scope": "domestic"
+    },
+    {
+     "name": "Asaba",
+     "status": "operating",
+     "scope": "domestic",
+     "note": "Resumed 20 Nov 2026.",
+     "url": "https://businessday.ng/aviation/article/valuejet-restores-lagos-asaba-asaba-abuja-flights-from-20-november/?amp"
+    },
+    {
+     "name": "Gateway International Iperu",
+     "status": "operating",
+     "scope": "domestic"
+    },
+    {
+     "name": "Lagos to Accra",
+     "status": "operating",
+     "scope": "regional",
+     "note": "Daily from 30 Mar 2026."
+    },
+    {
+     "name": "Accra to Banjul",
+     "status": "operating",
+     "scope": "regional",
+     "note": "3 times weekly from 14 May 2026."
+    },
+    {
+     "name": "Kano",
+     "status": "unverified"
+    },
+    {
+     "name": "Yola",
+     "status": "unverified"
+    },
+    {
+     "name": "Lagos to Cotonou to Malabo",
+     "status": "suspended",
+     "note": "Since 27 Jul 2026."
+    },
+    {
+     "name": "Libreville",
+     "status": "announced"
+    },
+    {
+     "name": "Abidjan",
+     "status": "announced"
+    },
+    {
+     "name": "Monrovia",
+     "status": "announced"
+    },
+    {
+     "name": "Douala",
+     "status": "dropped"
+    },
+    {
+     "name": "Kenya",
+     "status": "target"
+    },
+    {
+     "name": "South Africa",
+     "status": "target"
+    }
+   ]
+  },
+  "competitors": {
+   "fresh": {
+    "date": "2026-12-13",
+    "kind": "checked"
+   },
+   "market": {
+    "period": "H1 2026",
+    "total": 33995,
+    "carriers": 10,
+    "rows": [
+     {
+      "name": "Air Peace",
+      "flights": 7687,
+      "rank": 1
+     },
+     {
+      "name": "United Nigeria",
+      "flights": 6852,
+      "rank": 2
+     },
+     {
+      "name": "ValueJet",
+      "rank": 3,
+      "sharePct": 11,
+      "focus": true
+     }
+    ]
+   },
+   "accra": {
+    "total": 22,
+    "rows": [
+     {
+      "name": "United Nigeria",
+      "weekly": 7,
+      "note": "Most on the route"
+     },
+     {
+      "name": "Air Peace",
+      "weekly": 5
+     },
+     {
+      "name": "ValueJet",
+      "text": "Daily",
+      "focus": true
+     }
+    ]
+   },
+   "state": [
+    {
+     "name": "Cally Air",
+     "owner": "Cross River State",
+     "text": "Operated by ValueJet since Aug 2025. Third CRJ1000 reportedly to Aero Contractors.",
+     "term": "Cally Air operation"
+    },
+    {
+     "name": "Gateway Air",
+     "owner": "Ogun State",
+     "text": "State airline, ValueJet partner.",
+     "term": "Gateway Air"
+    }
+   ],
+   "vpass": {
+    "deadline": "2026-12-31",
+    "text": "All Nigerian carriers must integrate passenger verification by 31 Dec 2026.",
+    "then": "No NIN, no boarding from 1 Jan 2027.",
+    "source": {
+     "name": "BusinessDay",
+     "url": "https://businessday.ng/aviation/article/no-nin-no-boarding-keyamo-gives-domestic-airlines-december-31-to-integrate-new-vpass-system/"
+    }
+   }
+  },
+  "industry": {
+   "fresh": {
+    "date": "2026-12-08",
+    "kind": "reading"
+   },
+   "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
+   "global": {
+    "label": "Global",
+    "asOf": "IATA outlook, 8 Dec 2026",
+    "brief": "IATA expects industry net profit of USD 13.9bn in 2027, down from USD 21.6bn in 2026, on a record USD 438bn fuel bill. Jet fuel is assumed at USD 156 a barrel in 2026 and USD 162 in 2027, and 53% of airlines are now investment grade, down from 72%.",
+    "source": {
+     "name": "IATA",
+     "url": "https://www.iata.org/en/pressroom/2026-releases/12-08-airline-margins-will-be-squeezed-in-2027"
+    },
+    "stats": [
+     {
+      "value": "USD 21.6bn",
+      "label": "Industry net profit, 2026",
+      "sub": "Forecast to fall to USD 13.9bn in 2027"
+     },
+     {
+      "value": "USD 438bn",
+      "label": "Industry fuel bill, 2027",
+      "sub": "A record, up 18%. Fuel is 34.3% of airline costs."
+     },
+     {
+      "value": "USD 156 to 162",
+      "label": "Jet fuel a barrel",
+      "sub": "IATA assumes 156 for 2026 and 162 for 2027.",
+      "url": "https://avweb.com/aviation-news/jet-fuel-supplies-under-pressure-2027/",
+      "via": "AVweb"
+     },
+     {
+      "value": "53%",
+      "label": "Airlines rated investment grade",
+      "sub": "Down from 72% in December 2025."
+     }
+    ]
+   },
+   "africa": {
+    "label": "Africa",
+    "asOf": "AFRAA assembly, 23 Nov 2026",
+    "brief": "African airlines carried 113 million passengers in 2025, up 15.3%, the fastest growth of any region. IATA expects only about USD 100 million net profit in 2026, a 0.2% margin. 38 states have signed SAATM, though implementation gaps persist.",
+    "source": {
+     "name": "Aviation Week",
+     "url": "https://aviationweek.com/air-transport/airlines-lessors/africas-air-travel-surging-airlines-are-still-losing-money"
+    },
+    "stats": [
+     {
+      "value": "113m",
+      "label": "Passengers carried, 2025",
+      "sub": "Up 15.3%, the strongest growth of any region."
+     },
+     {
+      "value": "USD 100m",
+      "label": "Expected net profit, 2026",
+      "sub": "A 0.2% margin, about 40 cents a passenger against USD 2.10 in 2025."
+     },
+     {
+      "value": "38",
+      "label": "SAATM signatories",
+      "sub": "Implementation gaps persist.",
+      "url": "https://www.afraa.org/africas-aviation-at-a-defining-moment-progress-made-but-the-road-ahead-remains-demanding/",
+      "via": "AFRAA"
+     }
+    ]
+   }
+  }
+ },
+ "news": [
+  {
+   "date": "2026-12-08",
+   "scope": "global",
+   "source": "Astana Times",
+   "url": "https://astanatimes.com/2026/12/airline-profits-to-shrink-in-2027-as-fuel-bill-hits-record-iata-says/",
+   "added": "2026-12-16",
+   "text": "IATA expects industry net profit to fall to USD 13.9 billion in 2027 from USD 21.6 billion in 2026, on a record fuel bill of USD 438 billion."
+  },
+  {
+   "date": "2026-12-08",
+   "scope": "global",
+   "source": "Astana Times",
+   "url": "https://astanatimes.com/2026/12/jet-fuel-nearly-double-in-2026-and-iata-sees-no-quick-return-to-normal/",
+   "added": "2026-12-16",
+   "text": "Global jet fuel rose 98% from January to November after the Strait of Hormuz closed in February. IATA sees no quick return to normal."
+  },
+  {
+   "date": "2026-11-23",
+   "scope": "africa",
+   "source": "Aviation Week",
+   "url": "https://aviationweek.com/air-transport/airlines-lessors/africas-air-travel-surging-airlines-are-still-losing-money",
+   "added": "2026-12-16",
+   "text": "African airlines carried 113 million passengers in 2025, up 15.3%, the fastest growth of any region, but IATA expects barely USD 100 million net profit in 2026."
+  },
+  {
+   "scope": "firm",
+   "date": "2026-12-12",
+   "source": "NewsAero",
+   "url": "https://newsaero.info/en/article/compagnies/nigerias-valuejet-secures-third-boeing-737-800",
+   "added": "2026-12-15",
+   "text": "Second Boeing 737-800, 5N-CFY, arrived in Lagos; a third, 5N-CGA, secured."
+  },
+  {
+   "scope": "nigeria",
+   "date": "2026-12-10",
+   "source": "Leadership",
+   "via": "1stafrika.com",
+   "url": "https://1stafrika.com/2026/12/13/nigerias-domestic-airlines-fuel-costs-festive-fares-and-a-warning-for-march-2027/",
+   "added": "2026-12-15",
+   "text": "Airlines warn of liquidity crisis by March 2027 as Jet A1 reaches about NGN 1,800 a litre in Lagos."
+  },
+  {
+   "scope": "firm",
+   "date": "2026-12-03",
+   "source": "ValueJet on Instagram",
+   "social": true,
+   "url": "https://www.instagram.com/p/DgfJFFwKjDr/",
+   "added": "2026-12-15",
+   "text": "Regional flights to depart from and arrive at MM2 from 7 December."
+  },
+  {
+   "scope": "firm",
+   "date": "2026-11-20",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/valuejet-restores-lagos-asaba-asaba-abuja-flights-from-20-november/?amp",
+   "added": "2026-12-15",
+   "text": "ValueJet restores daily Lagos to Asaba and Asaba to Abuja flights from 20 November."
+  },
+  {
+   "scope": "nigeria",
+   "date": "2026-11-16",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/no-nin-no-boarding-keyamo-gives-domestic-airlines-december-31-to-integrate-new-vpass-system/",
+   "added": "2026-12-15",
+   "text": "V-Pass unveiled, airlines given until 31 December 2026 to integrate."
+  },
+  {
+   "scope": "nigeria",
+   "date": "2026-09-13",
+   "source": "NCAA via BusinessDay",
+   "url": "https://businessday.ng/aviation/article/airlines-expanded-fleets-fail-to-ground-nigerias-flight-delays/?amp",
+   "added": "2026-12-15",
+   "text": "August 2026 table: ValueJet 56.7 percent delayed, least of the big three."
+  }
+ ],
+ "watch": {
+  "dates": [
+   {
+    "date": "2026-12-31",
+    "title": "V-Pass integration deadline",
+    "text": "Every Nigerian carrier must integrate passenger verification.",
+    "dial": 4
+   },
+   {
+    "date": "2027-01-01",
+    "title": "No NIN, no boarding",
+    "text": "Passengers without a NIN are not boarded from this date.",
+    "dial": 4
+   },
+   {
+    "month": "2027-03",
+    "title": "Airline liquidity warning",
+    "text": "Airlines warn of a liquidity crisis by March 2027 without intervention.",
+    "dial": 1
+   }
+  ],
+  "open": [
+   {
+    "title": "5N-CFY entry into service",
+    "text": "Arrived in Lagos about 12 Dec. Induction is unverified.",
+    "dial": 3
+   },
+   {
+    "title": "5N-CGA delivery",
+    "text": "Secured, still in the United States at last report.",
+    "dial": 3
+   },
+   {
+    "title": "Kano and Yola",
+    "text": "Operating status is unverified.",
+    "dial": 3
+   },
+   {
+    "title": "Libreville, Abidjan, Monrovia",
+    "text": "Announced, not launched.",
+    "dial": 3
+   },
+   {
+    "title": "NCAA September to November table",
+    "text": "Not found as of 13 Dec 2026. August 2026 is still the latest.",
+    "dial": 2
+   },
+   {
+    "title": "Third CRJ1000",
+    "text": "Reportedly going to Aero Contractors. Unverified.",
+    "dial": 4
+   }
+  ]
+ },
+ "team": [],
+ "log": [
+  {
+   "date": "2026-12-16",
+   "section": "industry",
+   "added": "2026-12-16",
+   "text": "Global and Africa context added: IATA December outlook and the AFRAA assembly figures.",
+   "source": "Astana Times",
+   "url": "https://astanatimes.com/2026/12/airline-profits-to-shrink-in-2027-as-fuel-bill-hits-record-iata-says/"
+  },
+  {
+   "date": "2026-12-15",
+   "section": "news",
+   "added": "2026-12-15",
+   "text": "News checked to 15 Dec. Six items logged. No team items found."
+  },
+  {
+   "date": "2026-12-13",
+   "section": "delays",
+   "added": "2026-12-15",
+   "text": "No NCAA table for September to November found. August 2026 remains the latest."
+  },
+  {
+   "date": "2026-12-13",
+   "section": "fleet",
+   "added": "2026-12-15",
+   "text": "Fleet baseline set: 8 in service, 1 arrived awaiting entry into service, 1 secured abroad."
+  },
+  {
+   "date": "2026-12-13",
+   "section": "fleet",
+   "added": "2026-12-15",
+   "text": "Routes baseline set: 9 domestic airports and 2 regional routes operating. Kano and Yola unverified."
+  },
+  {
+   "date": "2026-12-12",
+   "section": "fleet",
+   "added": "2026-12-15",
+   "text": "5N-CFY arrived in Lagos, awaiting entry into service.",
+   "source": "NewsAero",
+   "url": "https://newsaero.info/en/article/compagnies/nigerias-valuejet-secures-third-boeing-737-800"
+  },
+  {
+   "date": "2026-12-12",
+   "section": "fleet",
+   "added": "2026-12-15",
+   "text": "5N-CGA secured, still in the United States at last report.",
+   "source": "NewsAero",
+   "url": "https://newsaero.info/en/article/compagnies/nigerias-valuejet-secures-third-boeing-737-800"
+  },
+  {
+   "date": "2026-12-10",
+   "section": "fuel",
+   "added": "2026-12-15",
+   "text": "Jet A1 NGN 1,800 a litre in Lagos, NGN 2,000 to 2,400 inland.",
+   "source": "Leadership",
+   "url": "https://1stafrika.com/2026/12/13/nigerias-domestic-airlines-fuel-costs-festive-fares-and-a-warning-for-march-2027/"
+  },
+  {
+   "date": "2026-12-10",
+   "section": "fuel",
+   "added": "2026-12-15",
+   "text": "Airlines warn of a liquidity crisis by March 2027 without intervention.",
+   "source": "Leadership",
+   "url": "https://1stafrika.com/2026/12/13/nigerias-domestic-airlines-fuel-costs-festive-fares-and-a-warning-for-march-2027/"
+  },
+  {
+   "date": "2026-12-03",
+   "section": "fleet",
+   "added": "2026-12-15",
+   "text": "Regional flights to move to MM2 from 7 Dec.",
+   "source": "ValueJet on Instagram",
+   "url": "https://www.instagram.com/p/DgfJFFwKjDr/"
+  },
+  {
+   "date": "2026-11-20",
+   "section": "fleet",
+   "added": "2026-12-15",
+   "text": "Asaba resumed, daily Lagos to Asaba and Asaba to Abuja.",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/valuejet-restores-lagos-asaba-asaba-abuja-flights-from-20-november/?amp"
+  },
+  {
+   "date": "2026-11-16",
+   "section": "competitors",
+   "added": "2026-12-15",
+   "text": "V-Pass unveiled. Carriers must integrate by 31 Dec 2026.",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/no-nin-no-boarding-keyamo-gives-domestic-airlines-december-31-to-integrate-new-vpass-system/"
+  },
+  {
+   "date": "2026-10-05",
+   "section": "fleet",
+   "added": "2026-12-15",
+   "text": "5N-CFZ, the first 737-800, entered service."
+  },
+  {
+   "date": "2026-09-13",
+   "section": "delays",
+   "added": "2026-12-15",
+   "text": "NCAA August table published. ValueJet 56.7 percent delayed, national average 59.9.",
+   "source": "NCAA via BusinessDay",
+   "url": "https://businessday.ng/aviation/article/airlines-expanded-fleets-fail-to-ground-nigerias-flight-delays/?amp"
+  },
+  {
+   "date": "2026-07-27",
+   "section": "fleet",
+   "added": "2026-12-15",
+   "text": "Lagos to Cotonou to Malabo suspended."
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Accountable Manager",
+   "group": "industry",
+   "definition": "The named executive personally accountable to the regulator for safe operations. At ValueJet the MD/CEO, Captain Omololu Majekodunmi, holds the role."
+  },
+  {
+   "term": "Ancillary revenue",
+   "group": "industry",
+   "definition": "Income beyond the base fare: checked bags, seat selection, food, priority boarding, commissions, and selling loyalty points to banks. The quiet profit engine of modern airlines."
+  },
+  {
+   "term": "AOC (Air Operator Certificate)",
+   "group": "industry",
+   "definition": "The NCAA licence confirming an airline has the organisation, people, aircraft, manuals and control to fly commercially and safely. It is a continuing compliance system, not a one-time permit. ValueJet received its AOC on 22 September 2022."
+  },
+  {
+   "term": "AOG (aircraft on ground)",
+   "group": "industry",
+   "definition": "An aircraft stuck out of service awaiting parts or repair. With a small fleet, one AOG can cancel a whole day of flying. The most expensive three letters in operations."
+  },
+  {
+   "term": "ASK and RPK",
+   "group": "industry",
+   "definition": "Available seat kilometres (capacity produced) and revenue passenger kilometres (capacity sold). Load factor is RPK divided by ASK."
+  },
+  {
+   "term": "Bilateral (BASA)",
+   "group": "industry",
+   "definition": "A bilateral air service agreement between two states governing routes, frequencies, capacity and which airlines may be designated. Regional expansion lives or dies on these."
+  },
+  {
+   "term": "Block hours",
+   "group": "industry",
+   "definition": "Time from leaving the gate to arriving at the gate. The unit crew duty, maintenance intervals and much airline costing are built on."
+  },
+  {
+   "term": "Breakeven load factor",
+   "group": "industry",
+   "definition": "The occupancy needed to cover costs at current yields. The higher fuel and lease costs push it, the fuller every flight must be just to stand still."
+  },
+  {
+   "term": "C-check",
+   "group": "industry",
+   "definition": "A periodic heavy maintenance inspection that takes an aircraft out of service for days to weeks. Fleet plans must be built around it, not surprised by it."
+  },
+  {
+   "term": "Cabotage",
+   "group": "industry",
+   "definition": "Domestic flying inside a country by a foreign carrier. Almost universally prohibited, which protects domestic markets like Nigeria's."
+  },
+  {
+   "term": "Cape Town Convention",
+   "group": "industry",
+   "definition": "The international treaty protecting lessors' and financiers' rights in aircraft. A country's compliance decides whether lessors will place aircraft there at sane prices."
+  },
+  {
+   "term": "Codeshare",
+   "group": "industry",
+   "definition": "One airline sells seats on another airline's flight under its own flight code. A way to offer a bigger network than you fly."
+  },
+  {
+   "term": "Dry lease",
+   "group": "industry",
+   "definition": "Aircraft only. The airline provides crew, maintenance, insurance and operational control. Cheaper than a wet lease, but the airline carries all the operational burden."
+  },
+  {
+   "term": "ETOPS",
+   "group": "industry",
+   "definition": "Extended-range twin-engine operations: approval for twin-engine aircraft to fly long stretches far from a diversion airport, mainly over oceans. Not central to ValueJet's regional flying, but it gates longer routes."
+  },
+  {
+   "term": "FAAN",
+   "group": "industry",
+   "definition": "Federal Airports Authority of Nigeria, which runs most Nigerian airports, including Murtala Muhammed International in Lagos. The landlord to every airline's hub operation."
+  },
+  {
+   "term": "Fifth freedom",
+   "group": "industry",
+   "definition": "The right to carry traffic between two foreign countries on a service originating in the carrier's home country. ValueJet's Accra to Banjul leg, on a Lagos-originating service, is the shape of it."
+  },
+  {
+   "term": "IDERA",
+   "group": "industry",
+   "definition": "Irrevocable deregistration and export request authorisation: lets a lessor deregister and export an aircraft on default without the airline's cooperation. The enforcement teeth of the Cape Town system."
+  },
+  {
+   "term": "Induction",
+   "group": "industry",
+   "definition": "Bringing a delivered aircraft into revenue service: registration, conformity checks, crew and engineer readiness, spares, manuals, NCAA approval. In Nigeria it routinely runs months behind delivery, which is why Dial 3 counts aircraft in service, not arrivals."
+  },
+  {
+   "term": "Interline",
+   "group": "industry",
+   "definition": "An agreement letting passengers and bags transfer between two airlines on one ticket, without sharing flight codes. ValueJet's Hahn Air interline gives it global distribution through travel agents."
+  },
+  {
+   "term": "IOSA",
+   "group": "industry",
+   "definition": "IATA Operational Safety Audit, the industry safety standard that partners, lessors and corporate customers look for before doing business with an airline."
+  },
+  {
+   "term": "Jet A1",
+   "group": "industry",
+   "definition": "The standard kerosene aviation turbine fuel. In Nigeria it is priced per litre, varies by airport, and at 55 to 60 percent of operating costs it is the industry's largest single expense. Dial 1 tracks it."
+  },
+  {
+   "term": "Load factor",
+   "group": "industry",
+   "definition": "Share of seats filled, weighted by distance. Revenue passenger kilometres divided by available seat kilometres. The single number that says whether capacity is being sold or flown empty."
+  },
+  {
+   "term": "MEL (minimum equipment list)",
+   "group": "industry",
+   "definition": "The approved list of items that may be unserviceable for a flight to depart legally, and for how long. It is how airlines keep flying safely with minor defects instead of cancelling."
+  },
+  {
+   "term": "MRO",
+   "group": "industry",
+   "definition": "Maintenance, repair and overhaul: the facilities and organisations that keep aircraft airworthy. Nigeria has limited heavy MRO capacity, so much work is done abroad, in dollars."
+  },
+  {
+   "term": "NCAA",
+   "group": "industry",
+   "definition": "Nigeria Civil Aviation Authority, the safety and economic regulator. It licenses airlines, publishes delay statistics, and can suspend pilots, aircraft or whole operations."
+  },
+  {
+   "term": "OTP (on-time performance)",
+   "group": "industry",
+   "definition": "Share of flights departing or arriving within 15 minutes of schedule. The NCAA delay tables in Dial 2 are the inverse: the percent delayed. In August 2026 about six in ten Nigerian domestic flights were delayed."
+  },
+  {
+   "term": "RASK and CASK",
+   "group": "industry",
+   "definition": "Revenue and cost per available seat kilometre. The unit economics of an airline: if CASK sits above RASK for long, the airline is buying growth with losses."
+  },
+  {
+   "term": "SAATM",
+   "group": "industry",
+   "definition": "Single African Air Transport Market, the African Union liberalisation framework building on the 1999 Yamoussoukro Decision. In principle it opens African skies; in practice bilaterals still rule."
+  },
+  {
+   "term": "Sector",
+   "group": "industry",
+   "definition": "One takeoff and landing: a single flight leg. Aircraft utilisation is counted in sectors and block hours per day."
+  },
+  {
+   "term": "Slot",
+   "group": "industry",
+   "definition": "Permission to take off or land at a congested airport at a specific time, allocated under use-it-or-lose-it rules. At busy airports, slots are assets."
+  },
+  {
+   "term": "State airline",
+   "group": "industry",
+   "definition": "An airline owned by a state government, such as Ibom Air, Cally Air or Gateway Air. Some are run commercially, some as political projects. For ValueJet they are simultaneously competitors and customers."
+  },
+  {
+   "term": "Turnaround",
+   "group": "industry",
+   "definition": "The ground time between an aircraft arriving and departing again: unloading, cleaning, fuelling, boarding. Short, reliable turnarounds are how small fleets fly more sectors a day."
+  },
+  {
+   "term": "Type rating",
+   "group": "industry",
+   "definition": "The licence qualification to fly or maintain a specific aircraft type. Moving from CRJs to 737s means retraining pilots and engineers, which is why fleet transitions run slowly."
+  },
+  {
+   "term": "Wet lease (ACMI)",
+   "group": "industry",
+   "definition": "Aircraft, Crew, Maintenance and Insurance supplied together by an operator to an airline, which sells the tickets and carries the commercial risk. Fast capacity, at a price."
+  },
+  {
+   "term": "Yield",
+   "group": "industry",
+   "definition": "Ticket revenue per revenue passenger kilometre. Load factor says how full the aircraft is; yield says what each filled seat actually paid."
+  },
+  {
+   "term": "5N-CFZ, 5N-CFY, 5N-CGA",
+   "group": "valuejet",
+   "definition": "Registrations of ValueJet's three 737-800s in the baseline: CFZ in service, CFY arrived in Lagos about 12 December 2026 awaiting induction, CGA secured and still in the United States. Dial 3 follows each tail."
+  },
+  {
+   "term": "Boeing 737-800",
+   "group": "valuejet",
+   "definition": "The step-up aircraft: 175 seats in single class, roughly double a CRJ900 per flight, opening longer regional routes. 5N-CFZ entered service in October 2026; later aircraft were announced with premium cabins, not yet evidenced in service."
+  },
+  {
+   "term": "Cally Air operation",
+   "group": "valuejet",
+   "definition": "Since August 2025 ValueJet manages and operates Cross River State's Cally Air CRJ1000 jets under its own AOC. A second, business-to-government revenue line: selling operational capability to a state."
+  },
+  {
+   "term": "Captain Omololu Majekodunmi",
+   "group": "valuejet",
+   "definition": "Managing Director, CEO and Accountable Manager. A pilot by background and the public face of the airline."
+  },
+  {
+   "term": "CRJ900 and CRJ1000",
+   "group": "valuejet",
+   "definition": "Bombardier regional jets of about 90 and 100 seats: the fleet ValueJet built its name on. Right-sized for thin domestic routes, limited on range and seats per flight."
+  },
+  {
+   "term": "Fare bundles (ValueLite)",
+   "group": "valuejet",
+   "definition": "Fares are sold in bundles rather than a bare seat. The entry bundle, ValueLite, has included a 23kg checked bag and 7kg cabin bag. A hybrid model: value carrier, not bare-bones low cost."
+  },
+  {
+   "term": "Gateway Air",
+   "group": "valuejet",
+   "definition": "Ogun State's airline project, built around Gateway International Airport at Iperu-Remo, with ValueJet as partner. Watch whether partnership becomes full operation, as with Cally Air."
+  },
+  {
+   "term": "Hahn Air interline",
+   "group": "valuejet",
+   "definition": "ValueJet's interline agreement with Hahn Air, which puts its flights into global travel-agent distribution systems it could not reach alone."
+  },
+  {
+   "term": "Kunle Soname",
+   "group": "valuejet",
+   "definition": "Chairman and owner. Builder of Bet9ja and Remo Stars, among other businesses. His deep-pocketed, patient ownership is ValueJet's rarest asset in a market where airlines usually die undercapitalised."
+  },
+  {
+   "term": "MMA2",
+   "group": "valuejet",
+   "definition": "Murtala Muhammed Airport Terminal 2 in Lagos, the domestic terminal ValueJet flies from; regional flights also moved to MM2 from 7 December 2026."
+  },
+  {
+   "term": "V-Pass",
+   "group": "valuejet",
+   "definition": "The passenger verification system Nigerian carriers were required to integrate by 31 December 2026. A regulatory deadline landing in the festive peak; Dial 4 watches it."
+  },
+  {
+   "term": "ValueFlyer",
+   "group": "valuejet",
+   "definition": "ValueJet's loyalty programme, with silver, gold and platinum tiers. Small today; loyalty economics matter more as the regional network grows."
+  },
+  {
+   "term": "ValueJet (VK)",
+   "group": "valuejet",
+   "definition": "Privately owned Nigerian airline, IATA code VK, ICAO code FVJ. Founded in 2018 by Kunle Soname, flying since 10 October 2022, headquartered in Ikeja GRA, Lagos, hub at Murtala Muhammed International Airport."
+  },
+  {
+   "term": "Wings for Everyone",
+   "group": "valuejet",
+   "definition": "ValueJet's tagline, from the founding thesis that only about five percent of Nigerians can afford to fly and the airline exists to reach the rest. Price and friendliness are the brand."
+  }
+ ]
+};
