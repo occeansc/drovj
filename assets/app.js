@@ -818,7 +818,7 @@ function referencePage() {
     if (state.courseSec && window.DROVJ_COURSE) return `<div class="page-in course-page"><div class="wrap">${body}</div></div>`;
   }
   else body = aboutBody();
-  return shell(band("Reference", state.ref === "glossary" ? "Industry and ValueJet terms." : state.ref === "course" ? "Aviation Crash Course, a monthly refreshed long read." : "How to read it, sources and installing."), seg + body);
+  return shell(band("Reference", state.ref === "glossary" ? "Industry and ValueJet terms." : state.ref === "course" ? "Aviation Crash Course, refreshed monthly." : "How to read it, sources and installing."), seg + body);
 }
 const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 function aboutBody() {
