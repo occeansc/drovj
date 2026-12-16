@@ -2,7 +2,7 @@
 window.DROVJ_DATA = {
  "meta": {
   "updated": "2026-12-16",
-  "baseline": "Baseline verified 12 to 13 Dec 2026. News checked to 16 Dec 2026. Global and Africa context added 16 Dec 2026.",
+  "baseline": "Fleet and routes checked 12 to 13 Dec 2026. News checked to 16 Dec 2026.",
   "schema": 2,
   "read": "Jet A1 is about NGN 1,800 a litre in Lagos, airlines are seeking a fuel subsidy, and some festive one way fares now top NGN 400,000. Eight aircraft are in service, with two more Boeing 737-800s, 5N-CGA and 5N-CFY, on the ground in Lagos awaiting induction. Air Peace began London to Owerri flights on 15 December and announced a Lagos to Manchester permit for 30 March 2027, while Enugu Air London Gatwick flights were suspended days after launch. The V-Pass deadline closes on 31 December. Globally, IATA expects industry profit to fall to USD 13.9 billion in 2027, with African carriers forecast to lose USD 100 million."
  },
@@ -136,7 +136,7 @@ window.DROVJ_DATA = {
      "reg": "5N-CFZ",
      "qty": 1,
      "seats": 175,
-     "note": "Entered service 5 Oct 2026. Single class, no premium cabin evidenced."
+     "note": "Entered service 5 Oct 2026. Single class cabin."
     }
    ],
    "pipeline": [
@@ -145,14 +145,14 @@ window.DROVJ_DATA = {
      "reg": "5N-CGA",
      "status": "arrived",
      "note": "Landed in Lagos on 10 Dec 2026, per NewsAero report of 15 Dec. Not yet in commercial service.",
-     "flag": "Induction status unverified"
+     "flag": "Entry into service date not confirmed"
     },
     {
      "type": "Boeing 737-800",
      "reg": "5N-CFY",
      "status": "arrived",
      "note": "Landed in Lagos on 12 Dec 2026, per NewsAero report of 15 Dec. Not yet in commercial service.",
-     "flag": "Induction status unverified"
+     "flag": "Entry into service date not confirmed"
     }
    ],
    "source": {
@@ -518,7 +518,7 @@ window.DROVJ_DATA = {
    "source": "Prime Business Africa",
    "url": "https://www.primebusiness.africa/air-peace-gets-uk-permit-for-lagos-manchester-route-to-launch-30-march-2027/",
    "added": "2026-12-16",
-   "text": "Air Peace announced on Instagram a UK permit for Lagos to Manchester flights from 30 March 2027, a permit not independently verified with the UK regulator at press time."
+   "text": "Air Peace announced on Instagram a UK permit for Lagos to Manchester flights from 30 March 2027, a permit not confirmed with the UK regulator."
   },
   {
    "date": "2026-12-15",
@@ -616,19 +616,19 @@ window.DROVJ_DATA = {
    {
     "date": "2027-03-30",
     "title": "Air Peace Lagos to Manchester announced start",
-    "text": "Announced on Instagram on 15 Dec 2026. Permit not independently verified at press time.",
+    "text": "Announced on Instagram on 15 Dec 2026. Permit not confirmed with the UK regulator.",
     "dial": 4
    }
   ],
   "open": [
    {
     "title": "5N-CGA and 5N-CFY entry into service",
-    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 15 Dec. Induction is unverified.",
+    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 15 Dec. No confirmed date for either aircraft to start flying passengers.",
     "dial": 3
    },
    {
     "title": "Kano and Yola",
-    "text": "Operating status is unverified.",
+    "text": "No confirmation that ValueJet is flying to Kano or Yola.",
     "dial": 3
    },
    {
@@ -643,7 +643,7 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Third CRJ1000",
-    "text": "Reportedly going to Aero Contractors. Unverified.",
+    "text": "Reported to be going to Aero Contractors, not confirmed.",
     "dial": 4
    },
    {
@@ -653,7 +653,7 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Air Peace Manchester permit",
-    "text": "Announced for 30 Mar 2027. Permit details were not independently verified with the UK regulator at press time.",
+    "text": "Announced for 30 Mar 2027. Permit details not confirmed with the UK regulator.",
     "dial": 4
    }
   ]
@@ -692,13 +692,13 @@ window.DROVJ_DATA = {
    "date": "2026-12-13",
    "section": "fleet",
    "added": "2026-12-15",
-   "text": "Fleet baseline set: 8 in service, 1 arrived awaiting entry into service, 1 secured abroad."
+   "text": "8 aircraft in service, 1 arrived awaiting entry into service, 1 secured abroad."
   },
   {
    "date": "2026-12-13",
    "section": "fleet",
    "added": "2026-12-15",
-   "text": "Routes baseline set: 9 domestic airports and 2 regional routes operating. Kano and Yola unverified."
+   "text": "9 domestic airports and 2 regional routes operating. Kano and Yola awaiting verification."
   },
   {
    "date": "2026-12-12",
@@ -780,7 +780,7 @@ window.DROVJ_DATA = {
    "date": "2026-12-15",
    "section": "fleet",
    "added": "2026-12-16",
-   "text": "Fleet updated: 5N-CGA landed in Lagos on 10 Dec and 5N-CFY on 12 Dec. Both await induction and are not in commercial service. This resolves the earlier 5N-CGA delivery question.",
+   "text": "Fleet updated: 5N-CGA landed in Lagos on 10 Dec and 5N-CFY on 12 Dec. Both await induction and are not in commercial service.",
    "source": "NewsAero",
    "url": "https://travelnews.africa/news-single.html?id=18927"
   },
