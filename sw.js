@@ -1,5 +1,5 @@
 /* DROVJ service worker. Bump VERSION when shipping new code files. */
-const VERSION = "drovj-v5";
+const VERSION = "drovj-v6";
 const CORE = ["./", "index.html", "assets/app.css", "assets/app.js", "assets/fonts/source-serif-4.woff2", "assets/fonts/inter.woff2",
   "data/data.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png"];
 
