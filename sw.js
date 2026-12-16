@@ -1,7 +1,7 @@
 /* DROVJ service worker.
    Code and data: network first (3 s), falling back to the saved copy, so a push to GitHub shows up on the next open
    without anyone bumping a version. Fonts, icons and launch screens: saved copy first. */
-const VERSION = "drovj-v12";
+const VERSION = "drovj-v13";
 const CORE = ["./", "index.html", "assets/app.css", "assets/app.js", "assets/fonts/source-serif-4.woff2", "assets/fonts/inter.woff2",
   "data/data.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png"];
 const STATIC = /\.(?:woff2|png|svg)$/;
@@ -18,7 +18,7 @@ const withTimeout = (p, ms) => new Promise((res, rej) => { const t = setTimeout(
 async function networkFirst(req, key) {
   const c = await caches.open(VERSION);
   try {
-    const r = await withTimeout(fetch(req), 3000);
+    const r = await withTimeout(fetch(req, {cache: "no-store"}), 5000);
     if (r.ok) c.put(key, r.clone());
     return r;
   } catch {
