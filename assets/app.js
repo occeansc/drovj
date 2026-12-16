@@ -297,17 +297,17 @@ function routesPanel() {
   const pill = (i, cls, icon) => `<li class="pill ${cls}">${icon ? ic(icon) : ""}${esc(i.name)}</li>`;
   const lines = (arr, cls, icon) => arr.length ? `<ul class="pills">${arr.map(i => pill(i, cls, icon)).join("")}</ul>` : "";
   const rn = dom.filter(i => i.note).map(i => `<b>${esc(i.name)}.</b> ${esc(i.note)}${i.url ? ` <a href="${esc(safe(i.url))}" target="_blank" rel="noopener noreferrer">Source${ic("ext")}</a>` : ""}`);
-  const rl = arr => `<ul class="rl">${arr.map(i => `<li><b>${esc(i.name)}</b><span>${esc(i.note || "")}</span></li>`).join("")}</ul>`;
+  const rl = arr => arr.length ? `<ul class="rl">${arr.map(i => `<li><b>${esc(i.name)}</b><span>${esc(i.note || "")}</span></li>`).join("")}</ul>` : "";
   const grp = (cls, icon, label, sub, body) => body ? `<div class="grp"><h3 class="glabel ${cls}">${ic(icon)}${label}${sub ? `<span class="gsub">${sub}</span>` : ""}</h3>${body}</div>` : "";
   return `<div class="hero"><span class="big num">${dom.length}</span><span class="per">domestic airports and ${reg.length} regional routes operating</span></div>
     <h3 class="scopeh">Domestic</h3>
     ${grp("ok", "check", "Operating now", "", lines(dom, "op") + (rn.length ? `<p class="rnote">${rn.join("<br>")}</p>` : ""))}
-    ${grp("hold", "q", "Awaiting verification", "Not confirmed operating", lines(by("unverified", "domestic"), "un", "q"))}
+    ${grp("hold", "q", "Awaiting verification", "", lines(by("unverified", "domestic"), "un", "q"))}
     ${grp("bad", "pause", "Suspended", "", rl(by("suspended", "domestic")))}
     ${grp("hold", "info", "Announced, not launched", "", lines(by("announced", "domestic"), "an"))}
     <h3 class="scopeh">Regional</h3>
     ${grp("ok", "check", "Operating now", "", rl(reg))}
-    ${grp("hold", "q", "Awaiting verification", "Not confirmed operating", lines(by("unverified", "regional"), "un", "q"))}
+    ${grp("hold", "q", "Awaiting verification", "", lines(by("unverified", "regional"), "un", "q"))}
     ${grp("bad", "pause", "Suspended", "", rl(by("suspended", "regional")))}
     ${grp("hold", "info", "Announced, not launched", "", lines(by("announced", "regional"), "an"))}
     ${grp("plain", "x", "Dropped", "", lines(by("dropped", "regional"), "dr"))}
