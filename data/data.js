@@ -230,43 +230,52 @@ window.DROVJ_DATA = {
     },
     {
      "name": "Kano",
-     "status": "unverified"
+     "status": "unverified",
+     "scope": "domestic"
     },
     {
      "name": "Yola",
-     "status": "unverified"
+     "status": "unverified",
+     "scope": "domestic"
     },
     {
      "name": "Lagos to Cotonou to Malabo",
      "status": "suspended",
+     "scope": "regional",
      "note": "Since 27 Jul 2026."
     },
     {
      "name": "Libreville",
      "status": "announced",
+     "scope": "regional",
      "note": "Planned in the short term per NewsAero, 15 Dec 2026. No start date found."
     },
     {
      "name": "Abidjan",
      "status": "announced",
+     "scope": "regional",
      "note": "Planned in the short term per NewsAero, 15 Dec 2026. No start date found."
     },
     {
      "name": "Monrovia",
-     "status": "announced"
+     "status": "announced",
+     "scope": "regional"
     },
     {
      "name": "Douala",
      "status": "announced",
+     "scope": "regional",
      "note": "Planned in the short term per NewsAero, 15 Dec 2026. No start date found. Previously recorded as dropped, so status needs operating evidence."
     },
     {
      "name": "Kenya",
-     "status": "target"
+     "status": "target",
+     "scope": "regional"
     },
     {
      "name": "South Africa",
-     "status": "target"
+     "status": "target",
+     "scope": "regional"
     }
    ]
   },
