@@ -292,20 +292,26 @@ function fleetPanel() {
     ${f.pipeline.length ? `<div class="gap"><h3>Not in service yet</h3><ul class="rows">${f.pipeline.map(pr).join("")}</ul></div>` : ""}`;
 }
 function routesPanel() {
-  const items = D.routes.items, by = s => items.filter(i => i.status === s);
-  const dom = items.filter(i => i.status === "operating" && i.scope === "domestic"), reg = items.filter(i => i.status === "operating" && i.scope === "regional");
+  const items = D.routes.items, by = (s, sc) => items.filter(i => i.status === s && (i.scope || "regional") === sc);
+  const dom = by("operating", "domestic"), reg = by("operating", "regional");
   const pill = (i, cls, icon) => `<li class="pill ${cls}">${icon ? ic(icon) : ""}${esc(i.name)}</li>`;
   const lines = (arr, cls, icon) => arr.length ? `<ul class="pills">${arr.map(i => pill(i, cls, icon)).join("")}</ul>` : "";
   const rn = dom.filter(i => i.note).map(i => `<b>${esc(i.name)}.</b> ${esc(i.note)}${i.url ? ` <a href="${esc(safe(i.url))}" target="_blank" rel="noopener noreferrer">Source${ic("ext")}</a>` : ""}`);
   const rl = arr => `<ul class="rl">${arr.map(i => `<li><b>${esc(i.name)}</b><span>${esc(i.note || "")}</span></li>`).join("")}</ul>`;
+  const grp = (cls, icon, label, sub, body) => body ? `<div class="grp"><h3 class="glabel ${cls}">${ic(icon)}${label}${sub ? `<span class="gsub">${sub}</span>` : ""}</h3>${body}</div>` : "";
   return `<div class="hero"><span class="big num">${dom.length}</span><span class="per">domestic airports and ${reg.length} regional routes operating</span></div>
-    <div class="grp"><h3 class="glabel ok">${ic("check")}Operating now<span class="gsub">Domestic</span></h3>${lines(dom, "op")}${rn.length ? `<p class="rnote">${rn.join("<br>")}</p>` : ""}</div>
-    <div class="grp"><h3 class="glabel ok">${ic("check")}Operating now<span class="gsub">Regional</span></h3>${rl(reg)}</div>
-    ${by("unverified").length ? `<div class="grp"><h3 class="glabel hold">${ic("q")}Awaiting verification<span class="gsub">Not confirmed operating</span></h3>${lines(by("unverified"), "un", "q")}</div>` : ""}
-    ${by("suspended").length ? `<div class="grp"><h3 class="glabel bad">${ic("pause")}Suspended</h3>${rl(by("suspended"))}</div>` : ""}
-    ${by("announced").length ? `<div class="grp"><h3 class="glabel hold">${ic("info")}Announced, not launched</h3>${lines(by("announced"), "an")}</div>` : ""}
-    ${by("dropped").length ? `<div class="grp"><h3 class="glabel plain">${ic("x")}Dropped</h3>${lines(by("dropped"), "dr")}</div>` : ""}
-    ${by("target").length ? `<div class="grp"><h3 class="glabel plain">${ic("target")}Longer-term targets</h3>${lines(by("target"), "tg")}</div>` : ""}`;
+    <h3 class="scopeh">Domestic</h3>
+    ${grp("ok", "check", "Operating now", "", lines(dom, "op") + (rn.length ? `<p class="rnote">${rn.join("<br>")}</p>` : ""))}
+    ${grp("hold", "q", "Awaiting verification", "Not confirmed operating", lines(by("unverified", "domestic"), "un", "q"))}
+    ${grp("bad", "pause", "Suspended", "", rl(by("suspended", "domestic")))}
+    ${grp("hold", "info", "Announced, not launched", "", lines(by("announced", "domestic"), "an"))}
+    <h3 class="scopeh">Regional</h3>
+    ${grp("ok", "check", "Operating now", "", rl(reg))}
+    ${grp("hold", "q", "Awaiting verification", "Not confirmed operating", lines(by("unverified", "regional"), "un", "q"))}
+    ${grp("bad", "pause", "Suspended", "", rl(by("suspended", "regional")))}
+    ${grp("hold", "info", "Announced, not launched", "", lines(by("announced", "regional"), "an"))}
+    ${grp("plain", "x", "Dropped", "", lines(by("dropped", "regional"), "dr"))}
+    ${grp("plain", "target", "Longer-term targets", "", lines(by("target", "regional"), "tg"))}`;
 }
 function dial3() {
   const f = D.fleet, S = shorts();
