@@ -1069,5 +1069,223 @@ window.DROVJ_DATA = {
    "group": "valuejet",
    "definition": "ValueJet's tagline, from the founding thesis that only about five percent of Nigerians can afford to fly and the airline exists to reach the rest. Price and friendliness are the brand."
   }
- ]
+ ],
+ "tracking": {
+  "callsign": "FVJ",
+  "history": "https://raw.githubusercontent.com/occeansc/drovj/tracker/flights.json",
+  "note": "Seed list from public registers (airfleets, ch-aviation, planefinder), checked 16 Dec 2026. The tracker also adds any aircraft it sees using the FVJ callsign. A registration here is a place to look, not a claim that the aircraft is flying.",
+  "watch": [
+   {
+    "reg": "5N-CFZ",
+    "type": "B738"
+   },
+   {
+    "reg": "5N-CGA",
+    "type": "B738"
+   },
+   {
+    "reg": "5N-CFY",
+    "type": "B738"
+   },
+   {
+    "reg": "5N-BXR",
+    "type": "CRJ9"
+   },
+   {
+    "reg": "5N-BXS",
+    "type": "CRJ9"
+   },
+   {
+    "reg": "5N-BXT",
+    "type": "CRJ9"
+   },
+   {
+    "reg": "5N-CFA",
+    "type": "CRJ9"
+   },
+   {
+    "reg": "5N-CEX",
+    "type": "CRJ9"
+   },
+   {
+    "reg": "5N-CCK",
+    "type": "CRJ7"
+   },
+   {
+    "reg": "5N-CRA",
+    "type": "CRJX",
+    "note": "Cally Air, operated by ValueJet"
+   },
+   {
+    "reg": "5N-CRB",
+    "type": "CRJX",
+    "note": "Cally Air, operated by ValueJet"
+   },
+   {
+    "reg": "5N-CRC",
+    "type": "CRJ9",
+    "note": "Cally Air, operated by ValueJet"
+   }
+  ],
+  "areas": [
+   [
+    6.6,
+    3.3,
+    250
+   ],
+   [
+    9,
+    7.3,
+    250
+   ],
+   [
+    4.9,
+    8.3,
+    200
+   ],
+   [
+    12,
+    8.5,
+    160
+   ],
+   [
+    5.6,
+    -0.2,
+    200
+   ]
+  ],
+  "airports": [
+   {
+    "c": "LOS",
+    "n": "Lagos",
+    "lat": 6.5774,
+    "lon": 3.3212
+   },
+   {
+    "c": "ABV",
+    "n": "Abuja",
+    "lat": 9.0068,
+    "lon": 7.2632
+   },
+   {
+    "c": "PHC",
+    "n": "Port Harcourt",
+    "lat": 5.0155,
+    "lon": 6.9496
+   },
+   {
+    "c": "KAN",
+    "n": "Kano",
+    "lat": 12.0476,
+    "lon": 8.5246
+   },
+   {
+    "c": "ENU",
+    "n": "Enugu",
+    "lat": 6.4743,
+    "lon": 7.5619
+   },
+   {
+    "c": "QOW",
+    "n": "Owerri",
+    "lat": 5.4271,
+    "lon": 7.206
+   },
+   {
+    "c": "CBQ",
+    "n": "Calabar",
+    "lat": 4.976,
+    "lon": 8.3472
+   },
+   {
+    "c": "BNI",
+    "n": "Benin City",
+    "lat": 6.317,
+    "lon": 5.5995
+   },
+   {
+    "c": "JOS",
+    "n": "Jos",
+    "lat": 9.6398,
+    "lon": 8.869
+   },
+   {
+    "c": "YOL",
+    "n": "Yola",
+    "lat": 9.2575,
+    "lon": 12.4304
+   },
+   {
+    "c": "QRW",
+    "n": "Warri",
+    "lat": 5.5961,
+    "lon": 5.8178
+   },
+   {
+    "c": "ABB",
+    "n": "Asaba",
+    "lat": 6.2033,
+    "lon": 6.6586
+   },
+   {
+    "c": "ILR",
+    "n": "Ilorin",
+    "lat": 8.4402,
+    "lon": 4.4939
+   },
+   {
+    "c": "KAD",
+    "n": "Kaduna",
+    "lat": 10.696,
+    "lon": 7.3201
+   },
+   {
+    "c": "MIU",
+    "n": "Maiduguri",
+    "lat": 11.8553,
+    "lon": 13.0809
+   },
+   {
+    "c": "SKO",
+    "n": "Sokoto",
+    "lat": 12.9163,
+    "lon": 5.2072
+   },
+   {
+    "c": "QUO",
+    "n": "Uyo",
+    "lat": 5.0172,
+    "lon": 7.9017
+   },
+   {
+    "c": "ACC",
+    "n": "Accra",
+    "lat": 5.6052,
+    "lon": -0.1668
+   },
+   {
+    "c": "BJL",
+    "n": "Banjul",
+    "lat": 13.338,
+    "lon": -16.6522
+   },
+   {
+    "c": "COO",
+    "n": "Cotonou",
+    "lat": 6.3573,
+    "lon": 2.3844
+   },
+   {
+    "c": "SSG",
+    "n": "Malabo",
+    "lat": 3.7553,
+    "lon": 8.7087
+   }
+  ],
+  "hubs": [
+   "LOS",
+   "ABV",
+   "PHC"
+  ]
+ }
 };
