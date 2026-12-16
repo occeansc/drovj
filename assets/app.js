@@ -666,7 +666,7 @@ function courseHome(C, all, read, marks) {
       </div>
       <div class="cring" role="img" aria-label="${done} of ${all.length} sections read, ${pct} percent">
         <svg viewBox="0 0 72 72" aria-hidden="true"><circle class="cring-bg" cx="36" cy="36" r="30"/><circle class="cring-fg" cx="36" cy="36" r="30" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${(circ * (1 - pct / 100)).toFixed(1)}"/></svg>
-        <span class="cring-v num">${pct}%</span><span class="cring-l">${done} of ${all.length} read</span>
+        <span class="cring-v num">${pct}%</span><span class="cring-l">${done}/${all.length} read</span>
       </div>
       <span class="chero-plane" aria-hidden="true">${ic("plane")}</span>
     </section>
