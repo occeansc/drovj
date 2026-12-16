@@ -26,7 +26,7 @@ window.DROVJ_DATA = {
     },
     {
      "label": "May 2026",
-     "sub": "Peak, as claimed",
+     "sub": "Peak",
      "value": 3300,
      "kind": "claim"
     },
@@ -57,7 +57,7 @@ window.DROVJ_DATA = {
    },
    "notes": [
     "February is the level operators say they paid, per Air Peace chairman Allen Onyema, reported Dec 2026.",
-    "The May peak is a claim. Reports differ."
+    "Reports of the May peak differ."
    ],
    "source": {
     "name": "Leadership",
