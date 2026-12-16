@@ -52,7 +52,7 @@ store.set("drovj.seen", DATA.meta.updated);
 let saved = new Set(store.get("drovj.saved", []));
 const persistSaved = () => store.set("drovj.saved", [...saved]);
 
-const state = {readOpen: false, scope: "all", upd: "news", ref: "glossary", courseSec: null, newsAll: false, logSec: "all", logAll: false, q: "", gq: "", gg: "all", sub: "fleet", more: {}, checked: null, offline: !navigator.onLine};
+const state = {readOpen: false, scope: "all", upd: "news", ref: "glossary", courseSec: null, courseQ: "", courseHl: "", newsAll: false, logSec: "all", logAll: false, q: "", gq: "", gg: "all", sub: "fleet", more: {}, checked: null, offline: !navigator.onLine};
 
 /* ---------- Data accessors ---------- */
 let D, G, gMap, aliasRe, aliasMap, SEARCH;
@@ -497,23 +497,227 @@ function glossaryBody() {
   return {chips, list: show.length ? grp("industry", "Industry terms") + grp("valuejet", "ValueJet terms") : `<div class="empty"><b>No terms match "${esc(state.gq)}"</b>Try a shorter word.</div>`};
 }
 
-/* ---------- Crash Course, lazy loaded ---------- */
-let courseLoading = false;
-const courseRead = () => { try { return new Set(JSON.parse(localStorage.getItem("drovj-course-read") || "[]")); } catch { return new Set(); } };
-function mdInline(s) {
-  return esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<i>$2</i>")
-    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+/* ---------- Crash Course, lazy loaded ----------
+   Content: data/course.js (window.DROVJ_COURSE), loaded only when the tab opens.
+   Structure is the monthly refresh contract: {updated, title, subtitle, intro, parts}. */
+let courseLoading = false, courseCache = null, courseAlias = null, lastTermBtn = null;
+const courseRead = () => new Set(store.get("drovj-course-read", []));
+const courseBookmarks = () => new Set(store.get("drovj-course-bookmarks", []));
+const courseFont = () => ["s", "m", "l"].includes(store.get("drovj-course-font", "m")) ? store.get("drovj-course-font", "m") : "m";
+const cWords = s => s.paras.join(" ").replace(/[#*|]/g, " ").split(/\s+/).filter(Boolean).length;
+const cMins = s => Math.max(1, Math.round(cWords(s) / 200));
+const cTitle = s => s.title.replace(/^\d+\.\d+\s+/, "");
+const cNum = s => (s.title.match(/^\d+\.\d+/) || [""])[0];
+function courseAll(C) {
+  if (courseCache && courseCache.src === C) return courseCache.all;
+  const all = [];
+  C.parts.forEach((p, pi) => p.sections.forEach(s => all.push({...s, part: p, partIdx: pi, idx: all.length, words: cWords(s), mins: cMins(s)})));
+  courseCache = {src: C, all};
+  return all;
 }
-function mdBlock(p) {
+/* Glossary matching for the course: longest alias first, case-insensitive,
+   acronyms exact case, first mention per section, never inside links or headings. */
+function buildCourseAlias() {
+  const map = new Map();
+  const add = (a, t) => { a = String(a || "").trim(); if (a.length >= 3 && a.toLowerCase() !== "valuejet" && !map.has(a.toLowerCase())) map.set(a.toLowerCase(), {alias: a, term: t}); };
+  G.forEach(g => {
+    add(g.term, g.term);
+    add(g.term.replace(/\s*\(.*\)\s*$/, ""), g.term);
+    const p = g.term.match(/\(([^)]+)\)/); if (p) add(p[1], g.term);
+    g.term.replace(/\s*\(.*\)\s*$/, "").split(/,\s*|\s+and\s+/).forEach(x => add(x, g.term));
+  });
+  [["ancillary", "Ancillary revenue"], ["ancillaries", "Ancillary revenue"],
+   ["air operator certificate", "AOC (Air Operator Certificate)"],
+   ["on-time performance", "OTP (on-time performance)"],
+   ["minimum equipment list", "MEL (minimum equipment list)"],
+   ["fare bundle", "Fare bundles (ValueLite)"], ["ValueLite", "Fare bundles (ValueLite)"],
+   ["ACMI", "Wet lease (ACMI)"], ["BASA", "Bilateral (BASA)"],
+   ["ASK", "ASK and RPK"], ["RPK", "ASK and RPK"], ["RASK", "RASK and CASK"], ["CASK", "RASK and CASK"],
+   ["CRJ900", "CRJ900 and CRJ1000"], ["CRJ1000", "CRJ900 and CRJ1000"],
+   ["Cally Air", "Cally Air operation"], ["Hahn Air", "Hahn Air interline"]]
+    .forEach(([a, t]) => { if (gMap.has(t)) add(a, t); });
+  const keys = [...map.values()].sort((a, b) => b.alias.length - a.alias.length)
+    .map(x => x.alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return {map, re: new RegExp("(^|[^A-Za-z0-9-])(" + keys.join("|") + ")(e?s)?(?![A-Za-z0-9-])", "gi")};
+}
+function linkCourseTerms(escaped, used) {
+  if (!courseAlias) courseAlias = buildCourseAlias();
+  const {map, re} = courseAlias;
+  re.lastIndex = 0;
+  return escaped.replace(re, (m, pre, core, plural) => {
+    const hit = map.get(core.toLowerCase());
+    if (!hit) return m;
+    const a = hit.alias;
+    if (a.length <= 6 && a === a.toUpperCase() && /[A-Z]/.test(a) && core !== a) return m; /* acronyms exact case */
+    if (plural && /s$/i.test(a)) return m;
+    if (used.has(hit.term)) return m;
+    used.add(hit.term);
+    return `${pre}<button type="button" class="term cterm" data-act="term" data-term="${esc(hit.term)}" aria-haspopup="dialog">${core}${plural || ""}</button>`;
+  });
+}
+function mdInline(s, used) {
+  const parts = String(s).split(/(\*\*[^*]+\*\*|\*[^*\n]+\*|\[[^\]]+\]\(https?:[^)]+\))/g);
+  return parts.map(p => {
+    if (!p) return "";
+    const link = p.match(/^\[([^\]]+)\]\((https?:[^)]+)\)$/);
+    if (link) return `<a href="${esc(safe(link[2]))}" target="_blank" rel="noopener noreferrer">${esc(link[1])}${ic("ext")}</a>`;
+    if (p.startsWith("**") && p.endsWith("**")) return `<b>${used ? linkCourseTerms(esc(p.slice(2, -2)), used) : esc(p.slice(2, -2))}</b>`;
+    if (p.startsWith("*") && p.endsWith("*") && p.length > 2) return `<i>${used ? linkCourseTerms(esc(p.slice(1, -1)), used) : esc(p.slice(1, -1))}</i>`;
+    return used ? linkCourseTerms(esc(p), used) : esc(p);
+  }).join("");
+}
+function mdBlock(p, used) {
   const lines = p.split("\n").filter(l => l.trim());
   if (p.startsWith("## ")) return `<h3 class="courseh">${mdInline(p.slice(3))}</h3>`;
   if (lines.length > 1 && lines.every(l => l.trim().startsWith("|"))) {
     const rows = lines.filter(l => !/^\|[\s:|-]+\|$/.test(l.trim())).map(l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
-    return `<div class="ctable"><table>${rows.map((r, i) => `<tr>${r.map(c => i === 0 ? `<th>${mdInline(c)}</th>` : `<td>${mdInline(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    return `<div class="ctable"><table>${rows.map((r, i) => `<tr>${r.map(c => i === 0 ? `<th>${mdInline(c, used)}</th>` : `<td>${mdInline(c, used)}</td>`).join("")}</tr>`).join("")}</table></div>`;
   }
-  if (lines.every(l => /^\s*[-*] /.test(l))) return `<ul class="clist">${lines.map(l => `<li>${mdInline(l.replace(/^\s*[-*] /, ""))}</li>`).join("")}</ul>`;
-  if (lines.every(l => /^\s*\d+\. /.test(l))) return `<ol class="clist">${lines.map(l => `<li>${mdInline(l.replace(/^\s*\d+\. /, ""))}</li>`).join("")}</ol>`;
-  return `<p>${mdInline(lines.join(" "))}</p>`;
+  if (lines.every(l => /^\s*[-*] /.test(l))) return `<ul class="clist">${lines.map(l => `<li>${mdInline(l.replace(/^\s*[-*] /, ""), used)}</li>`).join("")}</ul>`;
+  if (lines.every(l => /^\s*\d+\. /.test(l))) return `<ol class="clist cnum">${lines.map(l => `<li>${mdInline(l.replace(/^\s*\d+\. /, ""), used)}</li>`).join("")}</ol>`;
+  return `<p>${mdInline(lines.join(" "), used)}</p>`;
+}
+const cPlain = s => s.paras.join(" ").replace(/[#*|]/g, " ").replace(/\s+/g, " ");
+function cFigures(sec) {
+  const text = cPlain(sec), out = [], seen = new Set();
+  const re = /\b(?:NGN\s*)?\d[\d,]*(?:\.\d+)?\s*(?:percent|billion|million|trillion)(?:\s+dollars)?\b|\bNGN\s*[\d,]+\b/gi;
+  let m;
+  while ((m = re.exec(text)) && out.length < 3) {
+    const v = m[0].replace(/\s+/g, " ").trim(), k = v.toLowerCase();
+    if (!seen.has(k)) { seen.add(k); out.push(v); }
+  }
+  return out;
+}
+function cRow(s, read, marks) {
+  const done = read.has(s.id), marked = marks.has(s.id);
+  return `<li class="crow${done ? " done" : ""}">
+    <button type="button" class="crow-main" data-act="coursesec" data-v="${esc(s.id)}">
+      <span class="ctick ${done ? "done" : ""}" aria-hidden="true">${done ? ic("check") : `<span>${esc(cNum(s) || String(s.idx + 1))}</span>`}</span>
+      <span class="crow-t"><span class="ctitle">${esc(cTitle(s))}</span>
+      <span class="crow-m">${s.mins} min read${done ? ", read" : ""}</span></span>
+      ${ic("chevron")}
+    </button>
+    <button type="button" class="cbm${marked ? " on" : ""}" data-act="coursebm" data-v="${esc(s.id)}" aria-pressed="${marked}" aria-label="${marked ? "Remove bookmark from" : "Bookmark"} ${esc(cTitle(s))}">${ic("star")}</button>
+  </li>`;
+}
+function courseContents(C, all, read, marks) {
+  return C.parts.map((p, pi) => {
+    const secs = all.filter(s => s.partIdx === pi);
+    const done = secs.filter(s => read.has(s.id)).length;
+    const mins = secs.reduce((a, s) => a + s.mins, 0);
+    const pct = secs.length ? Math.round(done / secs.length * 100) : 0;
+    const label = p.title.split(":")[0], name = p.title.includes(":") ? p.title.split(":").slice(1).join(":").trim() : p.title;
+    return `<section class="cpart card">
+      <header class="cpart-h">
+        <span class="cpart-n" aria-hidden="true">${pi + 1}</span>
+        <div class="cpart-t"><p class="ckick">${esc(label)}</p><h3>${esc(name)}</h3>
+        <p class="cpart-m">${secs.length} sections, about ${mins} min${done ? `, ${done} read` : ""}</p></div>
+        <span class="cpart-p num">${pct}%</span>
+      </header>
+      <div class="cprog slim" role="img" aria-label="${done} of ${secs.length} sections read in ${esc(name)}"><i style="width:${pct}%"></i></div>
+      <ul class="ctoc">${secs.map(s => cRow(s, read, marks)).join("")}</ul>
+    </section>`;
+  }).join("");
+}
+function courseSearchResults(C, all, read, marks, q) {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = all.filter(s => words.every(w => (s.title + " " + cPlain(s)).toLowerCase().includes(w)));
+  if (!hits.length) return `<div class="card empty"><b>No matches in the course</b>Try a shorter word, for example fuel, lease or delays.</div>`;
+  const hl = t => {
+    let out = esc(t);
+    words.forEach(w => { out = out.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>"); });
+    return out;
+  };
+  return `<p class="cres-n">${hits.length} ${hits.length === 1 ? "section" : "sections"} match</p>` + hits.map(s => {
+    const text = cPlain(s), at = Math.max(0, text.toLowerCase().indexOf(words[0]));
+    const snip = (at > 70 ? "..." : "") + text.slice(Math.max(0, at - 70), at + 150).trim() + "...";
+    return `<article class="card cres">
+      <p class="ckick">${esc(s.part.title.split(":")[0])}${cNum(s) ? `, section ${esc(cNum(s))}` : ""}, ${s.mins} min</p>
+      <button type="button" class="cres-t" data-act="coursesec" data-v="${esc(s.id)}">${hl(cTitle(s))}</button>
+      <p class="cres-s">${hl(snip)}</p>
+    </article>`;
+  }).join("");
+}
+function courseHome(C, all, read, marks) {
+  const done = all.filter(s => read.has(s.id)).length;
+  const totalMins = all.reduce((a, s) => a + s.mins, 0);
+  const pct = all.length ? Math.round(done / all.length * 100) : 0;
+  const lastId = store.get("drovj-course-last", null);
+  const last = all.find(s => s.id === lastId);
+  const nextUnread = all.find(s => !read.has(s.id));
+  const cont = last && !read.has(last.id) ? last : (nextUnread || last || all[0]);
+  const circ = 2 * Math.PI * 30;
+  const five = (C.intro.find(p => /^\s*1\.\s/.test(p)) || "").split("\n").filter(l => /^\s*\d+\.\s/.test(l)).map(l => l.replace(/^\s*\d+\.\s*/, ""));
+  const about = C.intro.find(p => !p.startsWith("##") && !/^\s*1\.\s/.test(p)) || "";
+  const marked = all.filter(s => marks.has(s.id));
+  return `<div class="course-home">
+    <section class="chero">
+      <div class="chero-in">
+        <p class="ckick light">Reference, long read</p>
+        <h2>${esc(C.title)}</h2>
+        <p class="chero-sub">${esc(C.subtitle)}</p>
+        <div class="chero-meta">
+          <span>${all.length} sections</span><span>About ${totalMins} min in total</span>
+          <span>Updated ${esc(fmt(C.updated))}</span><span>Refreshed monthly</span>
+        </div>
+        <div class="chero-act">
+          <button type="button" class="btn primary" data-act="coursesec" data-v="${esc(cont.id)}">${done ? "Continue reading" : "Start reading"}${ic("chevron")}</button>
+          <span class="chero-next">${done === all.length ? "Course complete. Revisit any section." : `Next: ${esc(cNum(cont) ? cNum(cont) + " " : "")}${esc(cTitle(cont))}`}</span>
+        </div>
+      </div>
+      <div class="cring" role="img" aria-label="${done} of ${all.length} sections read, ${pct} percent">
+        <svg viewBox="0 0 72 72" aria-hidden="true"><circle class="cring-bg" cx="36" cy="36" r="30"/><circle class="cring-fg" cx="36" cy="36" r="30" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${(circ * (1 - pct / 100)).toFixed(1)}"/></svg>
+        <span class="cring-v num">${pct}%</span><span class="cring-l">${done} of ${all.length} read</span>
+      </div>
+      <span class="chero-plane" aria-hidden="true">${ic("plane")}</span>
+    </section>
+    <div class="fbox csearch">${ic("search")}<input id="cq" type="search" placeholder="Search the course" value="${esc(state.courseQ)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search the course">
+      <button type="button" class="iconbtn clear" data-act="courseclearq" aria-label="Clear course search" ${state.courseQ ? "" : "hidden"}>${ic("x")}</button></div>
+    <div id="cbody">${state.courseQ.trim() ? courseSearchResults(C, all, read, marks, state.courseQ.trim()) : courseHomeBody(C, all, read, marks, marked, five, about)}
+    </div>
+  </div>`;
+}
+function courseHomeBody(C, all, read, marks, marked, five, about) {
+  return `
+      ${marked.length ? `<section class="cmarks"><h3 class="chead">${ic("star")} Bookmarked</h3><div class="card"><ul class="ctoc">${marked.map(s => cRow(s, read, marks)).join("")}</ul></div></section>` : ""}
+      ${five.length ? `<section class="cfive card"><p class="ckick">Start here</p><h3>The whole subject in five sentences</h3>
+        <ol>${five.map(f => `<li>${mdInline(f, new Set())}</li>`).join("")}</ol>
+        ${about ? `<p class="cfive-about">${esc(about)}</p>` : ""}</section>` : ""}
+      ${courseContents(C, all, read, marks)}
+      <p class="cfoot">Industry terms with a dotted underline open their glossary definition in place, so reading is never interrupted.</p>`;
+}
+function courseReading(C, all, sec, read, marks) {
+  const idx = sec.idx, prev = all[idx - 1], next = all[idx + 1];
+  const used = new Set();
+  const figs = cFigures(sec);
+  const font = courseFont(), marked = marks.has(sec.id), done = read.has(sec.id);
+  const partName = sec.part.title.includes(":") ? sec.part.title.split(":").slice(1).join(":").trim() : sec.part.title;
+  const navCard = (s, label, cls) => s ? `<button type="button" class="cnav ${cls}" data-act="coursesec" data-v="${esc(s.id)}">
+      <span class="cnav-l">${label}</span><span class="cnav-t">${esc(cNum(s) ? cNum(s) + " " : "")}${esc(cTitle(s))}</span>
+      <span class="cnav-m">${s.mins} min read</span></button>` : `<span class="cnav empty"></span>`;
+  return `<div class="creadbar" aria-hidden="true"><i id="creadfill"></i></div>
+  <article class="course-read" data-font="${font}" data-sec="${esc(sec.id)}">
+    <div class="ctool">
+      <button type="button" class="cback" data-act="courseback">${ic("chevron")}Contents</button>
+      <div class="ctool-r">
+        <div class="cfont" role="group" aria-label="Text size">
+          ${[["s", "S"], ["m", "M"], ["l", "L"]].map(([v, l]) => `<button type="button" data-act="coursefont" data-v="${v}" aria-pressed="${font === v}" aria-label="Text size ${l}">${l}</button>`).join("")}
+        </div>
+        <button type="button" class="cbm big${marked ? " on" : ""}" data-act="coursebm" data-v="${esc(sec.id)}" aria-pressed="${marked}" aria-label="${marked ? "Remove bookmark" : "Bookmark this section"}">${ic("star")}</button>
+      </div>
+    </div>
+    <header class="cread-h">
+      <p class="ckick">${esc(sec.part.title.split(":")[0])}, ${esc(partName)}${cNum(sec) ? `, section ${esc(cNum(sec))}` : ""}</p>
+      <h2>${esc(cTitle(sec))}</h2>
+      <p class="cread-m">${sec.mins} min read, section ${idx + 1} of ${all.length}${done ? ", read" : ""}</p>
+      ${figs.length >= 2 ? `<div class="cfigs" aria-label="Key figures in this section">${figs.map(f => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
+    </header>
+    <div class="cbody-text">${sec.paras.map(p => mdBlock(p, used)).join("")}</div>
+    <footer class="cread-f">
+      <button type="button" class="btn ${done ? "ghost" : "primary"} cmark" data-act="coursemark" data-v="${esc(sec.id)}" aria-pressed="${done}">${ic("check")}${done ? "Read" : "Mark as read"}</button>
+      <nav class="cnavs" aria-label="Course sections">${navCard(prev, "Previous", "prev")}${navCard(next, "Next", "next")}</nav>
+    </footer>
+  </article>`;
 }
 function courseBody() {
   const C = window.DROVJ_COURSE;
@@ -523,37 +727,84 @@ function courseBody() {
       const s = document.createElement("script");
       s.src = "data/course.js";
       s.onload = () => { courseLoading = false; if (state.ref === "course") render(true); };
-      s.onerror = () => { courseLoading = false; };
+      s.onerror = () => { courseLoading = false; const el = $(".course-loading"); if (el) el.innerHTML = "<b>Could not load the course</b>Check your connection and reopen this tab."; };
       document.head.appendChild(s);
     }
-    return `<div class="card empty"><b>Aviation Crash Course</b>Loading the course.</div>`;
+    return `<div class="card empty course-loading"><b>Aviation Crash Course</b>Loading the course.</div>`;
   }
-  const read = courseRead();
-  const all = C.parts.flatMap(p => p.sections);
-  const done = all.filter(s => read.has(s.id)).length;
-  const head = `<div class="coursehead"><h2>${esc(C.title)}</h2><p class="csub">${esc(C.subtitle)}</p>
-    <p class="cmeta">Updated ${esc(fmt(C.updated))}, refreshed monthly. ${done} of ${all.length} sections read.</p>
-    <div class="cprog" role="img" aria-label="${done} of ${all.length} sections read"><i style="width:${all.length ? Math.round(done / all.length * 100) : 0}%"></i></div></div>`;
+  const all = courseAll(C), read = courseRead(), marks = courseBookmarks();
   if (state.courseSec) {
     const sec = all.find(s => s.id === state.courseSec);
-    if (sec) {
-      const idx = all.indexOf(sec), next = all[idx + 1];
-      return head + `<article class="course card">
-        <button type="button" class="cback" data-act="courseback">${ic("chevron")}Contents</button>
-        <h3 class="courseh big">${esc(sec.title)}</h3>
-        ${sec.paras.map(mdBlock).join("")}
-        ${next ? `<button type="button" class="btn primary cnext" data-act="coursesec" data-v="${esc(next.id)}">Next: ${esc(next.title)}</button>` : ""}
-      </article>`;
+    if (sec) return courseReading(C, all, sec, read, marks);
+    state.courseSec = null;
+  }
+  return courseHome(C, all, read, marks);
+}
+function openCourseSection(id) {
+  state.courseSec = id;
+  store.set("drovj-course-last", id);
+  render(false);
+  const C = window.DROVJ_COURSE, sec = C && courseAll(C).find(s => s.id === id);
+  if (sec) document.title = `${cTitle(sec)}, Crash Course, DROVJ`;
+  const q = state.courseHl;
+  requestAnimationFrame(() => {
+    if (q) {
+      const art = $(".course-read");
+      if (art) {
+        const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          const at = node.nodeValue.toLowerCase().indexOf(q.toLowerCase());
+          if (at >= 0 && node.parentElement.closest(".cbody-text")) {
+            const range = document.createRange();
+            range.setStart(node, at); range.setEnd(node, at + q.length);
+            const mark = document.createElement("mark");
+            mark.className = "cflash";
+            try { range.surroundContents(mark); mark.scrollIntoView({block: "center"}); } catch {}
+            break;
+          }
+        }
+      }
+      state.courseHl = "";
+    } else {
+      const pos = store.get("drovj-course-pos", {})[id];
+      if (pos > 0.02 && pos < 0.98) {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        window.scrollTo({top: Math.round(max * pos), behavior: "instant"});
+      } else window.scrollTo({top: 0, behavior: "instant"});
+    }
+    updateCourseProgress();
+  });
+}
+let courseScrollTick = false;
+function updateCourseProgress() {
+  courseScrollTick = false;
+  const art = $(".course-read"), fill = $("#creadfill");
+  if (!art || !fill) return;
+  const r = art.getBoundingClientRect();
+  const total = Math.max(1, r.height - innerHeight * 0.7);
+  const pct = Math.min(1, Math.max(0, -r.top / total));
+  fill.style.width = (pct * 100).toFixed(1) + "%";
+  const id = art.dataset.sec;
+  if (pct > 0.02) {
+    const pos = store.get("drovj-course-pos", {});
+    pos[id] = Math.round(pct * 100) / 100;
+    store.set("drovj-course-pos", pos);
+  }
+  if (pct >= 0.88) {
+    const read = courseRead();
+    if (!read.has(id)) {
+      read.add(id);
+      store.set("drovj-course-read", [...read]);
+      const btn = $(".cmark");
+      if (btn) { btn.className = "btn ghost cmark"; btn.setAttribute("aria-pressed", "true"); btn.innerHTML = `${ic("check")}Read`; }
     }
   }
-  const intro = `<article class="course card">${C.intro.map(mdBlock).join("")}</article>`;
-  const contents = C.parts.map(p => `<section class="cpart"><h3>${esc(p.title)}</h3><div class="card"><ul class="ctoc">
-    ${p.sections.map(s => `<li><button type="button" data-act="coursesec" data-v="${esc(s.id)}">
-      <span class="ctick ${read.has(s.id) ? "done" : ""}">${read.has(s.id) ? ic("check") : ""}</span>
-      <span class="ctitle">${esc(s.title)}</span>${ic("chevron")}</button></li>`).join("")}
-    </ul></div></section>`).join("");
-  return head + intro + contents;
 }
+window.addEventListener("scroll", () => {
+  if (!courseScrollTick && $(".course-read")) { courseScrollTick = true; requestAnimationFrame(updateCourseProgress); }
+}, {passive: true});
+
 
 function referencePage() {
   const seg = `<div class="segwrap"><div class="seg" role="group" aria-label="Reference"><button type="button" data-act="ref" data-v="glossary" aria-pressed="${state.ref === "glossary"}">Glossary</button><button type="button" data-act="ref" data-v="course" aria-pressed="${state.ref === "course"}">Crash Course</button><button type="button" data-act="ref" data-v="about" aria-pressed="${state.ref === "about"}">About</button></div></div>`;
@@ -562,9 +813,12 @@ function referencePage() {
     const g = glossaryBody();
     body = `<div class="fbox">${ic("search")}<input id="gq" type="search" placeholder="Filter ${G.length} terms" value="${esc(state.gq)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Filter glossary"></div>
       <div class="chips" id="gchips">${g.chips}</div><div class="gl" id="glist">${g.list}</div>`;
-  } else if (state.ref === "course") body = courseBody();
+  } else if (state.ref === "course") {
+    body = courseBody();
+    if (state.courseSec && window.DROVJ_COURSE) return `<div class="page-in course-page"><div class="wrap">${body}</div></div>`;
+  }
   else body = aboutBody();
-  return shell(band("Reference", state.ref === "glossary" ? "Industry and ValueJet terms." : state.ref === "course" ? "Aviation Crash Course." : "How to read it, sources and installing."), seg + body);
+  return shell(band("Reference", state.ref === "glossary" ? "Industry and ValueJet terms." : state.ref === "course" ? "Aviation Crash Course, a monthly refreshed long read." : "How to read it, sources and installing."), seg + body);
 }
 const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 function aboutBody() {
@@ -602,10 +856,12 @@ const closeSheet = () => { if (sheet.open) sheet.close ? sheet.close() : sheet.r
 function openTerm(key) {
   const g = gMap.get(key); if (!g) return;
   const onRef = route.page === "reference" && state.ref === "glossary";
-  openSheet({title: g.term, sub: `<span class="chip ${g.group === "valuejet" ? "acc" : ""}" style="margin-top:6px">${g.group === "valuejet" ? "ValueJet" : "Industry"}</span>`, body: `<p>${xref(esc(g.definition))}</p>`,
+  const inCourse = route.page === "reference" && state.ref === "course";
+  openSheet({title: g.term, sub: `<span class="chip ${g.group === "valuejet" ? "acc" : ""}" style="margin-top:6px">${g.group === "valuejet" ? "ValueJet term" : "Industry term"}</span>`, body: `<p>${xref(esc(g.definition))}</p>`,
     foot: `<button type="button" class="btn ghost" data-act="star" data-key="${esc(termKey(g.term))}" aria-pressed="${saved.has(termKey(g.term))}" data-label="1">${ic("star")}<span>${saved.has(termKey(g.term)) ? "Saved" : "Save"}</span></button>
-      ${onRef ? "" : `<button type="button" class="btn ghost" data-act="toglossary" data-term="${esc(g.term)}">Open in glossary</button>`}`});
+      ${inCourse ? `<button type="button" class="btn primary" data-act="close">Back to reading</button>` : onRef ? "" : `<button type="button" class="btn ghost" data-act="toglossary" data-term="${esc(g.term)}">Open in glossary</button>`}`});
 }
+sheet.addEventListener("close", () => { if (lastTermBtn && document.contains(lastTermBtn)) { lastTermBtn.focus({preventScroll: true}); lastTermBtn = null; } });
 function openBrief() {
   const items = briefItems(), d = todayKey();
   openSheet({title: "Brief me", sub: `<p class="sub">${esc(WDL[dd(d).getUTCDay()])} ${esc(fmt(d))}. Ready answers from today's data.</p>`,
@@ -669,7 +925,7 @@ function render(keep) {
   else window.scrollTo({top: 0, behavior: "instant"});
   if (!keep && lastPage !== route.page) view.focus({preventScroll: true});
   lastPage = route.page;
-  updateFloat();
+  updateFloat(); updateCourseProgress();
   if (route.page === "search") { const q = $("#q"); if (q) q.focus({preventScroll:true}); }
 }
 function nav(name) {
@@ -748,7 +1004,7 @@ document.addEventListener("click", async e => {
   const act = el.dataset.act, v = el.dataset.v;
   switch (act) {
     case "close": closeSheet(); break;
-    case "term": openTerm(el.dataset.term); break;
+    case "term": lastTermBtn = el; openTerm(el.dataset.term); break;
     case "toglossary": { closeSheet(); state.gq = ""; state.gg = "all"; const k = el.dataset.term; state.ref = "glossary"; nav("glossary");
       setTimeout(() => { const t = document.getElementById("g-" + k.replace(/\W+/g, "-").toLowerCase()); if (t) { t.scrollIntoView({block: "center"}); t.animate([{background: "var(--accent-soft)"}, {background: "transparent"}], {duration: 1600}); } }, 60); break; }
     case "brief": openBrief(); break;
@@ -762,8 +1018,16 @@ document.addEventListener("click", async e => {
     case "readmore": { state.readOpen = !state.readOpen; const r = $(".read .rest"); if (r) r.hidden = !state.readOpen; el.textContent = state.readOpen ? "Show less" : "Read more"; el.setAttribute("aria-expanded", state.readOpen); break; }
     case "scope": state.scope = v; state.newsAll = false; render(true); break;
     case "logsec": state.logSec = v; state.logAll = false; render(true); break;
-    case "coursesec": { state.courseSec = v; const r = courseRead(); r.add(v); try { localStorage.setItem("drovj-course-read", JSON.stringify([...r])); } catch {} render(false); window.scrollTo(0, 0); break; }
-    case "courseback": state.courseSec = null; render(false); break;
+    case "coursesec": state.courseHl = state.courseQ.trim().split(/\s+/)[0] || ""; openCourseSection(v); break;
+    case "courseback": state.courseSec = null; state.courseHl = ""; render(false); break;
+    case "coursefont": store.set("drovj-course-font", v); { const art = $(".course-read"); if (art) art.dataset.font = v; $$("[data-act=coursefont]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); } break;
+    case "coursebm": { const marks = courseBookmarks(); marks.has(v) ? marks.delete(v) : marks.add(v); store.set("drovj-course-bookmarks", [...marks]);
+      $$(`[data-act="coursebm"][data-v="${v}"]`).forEach(b => { b.classList.toggle("on", marks.has(v)); b.setAttribute("aria-pressed", marks.has(v)); });
+      toast(marks.has(v) ? "Bookmarked" : "Bookmark removed"); break; }
+    case "coursemark": { const read = courseRead(); read.has(v) ? read.delete(v) : read.add(v); store.set("drovj-course-read", [...read]);
+      el.className = `btn ${read.has(v) ? "ghost" : "primary"} cmark`; el.setAttribute("aria-pressed", read.has(v));
+      el.innerHTML = `${ic("check")}${read.has(v) ? "Read" : "Mark as read"}`; break; }
+    case "courseclearq": state.courseQ = ""; { const i = $("#cq"); if (i) { i.value = ""; i.focus(); } const C = window.DROVJ_COURSE; if (C) { render(true); const i2 = $("#cq"); if (i2) i2.focus(); } } break;
     case "ref": state.ref = v; history.replaceState(null, "", v === "course" ? "#course" : "#reference"); render(false); break;
     case "gg": state.gg = v; { const g = glossaryBody(); $("#gchips").innerHTML = g.chips; $("#glist").innerHTML = g.list; } break;
     case "sub": state.sub = v; history.replaceState(null, "", "#dials"); $$("[data-act=sub]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); $("#fr").innerHTML = v === "fleet" ? fleetPanel() : routesPanel(); break;
@@ -774,6 +1038,10 @@ document.addEventListener("click", async e => {
 document.addEventListener("input", e => {
   if (e.target.id === "q") { state.q = e.target.value; state.more = {}; $("#results").innerHTML = resultsHtml(); $(".clear").hidden = !state.q; }
   else if (e.target.id === "gq") { state.gq = e.target.value; const g = glossaryBody(); $("#gchips").innerHTML = g.chips; $("#glist").innerHTML = g.list; }
+  else if (e.target.id === "cq") { state.courseQ = e.target.value; const C = window.DROVJ_COURSE; const clear = $(".csearch .clear"); if (clear) clear.hidden = !state.courseQ;
+    if (C) { const all = courseAll(C), read = courseRead(), marks = courseBookmarks();
+      if (state.courseQ.trim()) $("#cbody").innerHTML = courseSearchResults(C, all, read, marks, state.courseQ.trim());
+      else { render(true); const i2 = $("#cq"); if (i2) i2.focus(); } } }
 });
 document.addEventListener("keydown", e => {
   if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); nav("search"); setTimeout(() => $("#q") && $("#q").focus(), 30); }
