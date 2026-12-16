@@ -703,3 +703,7 @@ button.term.cterm:hover{color:var(--accent-text);background:var(--accent-soft);b
   .cfive{padding:28px 30px 24px}
   .course-read{padding:0 6px}
 }
+.ctable table{min-width:560px}
+.ctable th:first-child,.ctable td:first-child{min-width:130px}
+.ctable th:nth-child(2),.ctable td:nth-child(2){min-width:140px;white-space:normal}
+.ctable td{overflow-wrap:normal;word-break:normal}
