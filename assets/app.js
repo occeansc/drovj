@@ -115,7 +115,7 @@ const marketRank = () => (D.competitors.market.rows.find(r => r.focus) || {}).ra
 function shorts() {
   const f = D.fuel, fd = fuelDelta(), dl = D.delays, v = vj(), n = nat(), fl = D.fleet, c = D.competitors, m = c.market;
   const part = x => x != null ? `${x > 0 ? "up" : "down"} ${Math.abs(x)}%` : "";
-  const fuel = `NGN ${nf(f.lagos)} a litre in Lagos${fd.vsPast != null ? `, ${part(fd.vsPast)} on ${fd.past.label}` : ""}${fd.vsPeak != null ? ` and ${Math.abs(fd.vsPeak)}% ${fd.vsPeak < 0 ? "below" : "above"} the May claim` : ""}.`;
+  const fuel = `NGN ${nf(f.lagos)} a litre in Lagos${fd.vsPast != null ? `, ${part(fd.vsPast)} on ${fd.past.label}` : ""}${fd.vsPeak != null ? ` and ${Math.abs(fd.vsPeak)}% ${fd.vsPeak < 0 ? "below" : "above"} the May peak` : ""}.`;
   const gap = Math.round((n.delayedPct - v.delayedPct) * 10) / 10, rk = delayRank();
   const delays = `${v.delayedPct}% of flights delayed in ${dl.period}, ${rk === 1 ? "the lowest of the big three" : `${ordinal(rk)} of the big three`} and ${Math.abs(gap)} points ${gap >= 0 ? "under" : "over"} the national average.`;
   const arr = fl.pipeline.filter(p => p.status === "arrived"), abr = fl.pipeline.filter(p => p.status === "abroad");
@@ -139,7 +139,7 @@ function briefItems() {
   const dom = r.filter(i => i.status === "operating" && i.scope === "domestic").map(i => i.name), reg = r.filter(i => i.status === "operating" && i.scope === "regional").map(i => i.name);
   const out = [];
   out.push({k: "fuel jet a1 price cost naira litre liquidity", q: "What is fuel doing?",
-    a: `Jet A1 is NGN ${nf(f.lagos)} a litre in Lagos and NGN ${nf(f.inland[0])} to ${nf(f.inland[1])} inland (${fmt(f.fresh.date)}).${fd.vsPast != null ? ` That is ${fd.vsPast >= 0 ? "up" : "down"} ${Math.abs(fd.vsPast)}% on ${fd.past.label}'s NGN ${nf(fd.past.value)}` : ""}${fd.vsPeak != null ? ` and ${Math.abs(fd.vsPeak)}% ${fd.vsPeak < 0 ? "below" : "above"} the May claim of NGN ${nf(fd.peak.value)}` : ""}. Fuel is ${f.costShare[0]} to ${f.costShare[1]}% of operating costs. ${f.warning.text}`});
+    a: `Jet A1 is NGN ${nf(f.lagos)} a litre in Lagos and NGN ${nf(f.inland[0])} to ${nf(f.inland[1])} inland (${fmt(f.fresh.date)}).${fd.vsPast != null ? ` That is ${fd.vsPast >= 0 ? "up" : "down"} ${Math.abs(fd.vsPast)}% on ${fd.past.label}'s NGN ${nf(fd.past.value)}` : ""}${fd.vsPeak != null ? ` and ${Math.abs(fd.vsPeak)}% ${fd.vsPeak < 0 ? "below" : "above"} the May peak of NGN ${nf(fd.peak.value)}` : ""}. Fuel is ${f.costShare[0]} to ${f.costShare[1]}% of operating costs. ${f.warning.text}`});
   out.push({k: "delay delays ncaa late punctual cancellation cancellations on-time", q: "How are delays?",
     a: `In ${dl.period}, ${v.delayedPct}% of ValueJet flights were delayed, against ${list(rows)}. The national average was ${n.delayedPct}%. ${delayRank() === 1 ? "That is the lowest of the big three. " : ""}${dl.notes[0] || ""}`.trim()});
   out.push({k: "fleet aircraft plane planes 737 crj boeing induction registration seats", q: "What is the fleet?",
@@ -254,9 +254,9 @@ function dial1() {
     ${dialHead(1, `${term("Jet A1")} price`, "Naira per litre", f.fresh)}
     <p class="short">${esc(S.fuel)}</p>
     <div class="pair"><div><small>Lagos</small><span class="big num">${nf(f.lagos)}</span></div><div class="alt"><small>Inland</small><span class="v num">${nf(f.inland[0])} to ${nf(f.inland[1])}</span></div></div>
-    <div class="trend">${dl(fd.vsPast, fd.past ? esc(fd.past.label) : "")}${dl(fd.vsPeak, "the May claim")}</div>
+    <div class="trend">${dl(fd.vsPast, fd.past ? esc(fd.past.label) : "")}${dl(fd.vsPeak, "the May peak")}</div>
     ${bars(rows, max)}
-    <div class="keyline" aria-hidden="true"><span><i class="k-solid"></i>Reading</span><span><i class="k-hollow"></i>Operators' figure</span><span><i class="k-claim"></i>Claimed</span></div>
+    <div class="keyline" aria-hidden="true"><span><i class="k-solid"></i>Reading</span><span><i class="k-hollow"></i>Operators' figure</span><span><i class="k-claim"></i>Peak</span></div>
     <div class="facts"><div class="fact"><div class="v">${f.costShare[0]} to ${f.costShare[1]}%</div><p>of operating costs is fuel, by operators' figures.</p></div>
       <div class="fact warn"><div class="v">${esc(fmt(f.warning.date))}</div><p>${esc(f.warning.text)}</p></div></div>
     ${notes(f.notes)}
@@ -490,7 +490,7 @@ function referencePage() {
     body = `<div class="fbox">${ic("search")}<input id="gq" type="search" placeholder="Filter ${G.length} terms" value="${esc(state.gq)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Filter glossary"></div>
       <div class="chips" id="gchips">${g.chips}</div><div class="gl" id="glist">${g.list}</div>`;
   } else body = aboutBody();
-  return shell(band("Reference", state.ref === "glossary" ? "Industry and ValueJet terms, word for word." : "How to read it, where it comes from, how to install it."), seg + body);
+  return shell(band("Reference", state.ref === "glossary" ? "Industry and ValueJet terms." : "How to read it, where it comes from, how to install it."), seg + body);
 }
 const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 function aboutBody() {
@@ -506,7 +506,7 @@ function aboutBody() {
   return `<div class="about">
     <section class="card"><h2>How to read it</h2><ul class="keys">
       <li><span class="chip ok">${ic("check")}Solid</span><span>Real today: flying, operating or published.</span></li>
-      <li><span class="chip dash">${ic("clock")}Dashed</span><span>Promised, claimed or unverified. Not yet real.</span></li>
+      <li><span class="chip dash">${ic("clock")}Dashed</span><span>Promised or unverified. Not yet real.</span></li>
       <li><span class="age old">3 months old</span><span>Readings older than 45 days are flagged. Every number shows its age.</span></li>
       <li><span class="chip acc">${ic("star")}Saved</span><span>Stars keep news, people and terms in Updates, on this device.</span></li></ul></section>
     <section class="card"><h2>Data</h2><dl class="kv"><dt>Updated</dt><dd>${esc(fmt(DATA.meta.updated))}</dd><dt>Baseline</dt><dd>${esc(DATA.meta.baseline || "")}</dd><dt>News items</dt><dd>${n}</dd>
@@ -585,7 +585,7 @@ function render(keep) {
   view.innerHTML = PAGES[route.page]();
   document.body.dataset.page = route.page;
   document.title = route.page === "today" ? "DROVJ, Daily Read on ValueJet" : `${TITLES[route.page]}, DROVJ`;
-  paintNav(); paintRail(); reveal();
+  paintNav(); paintRail(); reveal(); const fp=$("#floatpage"); if(fp) fp.textContent=TITLES[route.page];
   if (route.anchor) { const el = document.getElementById(route.anchor); el && requestAnimationFrame(() => el.scrollIntoView({block: "start"})); }
   else if (keep && lastPage === route.page) window.scrollTo(0, y);
   else window.scrollTo(0, 0);
