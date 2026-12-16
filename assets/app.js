@@ -13,6 +13,8 @@ const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } ca
 const nf = n => Number(n).toLocaleString("en-GB");
 const plural = (n, w, p) => `${nf(n)} ${n === 1 ? w : (p || w + "s")}`;
 const ic = (n, c = "") => `<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const LIVE = window.DROVJ_LIVE || null;
+if (LIVE) LIVE.attach({ic, data: () => DATA});
 const ordinal = n => { const s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 const view = $("#view");
 
@@ -153,6 +155,8 @@ function briefItems() {
   const d = vpDays();
   out.push({k: "v-pass vpass nin boarding verification deadline", q: "What is V-Pass?",
     a: `${vp.text} ${vp.then} ${d > 0 ? `That is ${plural(d, "day")} away.` : d === 0 ? "The deadline is today." : `The deadline passed ${plural(-d, "day")} ago.`}`});
+  const lb = LIVE && LIVE.brief();
+  if (lb) out.push({k: "live aircraft airborne flying flights today positions tracking ads-b where planes", q: "Where are the aircraft?", a: lb});
   if (D.industry) out.push({k: "global africa industry world continent iata afraa saatm profit outlook beyond nigeria", q: "What is happening beyond Nigeria?",
     a: `Global: ${D.industry.global.brief || ""} Africa: ${D.industry.africa.brief || ""}`.trim()});
   return out;
@@ -176,6 +180,7 @@ function buildIndex() {
   (DATA.team || []).forEach(x => idx.push({type: "People", title: x.name || x.source || "Team", text: x.text, date: x.date, url: x.url}));
   (DATA.log || []).forEach(x => idx.push({type: "Log", title: SECT[x.section] || x.section, text: x.text, date: x.date, url: x.url}));
   G.forEach(g => idx.push({type: "Glossary", title: g.term, text: g.definition, term: g.term}));
+  idx.push({type: "Fleet", title: "Live aircraft positions and flights flown", text: "Which ValueJet aircraft are in the air now, and flights seen today, this week, month and quarter.", href: "#live", extra: "live tracking ads-b flightradar airborne flown hours radar map"});
   idx.forEach(i => i.hay = (i.title + " " + i.text + " " + (i.extra || "")).toLowerCase());
   return idx;
 }
@@ -354,7 +359,7 @@ function dial5() {
 }
 
 /* ---------- Page shells ---------- */
-const band = (title, lede) => `<header class="band"><div class="wrap"><h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ""}</div></header>`;
+const band = (title, lede) => `<header class="band"><div class="wrap"><a class="iconbtn bandsearch" href="#search" aria-label="Search">${ic("search")}</a><h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ""}</div></header>`;
 const shell = (b, body) => `<div class="page-in">${b}<div class="wrap">${body}</div></div>`;
 
 /* ---------- Today ---------- */
@@ -407,11 +412,12 @@ function today() {
   const g = G.length ? G[Math.floor(ts(t) / 864e5) % G.length] : null;
   const totd = g ? `<section class="sec o5"><header><h2>Term of the day</h2></header><div class="card totd"><h3>${esc(g.term)}</h3><p>${xref(esc(g.definition))}</p>
     <div class="row"><a href="#glossary">Open the glossary</a>${star(termKey(g.term))}</div></div></section>` : "";
+  const learn = `<section class="sec o6"><header><h2>Keep learning</h2><a class="more" href="#course">Crash Course</a></header><div id="lrnbody">${learnBody()}</div></section>`;
   return `<div class="page-in"><header class="band today"><div class="wrap">${stamp}
     <div class="band-grid"><div class="date"><span class="wd">${WDL[dt.getUTCDay()]}</span><span class="dm">${dt.getUTCDate()} ${MONL[dt.getUTCMonth()]}</span></div>
     ${(() => { const r = readParts(DATA.meta.read); return `<div class="read"><p>${esc(r.lead)}${r.rest ? `<span class="rest" ${state.readOpen ? "" : "hidden"}> ${esc(r.rest)}</span>` : ""}</p>${r.rest ? `<button type="button" class="readbtn" data-act="readmore" aria-expanded="${!!state.readOpen}">${state.readOpen ? "Show less" : "Read more"}</button>` : ""}</div>`; })()}</div>
     <div class="actions"><button type="button" class="btn primary" data-act="brief">${ic("sparkle")}Brief me</button><a class="btn ghost" href="#search">${ic("search")}Search</a></div></div></header>
-    <div class="wrap">${pulse}${newCard}<div class="today-cols"><div class="colA">${upHtml}${newsHtml}${peopleHtml}${totd}</div><div class="colB">${outHtml}${oqHtml}</div></div></div></div>`;
+    <div class="wrap">${pulse}${LIVE ? LIVE.card() : ""}${newCard}<div class="today-cols"><div class="colA">${upHtml}${newsHtml}${peopleHtml}${totd}</div><div class="colB">${outHtml}${oqHtml}${learn}</div></div></div></div>`;
 }
 
 /* ---------- Dials ---------- */
@@ -500,7 +506,7 @@ function glossaryBody() {
 /* ---------- Crash Course, lazy loaded ----------
    Content: data/course.js (window.DROVJ_COURSE), loaded only when the tab opens.
    Structure is the monthly refresh contract: {updated, title, subtitle, intro, parts}. */
-let courseLoading = false, courseCache = null, courseAlias = null, lastTermBtn = null;
+let courseCache = null, courseAlias = null, lastTermBtn = null;
 const courseRead = () => new Set(store.get("drovj-course-read", []));
 const courseBookmarks = () => new Set(store.get("drovj-course-bookmarks", []));
 const courseFont = () => ["s", "m", "l"].includes(store.get("drovj-course-font", "m")) ? store.get("drovj-course-font", "m") : "m";
@@ -682,6 +688,7 @@ function courseHomeBody(C, all, read, marks, marked, five, about) {
       ${five.length ? `<section class="cfive card"><h3>The whole subject in five sentences</h3>
         <ol>${five.map(f => `<li>${mdInline(f, new Set())}</li>`).join("")}</ol>
 </section>` : ""}
+      ${courseRoute(all, read, marks)}
       ${courseContents(C, all, read, marks)}
 `;
 }
@@ -712,26 +719,87 @@ function courseReading(C, all, sec, read, marks) {
       ${figs.length >= 2 ? `<div class="cfigs" aria-label="Key figures in this section">${figs.map(f => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
     </header>
     <div class="cbody-text">${sec.paras.map(p => mdBlock(p, used)).join("")}</div>
+    ${quizBlock(sec.id)}${courseLinksBlock(sec.id)}
     <footer class="cread-f">
       <button type="button" class="btn ${done ? "ghost" : "primary"} cmark" data-act="coursemark" data-v="${esc(sec.id)}" aria-pressed="${done}">${ic("check")}${done ? "Read" : "Mark as read"}</button>
       <nav class="cnavs" aria-label="Course sections">${navCard(prev, "Previous", "prev")}${navCard(next, "Next", "next")}</nav>
     </footer>
   </article>`;
 }
+/* ---------- Crash Course extras: links into the app, self-check quizzes, a short route ---------- */
+const COURSE_LINKS = {
+  "1.1": [["Industry context", "#dial-5"]], "1.2": [["Jet A1 price", "#dial-1"]], "1.6": [["Fleet and routes", "#dial-3"]],
+  "1.8": [["Jet A1 price", "#dial-1"], ["Industry context", "#dial-5"]], "1.9": [["Industry context", "#dial-5"]],
+  "2.1": [["Competitors", "#dial-4"]], "2.2": [["Competitors", "#dial-4"]], "2.3": [["Competitors", "#dial-4"]], "2.4": [["Competitors", "#dial-4"]],
+  "2.6": [["Jet A1 price", "#dial-1"]], "2.9": [["Routes", "#routes"]],
+  "3.4": [["Fleet and routes", "#dial-3"], ["Live aircraft", "#live"]], "3.5": [["Routes", "#routes"]], "3.6": [["Live aircraft", "#live"]],
+  "3.7": [["Competitors", "#dial-4"], ["Delays", "#dial-2"]], "3.9": [["Awaiting verification", "#today"]],
+  "4.1": [["Jet A1 price", "#dial-1"]], "4.2": [["Fleet and routes", "#dial-3"]], "4.4": [["Routes", "#routes"]],
+  "4.7": [["Delays", "#dial-2"], ["Live flights", "#live"]]
+};
+const COURSE_PATH = ["1.2", "1.3", "2.6", "3.1", "3.4", "4.8"];
+function loadScriptOnce(src, flag, done) {
+  const q = (window[flag + "Cbs"] ||= []);
+  done && q.push(done);
+  if (window[flag + "Loading"]) return;
+  window[flag + "Loading"] = true;
+  const s = document.createElement("script");
+  s.src = src + "?v=" + Date.now();
+  const fin = ok => { window[flag + "Loading"] = false; const cbs = q.splice(0); cbs.forEach(f => f(ok)); };
+  s.onload = () => fin(true); s.onerror = () => fin(false);
+  document.head.appendChild(s);
+}
+const quizStore = () => store.get("drovj-course-quiz", {});
+function quizBlock(id) {
+  const Q = window.DROVJ_QUIZ && window.DROVJ_QUIZ[id];
+  if (!Q || !Q.length) return "";
+  const ans = quizStore()[id] || [], answered = Q.filter((q, i) => ans[i] != null).length, got = Q.filter((q, i) => ans[i] === q.a).length;
+  return `<section class="cquiz" data-id="${esc(id)}" aria-label="Check yourself">
+    <header><h3>Check yourself</h3><span class="cq-s">${answered === Q.length ? `${got} of ${Q.length} right` : `${Q.length} questions`}</span></header>
+    ${Q.map((q, i) => { const sel = ans[i], done = sel != null;
+      return `<div class="cqq"><p class="cqt">${esc(q.q)}</p><div class="cqo" role="group" aria-label="Answers">${q.o.map((o, j) =>
+        `<button type="button" class="cqopt${done ? (j === q.a ? " right" : j === sel ? " wrong" : "") : ""}" data-act="quizans" data-id="${esc(id)}" data-q="${i}" data-v="${j}" ${done ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>
+        ${done ? `<p class="cqw ${sel === q.a ? "ok" : "no"}"><b>${sel === q.a ? "Right." : "Not quite."}</b> ${esc(q.why)}</p>` : ""}</div>`; }).join("")}
+    ${answered ? `<button type="button" class="txt cqreset" data-act="quizreset" data-id="${esc(id)}">Try again</button>` : ""}</section>`;
+}
+function courseLinksBlock(id) {
+  const l = COURSE_LINKS[id];
+  return l ? `<aside class="clinks" aria-label="In the app today"><h3>In the app today</h3><div class="chips wrapchips">${l.map(([t, h]) => `<a href="${h}">${esc(t)}${ic("chevron")}</a>`).join("")}</div></aside>` : "";
+}
+function courseRoute(all, read, marks) {
+  const secs = COURSE_PATH.map(id => all.find(s => s.id === id)).filter(Boolean);
+  if (secs.length < 3) return "";
+  const mins = secs.reduce((a, s) => a + s.mins, 0), left = secs.filter(s => !read.has(s.id)).length;
+  return `<section class="croute card"><header><h3>If you have ${mins} minutes</h3><p>${left ? `${secs.length} sections that carry the whole argument.` : "You have read all of these."}</p></header><ul class="ctoc">${secs.map(s => cRow(s, read, marks)).join("")}</ul></section>`;
+}
+/* the card on Today */
+function learnBody() {
+  const C = window.DROVJ_COURSE, read = courseRead();
+  if (!C) return `<button type="button" class="lrn" data-act="learnnext" data-v=""><span class="lring"><b>${read.size || ""}</b></span><span class="tx"><b>Aviation Crash Course</b><span>${read.size ? `${read.size} sections read. Pick up where you left off.` : "How the industry works, from global economics to ValueJet."}</span></span><span class="go">${ic("chevron")}</span></button>`;
+  const all = courseAll(C), done = all.filter(s => read.has(s.id)).length, pct = Math.round(done / all.length * 100);
+  const last = all.find(s => s.id === store.get("drovj-course-last", null)), next = (last && !read.has(last.id)) ? last : (all.find(s => !read.has(s.id)) || null);
+  const circ = 2 * Math.PI * 15;
+  const ring = `<span class="lring" role="img" aria-label="${done} of ${all.length} sections read"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${(circ * (1 - pct / 100)).toFixed(1)}"/></svg><b class="num">${pct}%</b></span>`;
+  return `<button type="button" class="lrn" data-act="learnnext" data-v="${next ? esc(next.id) : ""}">${ring}<span class="tx"><b>${next ? `${esc(cNum(next) ? cNum(next) + " " : "")}${esc(cTitle(next))}` : "Course complete"}</b><span>${next ? `${done ? `${done} of ${all.length} read` : "Start here"}, ${next.mins} min` : "Revisit any section from Reference."}</span></span><span class="go">${ic("chevron")}</span></button>`;
+}
+function paintLearn() { const el = $("#lrnbody"); if (el) el.innerHTML = learnBody(); }
+function warmCourse() {
+  if (window.DROVJ_COURSE || window.courseLoading) return;
+  const go = () => loadScriptOnce("data/course.js", "course", ok => { if (ok) paintLearn(); });
+  "requestIdleCallback" in window ? requestIdleCallback(go, {timeout: 4000}) : setTimeout(go, 1500);
+}
+
 function courseBody() {
   const C = window.DROVJ_COURSE;
   if (!C) {
-    if (!courseLoading) {
-      courseLoading = true;
-      const s = document.createElement("script");
-      s.src = "data/course.js?v=" + Date.now();
-      s.onload = () => { courseLoading = false; if (state.ref === "course") render(true); };
-      s.onerror = () => { courseLoading = false; const el = $(".course-loading"); if (el) el.innerHTML = "<b>Could not load the course</b>Check your connection and reopen this tab."; };
-      document.head.appendChild(s);
-    }
+    loadScriptOnce("data/course.js", "course", ok => {
+      if (ok) { if (state.ref === "course" && route.page === "reference") render(true); }
+      else { const el = $(".course-loading"); if (el) el.innerHTML = "<b>Could not load the course</b>Check your connection and reopen this tab."; }
+    });
     return `<div class="card empty course-loading"><b>Aviation Crash Course</b>Loading the course.</div>`;
   }
   const all = courseAll(C), read = courseRead(), marks = courseBookmarks();
+  if (state.courseSec && !window.DROVJ_QUIZ) loadScriptOnce("data/quiz.js", "quiz", ok => { if (ok && state.courseSec && state.ref === "course") { const sec = $(".course-read"); if (sec && !$(".cquiz")) sec.querySelector(".cbody-text").insertAdjacentHTML("afterend", quizBlock(state.courseSec)); } });
   if (state.courseSec) {
     const sec = all.find(s => s.id === state.courseSec);
     if (sec) return courseReading(C, all, sec, read, marks);
@@ -887,12 +955,16 @@ function parseRoute() {
   if (["news", "people", "log", "saved"].includes(h)) { state.upd = h; return {page: "updates"}; }
   if (h === "updates") return {page: "updates"};
   if (h === "search") return {page: "search"};
+  if (h === "live") return {page: "live"};
   if (h === "glossary" || h === "about" || h === "course") { state.ref = h; return {page: "reference"}; }
   if (h === "reference") return {page: "reference"};
   return {page: "today"};
 }
-const NAV = [["today", "Today", "pulse"], ["dials", "Dials", "gauge"], ["updates", "Updates", "news"], ["search", "Search", "search"], ["reference", "Reference", "book"]];
-const PAGES = {today, dials: dialsPage, updates: updatesPage, search: searchPage, reference: referencePage};
+const NAV = [["today", "Today", "pulse"], ["live", "Live", "live"], ["dials", "Dials", "gauge"], ["updates", "Updates", "news"], ["reference", "Reference", "book"]];
+function livePage() {
+  return `<div class="page-in"><header class="band today livehead"><div class="wrap">${LIVE ? LIVE.stamp() : ""}<h1>Live</h1><p class="lede">Where the fleet is now, and what it has flown.</p></div></header><div class="wrap">${LIVE ? LIVE.page() : ""}</div></div>`;
+}
+const PAGES = {today, live: livePage, dials: dialsPage, updates: updatesPage, search: searchPage, reference: referencePage};
 function paintNav() {
   const dot = newItems().length > 0;
   $$("[data-nav]").forEach(a => {
@@ -906,7 +978,7 @@ function paintRail() {
   el.innerHTML = `<div class="row"><span>Data ${un <= 0 ? "updated today" : un === 1 ? "updated yesterday" : `updated ${un} days ago`}</span></div>
     <div class="row"><span class="${state.offline ? "off" : "on"}">${state.offline ? "Offline" : "Online"}</span><button type="button" data-act="refresh">${ic("refresh")}Refresh</button></div>`;
 }
-const TITLES = {today: "Today", dials: "Dials", updates: "Updates", search: "Search", reference: "Reference"};
+const TITLES = {today: "Today", live: "Live", dials: "Dials", updates: "Updates", search: "Search", reference: "Reference"};
 let lastPage = null;
 const scrollMem = {};
 function render(keep) {
@@ -925,6 +997,8 @@ function render(keep) {
   if (!keep && lastPage !== route.page) view.focus({preventScroll: true});
   lastPage = route.page;
   updateFloat(); updateCourseProgress();
+  if (route.page === "today") warmCourse();
+  if (LIVE) { if (route.page === "live" || route.page === "today") LIVE.enter(route.page); else LIVE.leave(); }
   if (route.page === "search") { const q = $("#q"); if (q) q.focus({preventScroll:true}); }
 }
 function nav(name) {
@@ -986,6 +1060,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible") return;
   if (todayKey() !== lastDay) { lastDay = todayKey(); render(true); }
   if (Date.now() - lastCheck > 10 * 60 * 1000) refresh(false);
+  if (LIVE) LIVE.visible();
 });
 setInterval(() => refresh(false), 30 * 60 * 1000);
 
@@ -1023,6 +1098,10 @@ document.addEventListener("click", async e => {
     case "coursebm": { const marks = courseBookmarks(); marks.has(v) ? marks.delete(v) : marks.add(v); store.set("drovj-course-bookmarks", [...marks]);
       $$(`[data-act="coursebm"][data-v="${v}"]`).forEach(b => { b.classList.toggle("on", marks.has(v)); b.setAttribute("aria-pressed", marks.has(v)); });
       toast(marks.has(v) ? "Bookmarked" : "Bookmark removed"); break; }
+    case "quizans": { const st = quizStore(), i = +el.dataset.q; (st[el.dataset.id] ||= [])[i] = +v; store.set("drovj-course-quiz", st);
+      const box = el.closest(".cquiz"); if (box) { const y = window.scrollY; box.outerHTML = quizBlock(el.dataset.id); window.scrollTo(0, y); } break; }
+    case "quizreset": { const st = quizStore(); delete st[el.dataset.id]; store.set("drovj-course-quiz", st); const box = el.closest(".cquiz"); if (box) box.outerHTML = quizBlock(el.dataset.id); break; }
+    case "learnnext": state.ref = "course"; state.courseSec = v || null; if (v) store.set("drovj-course-last", v); nav("course"); break;
     case "coursemark": { const read = courseRead(); read.has(v) ? read.delete(v) : read.add(v); store.set("drovj-course-read", [...read]);
       el.className = `btn ${read.has(v) ? "ghost" : "primary"} cmark`; el.setAttribute("aria-pressed", read.has(v));
       el.innerHTML = `${ic("check")}${read.has(v) ? "Read" : "Mark as read"}`; break; }
