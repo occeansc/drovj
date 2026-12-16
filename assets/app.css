@@ -707,3 +707,6 @@ button.term.cterm:hover{color:var(--accent-text);background:var(--accent-soft);b
 .ctable th:first-child,.ctable td:first-child{min-width:130px}
 .ctable th:nth-child(2),.ctable td:nth-child(2){min-width:140px;white-space:normal}
 .ctable td{overflow-wrap:normal;word-break:normal}
+.cring{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cring svg{width:100%;height:100%}
+.cring-v,.cring-l{position:relative;z-index:1;white-space:nowrap}
