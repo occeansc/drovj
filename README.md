@@ -56,7 +56,7 @@ House rules the validator enforces: valid dates, http(s) links, known route stat
 
 ## When you change code
 
-If you change `index.html`, `assets/` or `manifest.webmanifest`, bump `VERSION` in `sw.js` so installed apps fetch the new files. Data changes never need this.
+Installed apps fetch code and data network-first (3 second timeout, then the saved copy), so deploys need no version bump. Offline still works from the last saved copy.
 
 ## Files
 
@@ -73,3 +73,11 @@ scripts/              data validator
 ```
 
 No build step, no dependencies. To try it locally: `python3 -m http.server` in this folder, then open `http://localhost:8000`.
+
+
+## Navigation details
+
+- The Today paragraph shows a lead with Read more.
+- Each tab remembers its scroll position; tapping the active tab returns to the top.
+- On phones, pull down at the top of any page to refresh.
+- A new version is applied the next time the app is opened.
