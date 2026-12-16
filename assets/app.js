@@ -52,7 +52,7 @@ store.set("drovj.seen", DATA.meta.updated);
 let saved = new Set(store.get("drovj.saved", []));
 const persistSaved = () => store.set("drovj.saved", [...saved]);
 
-const state = {readOpen: false, scope: "all", upd: "news", ref: "glossary", newsAll: false, logSec: "all", logAll: false, q: "", gq: "", gg: "all", sub: "fleet", more: {}, checked: null, offline: !navigator.onLine};
+const state = {readOpen: false, scope: "all", upd: "news", ref: "glossary", courseSec: null, newsAll: false, logSec: "all", logAll: false, q: "", gq: "", gg: "all", sub: "fleet", more: {}, checked: null, offline: !navigator.onLine};
 
 /* ---------- Data accessors ---------- */
 let D, G, gMap, aliasRe, aliasMap, SEARCH;
@@ -496,15 +496,75 @@ function glossaryBody() {
   const chips = [["all", "All"], ["industry", "Industry"], ["valuejet", "ValueJet"]].map(([k, l]) => `<button type="button" data-act="gg" data-v="${k}" aria-pressed="${state.gg === k}">${l}<span class="n">${cnt(k)}</span></button>`).join("");
   return {chips, list: show.length ? grp("industry", "Industry terms") + grp("valuejet", "ValueJet terms") : `<div class="empty"><b>No terms match "${esc(state.gq)}"</b>Try a shorter word.</div>`};
 }
+
+/* ---------- Crash Course, lazy loaded ---------- */
+let courseLoading = false;
+const courseRead = () => { try { return new Set(JSON.parse(localStorage.getItem("drovj-course-read") || "[]")); } catch { return new Set(); } };
+function mdInline(s) {
+  return esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<i>$2</i>")
+    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+}
+function mdBlock(p) {
+  const lines = p.split("\n").filter(l => l.trim());
+  if (p.startsWith("## ")) return `<h3 class="courseh">${mdInline(p.slice(3))}</h3>`;
+  if (lines.length > 1 && lines.every(l => l.trim().startsWith("|"))) {
+    const rows = lines.filter(l => !/^\|[\s:|-]+\|$/.test(l.trim())).map(l => l.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
+    return `<div class="ctable"><table>${rows.map((r, i) => `<tr>${r.map(c => i === 0 ? `<th>${mdInline(c)}</th>` : `<td>${mdInline(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+  }
+  if (lines.every(l => /^\s*[-*] /.test(l))) return `<ul class="clist">${lines.map(l => `<li>${mdInline(l.replace(/^\s*[-*] /, ""))}</li>`).join("")}</ul>`;
+  if (lines.every(l => /^\s*\d+\. /.test(l))) return `<ol class="clist">${lines.map(l => `<li>${mdInline(l.replace(/^\s*\d+\. /, ""))}</li>`).join("")}</ol>`;
+  return `<p>${mdInline(lines.join(" "))}</p>`;
+}
+function courseBody() {
+  const C = window.DROVJ_COURSE;
+  if (!C) {
+    if (!courseLoading) {
+      courseLoading = true;
+      const s = document.createElement("script");
+      s.src = "data/course.js";
+      s.onload = () => { courseLoading = false; if (state.ref === "course") render(true); };
+      s.onerror = () => { courseLoading = false; };
+      document.head.appendChild(s);
+    }
+    return `<div class="card empty"><b>Aviation Crash Course</b>Loading the course.</div>`;
+  }
+  const read = courseRead();
+  const all = C.parts.flatMap(p => p.sections);
+  const done = all.filter(s => read.has(s.id)).length;
+  const head = `<div class="coursehead"><h2>${esc(C.title)}</h2><p class="csub">${esc(C.subtitle)}</p>
+    <p class="cmeta">Updated ${esc(fmt(C.updated))}, refreshed monthly. ${done} of ${all.length} sections read.</p>
+    <div class="cprog" role="img" aria-label="${done} of ${all.length} sections read"><i style="width:${all.length ? Math.round(done / all.length * 100) : 0}%"></i></div></div>`;
+  if (state.courseSec) {
+    const sec = all.find(s => s.id === state.courseSec);
+    if (sec) {
+      const idx = all.indexOf(sec), next = all[idx + 1];
+      return head + `<article class="course card">
+        <button type="button" class="cback" data-act="courseback">${ic("chevron")}Contents</button>
+        <h3 class="courseh big">${esc(sec.title)}</h3>
+        ${sec.paras.map(mdBlock).join("")}
+        ${next ? `<button type="button" class="btn primary cnext" data-act="coursesec" data-v="${esc(next.id)}">Next: ${esc(next.title)}</button>` : ""}
+      </article>`;
+    }
+  }
+  const intro = `<article class="course card">${C.intro.map(mdBlock).join("")}</article>`;
+  const contents = C.parts.map(p => `<section class="cpart"><h3>${esc(p.title)}</h3><div class="card"><ul class="ctoc">
+    ${p.sections.map(s => `<li><button type="button" data-act="coursesec" data-v="${esc(s.id)}">
+      <span class="ctick ${read.has(s.id) ? "done" : ""}">${read.has(s.id) ? ic("check") : ""}</span>
+      <span class="ctitle">${esc(s.title)}</span>${ic("chevron")}</button></li>`).join("")}
+    </ul></div></section>`).join("");
+  return head + intro + contents;
+}
+
 function referencePage() {
-  const seg = `<div class="segwrap"><div class="seg" role="group" aria-label="Reference"><button type="button" data-act="ref" data-v="glossary" aria-pressed="${state.ref === "glossary"}">Glossary</button><button type="button" data-act="ref" data-v="about" aria-pressed="${state.ref === "about"}">About</button></div></div>`;
+  const seg = `<div class="segwrap"><div class="seg" role="group" aria-label="Reference"><button type="button" data-act="ref" data-v="glossary" aria-pressed="${state.ref === "glossary"}">Glossary</button><button type="button" data-act="ref" data-v="course" aria-pressed="${state.ref === "course"}">Crash Course</button><button type="button" data-act="ref" data-v="about" aria-pressed="${state.ref === "about"}">About</button></div></div>`;
   let body;
   if (state.ref === "glossary") {
     const g = glossaryBody();
     body = `<div class="fbox">${ic("search")}<input id="gq" type="search" placeholder="Filter ${G.length} terms" value="${esc(state.gq)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Filter glossary"></div>
       <div class="chips" id="gchips">${g.chips}</div><div class="gl" id="glist">${g.list}</div>`;
-  } else body = aboutBody();
-  return shell(band("Reference", state.ref === "glossary" ? "Industry and ValueJet terms." : "How to read it, sources and installing."), seg + body);
+  } else if (state.ref === "course") body = courseBody();
+  else body = aboutBody();
+  return shell(band("Reference", state.ref === "glossary" ? "Industry and ValueJet terms." : state.ref === "course" ? "Aviation Crash Course." : "How to read it, sources and installing."), seg + body);
 }
 const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 function aboutBody() {
@@ -572,7 +632,7 @@ function parseRoute() {
   if (["news", "people", "log", "saved"].includes(h)) { state.upd = h; return {page: "updates"}; }
   if (h === "updates") return {page: "updates"};
   if (h === "search") return {page: "search"};
-  if (h === "glossary" || h === "about") { state.ref = h; return {page: "reference"}; }
+  if (h === "glossary" || h === "about" || h === "course") { state.ref = h; return {page: "reference"}; }
   if (h === "reference") return {page: "reference"};
   return {page: "today"};
 }
@@ -702,7 +762,9 @@ document.addEventListener("click", async e => {
     case "readmore": { state.readOpen = !state.readOpen; const r = $(".read .rest"); if (r) r.hidden = !state.readOpen; el.textContent = state.readOpen ? "Show less" : "Read more"; el.setAttribute("aria-expanded", state.readOpen); break; }
     case "scope": state.scope = v; state.newsAll = false; render(true); break;
     case "logsec": state.logSec = v; state.logAll = false; render(true); break;
-    case "ref": state.ref = v; history.replaceState(null, "", "#reference"); render(false); break;
+    case "coursesec": { state.courseSec = v; const r = courseRead(); r.add(v); try { localStorage.setItem("drovj-course-read", JSON.stringify([...r])); } catch {} render(false); window.scrollTo(0, 0); break; }
+    case "courseback": state.courseSec = null; render(false); break;
+    case "ref": state.ref = v; history.replaceState(null, "", v === "course" ? "#course" : "#reference"); render(false); break;
     case "gg": state.gg = v; { const g = glossaryBody(); $("#gchips").innerHTML = g.chips; $("#glist").innerHTML = g.list; } break;
     case "sub": state.sub = v; history.replaceState(null, "", "#dials"); $$("[data-act=sub]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); $("#fr").innerHTML = v === "fleet" ? fleetPanel() : routesPanel(); break;
     case "hint": { state.q = v; const i = $("#q"); i.value = v; $("#results").innerHTML = resultsHtml(); $(".clear").hidden = false; i.focus(); break; }
