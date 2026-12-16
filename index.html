@@ -53,9 +53,24 @@
   <a href="#search" data-nav="search"><svg class="ic"><use href="#i-search"/></svg>Search</a>
   <a href="#reference" data-nav="reference"><svg class="ic"><use href="#i-book"/></svg>Reference</a>
 </nav>
+<div class="floatpane" id="floatpane" aria-hidden="true">
+  <a class="fp-brand" href="#today" aria-label="DROVJ Today"><img src="icons/icon-192.png" alt="" width="26" height="26"><span id="floatpage">Today</span></a>
+  <span class="fp-sep" aria-hidden="true"></span>
+  <a class="fp-btn" href="#search" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg></a>
+  <button class="fp-btn" type="button" id="floattop" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
+</div>
 <dialog class="sheet" id="sheet" aria-label="Details"></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script src="data/data.js"></script>
 <script src="assets/app.js"></script>
+<script>
+(function(){
+  var pane=document.getElementById('floatpane'),top=document.getElementById('floattop'),ticking=false;
+  function update(){ pane.classList.toggle('show',window.scrollY>240); pane.setAttribute('aria-hidden',window.scrollY>240?'false':'true'); ticking=false; }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
+  top.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  update();
+})();
+</script>
 </body>
 </html>
