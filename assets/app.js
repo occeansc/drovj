@@ -597,6 +597,16 @@ function nav(name) {
   location.replace("#" + name);
 }
 window.addEventListener("hashchange", () => render(false));
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href="#search"]');
+  if (!a) return;
+  if (route.page === "search") { const q = $("#q"); if (q) q.focus({preventScroll:true}); return; }
+  /* render synchronously inside the tap so iOS raises the keyboard at once */
+  e.preventDefault();
+  history.replaceState(null, "", "#search");
+  render(false);
+  const q = $("#q"); if (q) q.focus({preventScroll:true});
+});
 
 /* bars grow once as they scroll into view */
 let io;
