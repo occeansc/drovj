@@ -29,6 +29,16 @@
 <link rel="apple-touch-startup-image" href="splash/1320x2868.png" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
 <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Critical first paint: no unstyled flash on fresh open */
+html{background:#0c2e33}
+body{margin:0;background:#0c2e33;color:#eaf3f2;font-family:Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:light){html,body{background:#f4f1ea;color:#14252a}}
+.floatpane{opacity:0;pointer-events:none;position:fixed;top:10px;left:50%;transform:translateX(-50%)}
+.rail{display:none}
+#view{min-height:100vh}
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr)}
+</style>
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
