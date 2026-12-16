@@ -590,7 +590,7 @@ function render(keep) {
   else if (keep && lastPage === route.page) window.scrollTo(0, y);
   else window.scrollTo(0, 0);
   lastPage = route.page;
-  if (route.page === "search" && matchMedia("(min-width:1024px)").matches && !$("#q").value) $("#q").focus();
+  if (route.page === "search") { const q = $("#q"); if (q) q.focus({preventScroll:true}); }
 }
 function nav(name) {
   if (("#" + name) === location.hash || (!location.hash && name === "today")) { render(false); return; }
@@ -661,6 +661,7 @@ function setStar(key, on) {
 }
 document.addEventListener("click", async e => {
   const a = e.target.closest("a[href^='#']");
+  if (a && a.getAttribute("href") === "#search") return; /* search handler above already rendered and focused */
   if (a && !e.target.closest("[data-act]")) { e.preventDefault(); closeSheet(); nav(a.getAttribute("href").slice(1)); return; }
   const el = e.target.closest("[data-act]");
   if (!el) { if (e.target === sheet) closeSheet(); return; }
