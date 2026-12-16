@@ -167,3 +167,39 @@ Monthly refresh (1st of the month): edit only `data/course.js`, keep the structu
 
 ## Refresh pipeline verification (16 Dec 2026)
 Pipeline: cron, push helper/token, Vercel deploy, page fetch, service worker. Data and code are network-first with no-store in sw.js (v13), course.js loads cache-busted. After every push, fetch the live data file (https://drovj.vercel.app/data/data.js or data/course.js) and confirm the updated date matches what was pushed before reporting success. Never assume a push is visible.
+
+
+## Live tracker (set up once, then it runs itself)
+
+What it is: the Live tab shows which ValueJet aircraft are in the air now, and flights seen today, this week, month and quarter. Live positions are fetched by the browser from public ADS-B services. The totals come from a small log (`flights.json`) that a GitHub Action writes to a branch called `tracker` every 10 minutes (`.github/workflows/track.yml`, logic in `scripts/track.mjs`).
+
+Set up, once:
+1. GitHub, repository Settings, Actions, General, Workflow permissions: choose "Read and write permissions".
+2. Actions tab, choose "Track fleet", then "Run workflow". Confirm a `tracker` branch appears with a `flights.json` file. If nothing is written, open the run log: the line "No aggregator answered" means the flight data services were unreachable from GitHub that time, and the next run retries.
+3. Vercel: `vercel.json` in this repo switches off deployments for the `tracker` branch, so the 10 minute log never triggers a build. Check the Vercel dashboard shows no deployments from `tracker` after a few runs. If it does, add the branch to the project's ignored branches.
+4. Open the Live tab. The first day or two will show short totals; it says "Tracking since" the date the log started.
+
+Looking after it:
+- Aircraft to watch live in `tracking.watch` in `data/data.js` (registration and ICAO type code such as B738, CRJ9, CRJX, CRJ7). Registrations in `dials.fleet` are added automatically. The tracker also adds any aircraft seen using the FVJ callsign, so a new aircraft appears once it flies. The seed list came from public registers and is a place to look, not a statement that each aircraft is flying. Remove registrations that are confirmed sold or gone.
+- Add airports to `tracking.airports` (code, name, latitude, longitude) when a new destination opens. They label the radar and decide route estimates.
+- Counts are a floor. Receivers over Nigeria are patchy, so some flights are never seen. Do not quote Live totals as ValueJet's flight count. Say "flights seen on ADS-B".
+- If GitHub pauses scheduled workflows after a long quiet spell, re-enable them from the Actions tab.
+- Tests: `node --test scripts/track.test.mjs`. `node scripts/validate-data.mjs` checks the tracking block.
+
+## Crash Course quiz
+
+`data/quiz.js` holds two self-check questions per section (`window.DROVJ_QUIZ`, keyed by section id, options `o`, correct index `a`, explanation `why`). Questions are conceptual so monthly figure refreshes do not break them. When you change what a section says, re-read its two questions. The validator checks shape and that every key is a real section id.
+
+## Course text to double check
+
+A review pass flagged these in `data/course.js`. They have not been checked against sources yet, so treat each as a question and not a finding.
+- 3.2 says "three fleet types", while 3.4 lists CRJ700, CRJ900, CRJ1000 and the 737-800.
+- 3.4: the August baseline already counts one 737-800, yet 5N-CFZ is described as entering service in October.
+- 4.5 mentions "the KWAM1 episode", which 3.9 does not name.
+- 1.1: IATA is said to have halved the profit forecast, then "cut again" to 21.6 billion dollars. Half of 41 billion is about 20.5.
+- 2.2: 14 active of about 150 registered is about 9 percent, and the text says near 7.
+- 1.9: 300 million dollars at 2.10 dollars a passenger implies about 143 million passengers, against 113 million stated.
+- 3.1 says ValueJet opened a West African regional network, while 3.5 and 3.9 say Cotonou and Malabo are suspended or dropped.
+- 2.6 and 4.1 give different Jet A1 peaks (2,700 to 3,300 against near 2,900), and 2.6 mentions Dangote at 1,650 in May.
+- 2.6: "only six of 54 charges" are visible to passengers, but about eight are then listed.
+- 1.9: "Ethiopian's rivals" reads oddly. 4.2 says United Nigeria signed for six 737-800s, and 3.4 gives no number.
