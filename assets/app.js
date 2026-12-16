@@ -52,7 +52,7 @@ store.set("drovj.seen", DATA.meta.updated);
 let saved = new Set(store.get("drovj.saved", []));
 const persistSaved = () => store.set("drovj.saved", [...saved]);
 
-const state = {scope: "all", upd: "news", ref: "glossary", newsAll: false, logSec: "all", logAll: false, q: "", gq: "", gg: "all", sub: "fleet", more: {}, checked: null, offline: !navigator.onLine};
+const state = {readOpen: false, scope: "all", upd: "news", ref: "glossary", newsAll: false, logSec: "all", logAll: false, q: "", gq: "", gg: "all", sub: "fleet", more: {}, checked: null, offline: !navigator.onLine};
 
 /* ---------- Data accessors ---------- */
 let D, G, gMap, aliasRe, aliasMap, SEARCH;
@@ -210,7 +210,7 @@ function newsRow(e, kind) {
   const n = since(e.date), h = host(e.url);
   const k = kind === "team" ? teamKey(e) : newsKey(e);
   return `<li class="${isNew(e) ? "new" : ""}"><div class="nb">
-    <div class="meta"><b>${esc(e.name || e.source || "")}</b>${e.via ? `<span>via ${esc(e.via)}</span>` : ""}<span>${esc(rel(n))}</span>${e.scope ? `<span class="tag sc">${esc(SCOPES[e.scope] || e.scope)}</span>` : ""}${e.social ? '<span class="tag">Social</span>' : ""}</div>
+    <div class="meta"><b>${esc(e.name || e.source || "")}</b>${e.via ? `<span class="via">via ${esc(e.via)}</span>` : ""}<span class="when">${esc(rel(n))}</span>${e.scope ? `<span class="tag sc">${esc(SCOPES[e.scope] || e.scope)}</span>` : ""}${e.social ? '<span class="tag">Social</span>' : ""}</div>
     <p class="txt">${linkTerms(e.text)}</p>
     ${e.url ? `<a class="go" href="${esc(safe(e.url))}" target="_blank" rel="noopener noreferrer">${esc(h || "Open")}${ic("ext")}</a>` : ""}
   </div>${star(k)}</li>`;
@@ -254,7 +254,7 @@ function dial1() {
     ${dialHead(1, `${term("Jet A1")} price`, "Naira per litre", f.fresh)}
     <p class="short">${esc(S.fuel)}</p>
     <div class="pair"><div><small>Lagos</small><span class="big num">${nf(f.lagos)}</span></div><div class="alt"><small>Inland</small><span class="v num">${nf(f.inland[0])} to ${nf(f.inland[1])}</span></div></div>
-    <div class="trend">${dl(fd.vsPast, fd.past ? esc(fd.past.label) : "")}${dl(fd.vsPeak, "the May peak")}</div>
+    <div class="trend">${dl(fd.vsPast, fd.past ? esc(fd.past.label) : "")}${dl(fd.vsPeak, "May peak")}</div>
     ${bars(rows, max)}
     <div class="keyline" aria-hidden="true"><span><i class="k-solid"></i>Reading</span><span><i class="k-hollow"></i>Operators' figure</span><span><i class="k-claim"></i>Peak</span></div>
     <div class="facts"><div class="fact"><div class="v">${f.costShare[0]} to ${f.costShare[1]}%</div><p>of operating costs is fuel, by operators' figures.</p></div>
@@ -365,6 +365,14 @@ function comingUp() {
     return {...x, key, n, monthOnly: !x.date};
   }).filter(x => x.n >= -7).sort((a, b) => a.n - b.n);
 }
+/* The read: the first sentences lead, the rest opens on request */
+function readParts(text) {
+  const sents = String(text || "").trim().replace(/([.!?])\s+(?=[A-Z0-9])/g, "$1\u0001").split("\u0001").filter(Boolean);
+  let lead = "", i = 0;
+  while (i < sents.length && (i < 2 || lead.length < 150) && (lead + " " + sents[i]).length < 330) { lead += (lead ? " " : "") + sents[i]; i++; }
+  if (!lead && sents.length) { lead = sents[0]; i = 1; }
+  return {lead, rest: sents.slice(i).join(" ")};
+}
 function today() {
   const t = todayKey(), dt = dd(t), u = DATA.meta.updated, un = since(u), nn = newItems();
   const stale = un > 2;
@@ -379,37 +387,37 @@ function today() {
     ${tile("#dial-3", "In service", fleetCount(), "aircraft", arr ? `${arr} arrived, not flying yet` : "Fleet is all flying", D.fleet.fresh)}
     ${tile("#dial-4", "Domestic share", `${ordinal(marketRank())}`, `of ${D.competitors.market.carriers}`, `About ${D.competitors.market.rows.find(r => r.focus).sharePct}% of flights`, D.competitors.fresh)}
   </section>`;
-  const newCard = nn.length ? `<section class="fresh" aria-label="New since your last visit"><header><h2>New since your last visit</h2><button type="button" class="txt" data-act="seen">Mark as read</button></header>
-    <ul>${nn.slice(0, 5).map(e => `<li><span class="tag">${esc(e.kind === "news" ? "News" : e.kind === "team" ? "People" : SECNAME[e.section] || "Log")}</span><span>${linkTerms(e.text)}</span></li>`).join("")}</ul>
-    ${nn.length > 5 ? `<p class="sub" style="margin-top:6px"><a href="#updates">${nn.length - 5} more in Updates</a></p>` : ""}</section>` : "";
+  const newCard = nn.length ? `<section class="fresh" aria-label="New since your last visit"><header><h2>New since last visit<span class="cnt">${nn.length}</span></h2><button type="button" class="txt" data-act="seen">Mark as read</button></header>
+    <ul>${nn.slice(0, 3).map(e => `<li><span class="tag">${esc(e.kind === "news" ? "News" : e.kind === "team" ? "People" : SECNAME[e.section] || "Log")}</span><span class="clamp">${linkTerms(e.text)}</span></li>`).join("")}</ul>
+    <p class="fmore"><a href="#updates">${nn.length > 3 ? `See all ${nn.length} in Updates` : "Open Updates"}</a></p></section>` : "";
   const up = comingUp();
   const upHtml = up.length ? `<section class="sec o1"><header><h2>Coming up</h2></header><div class="card tl"><ul>${up.map(x => {
     const d = dd(x.key), cls = x.n >= 0 && x.n <= 30 ? "soon" : x.n < 0 ? "past" : "";
     return `<li><a class="row" href="#dial-${x.dial || 1}"><span class="d ${x.monthOnly ? "hold" : ""}"><b>${x.monthOnly ? MON[d.getUTCMonth()] : d.getUTCDate()}</b><span>${x.monthOnly ? d.getUTCFullYear() : MON[d.getUTCMonth()]}</span></span>
-      <span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></span><span class="in ${cls}">${esc(x.monthOnly ? monthRel(x.key) : inDays(x.n))}</span></a></li>`;
+      <span class="tb"><span class="in ${cls}">${esc(x.monthOnly ? monthRel(x.key) : inDays(x.n))}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></span></a></li>`;
   }).join("")}</ul></div></section>` : "";
   const oq = ((DATA.watch || {}).open || []);
-  const oqHtml = oq.length ? `<section class="sec o2"><header><h2>Awaiting verification</h2></header><div class="card oq"><ul>${oq.map(x => `<li><a href="#dial-${x.dial || 1}"><span class="q">${ic("q")}</span><span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></span><span class="go">${ic("chevron")}</span></a></li>`).join("")}</ul></div></section>` : "";
+  const oqHtml = oq.length ? `<section class="sec o4"><header><h2>Awaiting verification</h2></header><div class="card oq"><ul>${(state.more.oq ? oq : oq.slice(0, 3)).map(x => `<li><a href="#dial-${x.dial || 1}"><span class="q">${ic("q")}</span><span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></span><span class="go">${ic("chevron")}</span></a></li>`).join("")}</ul>${oq.length > 3 ? `<div class="showmore"><button type="button" data-act="smore" data-k="oq">${state.more.oq ? "Show fewer" : `Show all ${oq.length}`}</button></div>` : ""}</div></section>` : "";
   const news = (DATA.news || []).filter(e => e.scope !== "global" && e.scope !== "africa").sort((a, b) => byDate(a, b, DATA.news)).slice(0, 3);
-  const newsHtml = news.length ? `<section class="sec o3"><header><h2>Latest news</h2><a class="more" href="#news">All news</a></header><div class="card"><ul class="nl">${news.map(e => newsRow(e, "news")).join("")}</ul></div></section>` : "";
+  const newsHtml = news.length ? `<section class="sec o2"><header><h2>Latest news</h2><a class="more" href="#news">All news</a></header><div class="card"><ul class="nl">${news.map(e => newsRow(e, "news")).join("")}</ul></div></section>` : "";
   const people = (DATA.team || []).slice().sort((a, b) => byDate(a, b, DATA.team)).slice(0, 3);
-  const peopleHtml = people.length ? `<section class="sec o3"><header><h2>From the team</h2><a class="more" href="#people">All</a></header><div class="card"><ul class="nl">${people.map(e => newsRow(e, "team")).join("")}</ul></div></section>` : "";
+  const peopleHtml = people.length ? `<section class="sec o2"><header><h2>From the team</h2><a class="more" href="#people">All</a></header><div class="card"><ul class="nl">${people.map(e => newsRow(e, "team")).join("")}</ul></div></section>` : "";
   const out = (DATA.news || []).filter(e => e.scope === "global" || e.scope === "africa").sort((a, b) => byDate(a, b, DATA.news)).slice(0, 3);
-  const outHtml = out.length ? `<section class="sec o4"><header><h2>Beyond Nigeria</h2><a class="more" href="#dial-5">Industry context</a></header><div class="card"><ul class="nl">${out.map(e => newsRow(e, "news")).join("")}</ul></div></section>` : "";
+  const outHtml = out.length ? `<section class="sec o3"><header><h2>Beyond Nigeria</h2><a class="more" href="#dial-5">Industry context</a></header><div class="card"><ul class="nl">${out.map(e => newsRow(e, "news")).join("")}</ul></div></section>` : "";
   const g = G.length ? G[Math.floor(ts(t) / 864e5) % G.length] : null;
   const totd = g ? `<section class="sec o5"><header><h2>Term of the day</h2></header><div class="card totd"><h3>${esc(g.term)}</h3><p>${xref(esc(g.definition))}</p>
     <div class="row"><a href="#glossary">Open the glossary</a>${star(termKey(g.term))}</div></div></section>` : "";
   return `<div class="page-in"><header class="band today"><div class="wrap">${stamp}
     <div class="band-grid"><div class="date"><span class="wd">${WDL[dt.getUTCDay()]}</span><span class="dm">${dt.getUTCDate()} ${MONL[dt.getUTCMonth()]}</span></div>
-    <p class="read">${esc(DATA.meta.read || "")}</p></div>
+    ${(() => { const r = readParts(DATA.meta.read); return `<div class="read"><p>${esc(r.lead)}${r.rest ? `<span class="rest" ${state.readOpen ? "" : "hidden"}> ${esc(r.rest)}</span>` : ""}</p>${r.rest ? `<button type="button" class="readbtn" data-act="readmore" aria-expanded="${!!state.readOpen}">${state.readOpen ? "Show less" : "Read more"}</button>` : ""}</div>`; })()}</div>
     <div class="actions"><button type="button" class="btn primary" data-act="brief">${ic("sparkle")}Brief me</button><a class="btn ghost" href="#search">${ic("search")}Search</a></div></div></header>
-    <div class="wrap">${pulse}${newCard}<div class="today-cols"><div class="colA">${upHtml}${newsHtml}${peopleHtml}${totd}</div><div class="colB">${oqHtml}${outHtml}</div></div></div></div>`;
+    <div class="wrap">${pulse}${newCard}<div class="today-cols"><div class="colA">${upHtml}${newsHtml}${peopleHtml}${totd}</div><div class="colB">${outHtml}${oqHtml}</div></div></div></div>`;
 }
 
 /* ---------- Dials ---------- */
 function dialsPage() {
   return shell(band("Dials", "ValueJet and Nigeria in four dials, with the global and African backdrop."),
-    `<div class="chips chiprow"><a href="#dial-1">Fuel</a><a href="#dial-2">Delays</a><a href="#dial-3">Fleet and routes</a><a href="#dial-4">Competitors</a>${D.industry ? '<a href="#dial-5">Industry context</a>' : ""}</div>
+    `<div class="chips wrapchips chiprow"><a href="#dial-1">Fuel</a><a href="#dial-2">Delays</a><a href="#dial-3">Fleet and routes</a><a href="#dial-4">Competitors</a>${D.industry ? '<a href="#dial-5">Industry context</a>' : ""}</div>
     <div class="dials">${dial1()}${dial2()}${dial3()}${dial4()}${dial5()}</div>`);
 }
 
@@ -425,7 +433,7 @@ function updatesPage() {
     const scs = Object.keys(SCOPES).filter(k => n.some(e => e.scope === k)), cnt = k => k === "all" ? n.length : n.filter(e => e.scope === k).length;
     if (!scs.includes(state.scope)) state.scope = "all";
     const fl = n.filter(e => state.scope === "all" || e.scope === state.scope);
-    const chips = scs.length ? `<div class="chips" style="margin-bottom:12px">${["all", ...Object.keys(SCOPES)].filter(k => k === "all" || scs.includes(k)).map(k => `<button type="button" data-act="scope" data-v="${k}" aria-pressed="${state.scope === k}">${k === "all" ? "All" : SCOPES[k]}<span class="n">${cnt(k)}</span></button>`).join("")}</div>` : "";
+    const chips = scs.length ? `<div class="chips wrapchips">${["all", ...Object.keys(SCOPES)].filter(k => k === "all" || scs.includes(k)).map(k => `<button type="button" data-act="scope" data-v="${k}" aria-pressed="${state.scope === k}">${k === "all" ? "All" : SCOPES[k]}<span class="n">${cnt(k)}</span></button>`).join("")}</div>` : "";
     body = n.length ? chips + monthList(fl, 8, "newsAll", e => newsRow(e, "news")) : `<div class="card empty"><b>No news yet</b>New items appear here as they are logged.</div>`;
   } else if (state.upd === "people") {
     body = monthList(DATA.team, 8, "teamAll", e => newsRow(e, "team"));
@@ -434,7 +442,7 @@ function updatesPage() {
     const cnt = k => k === "all" ? log.length : log.filter(l => l.section === k).length;
     const items = log.filter(l => state.logSec === "all" || l.section === state.logSec);
     const row = e => `<li class="${isNew(e) ? "new" : ""}"><div class="nb"><div class="meta"><b>${esc(SECNAME[e.section] || e.section)}</b><span>${esc(fmtShort(e.date))}</span></div><p class="txt">${linkTerms(e.text)}</p>${e.url ? `<a class="go" href="${esc(safe(e.url))}" target="_blank" rel="noopener noreferrer">${esc(e.source || host(e.url))}${ic("ext")}</a>` : ""}</div></li>`;
-    body = `<div class="chips" style="margin-bottom:12px">${secs.map(k => `<button type="button" data-act="logsec" data-v="${k}" aria-pressed="${state.logSec === k}">${k === "all" ? "All" : esc(SECNAME[k] || k)}<span class="n">${cnt(k)}</span></button>`).join("")}</div>` + monthList(items, 14, "logAll", row);
+    body = `<div class="chips wrapchips">${secs.map(k => `<button type="button" data-act="logsec" data-v="${k}" aria-pressed="${state.logSec === k}">${k === "all" ? "All" : esc(SECNAME[k] || k)}<span class="n">${cnt(k)}</span></button>`).join("")}</div>` + monthList(items, 14, "logAll", row);
   } else {
     body = savedList();
   }
@@ -496,7 +504,7 @@ function referencePage() {
     body = `<div class="fbox">${ic("search")}<input id="gq" type="search" placeholder="Filter ${G.length} terms" value="${esc(state.gq)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Filter glossary"></div>
       <div class="chips" id="gchips">${g.chips}</div><div class="gl" id="glist">${g.list}</div>`;
   } else body = aboutBody();
-  return shell(band("Reference", state.ref === "glossary" ? "Industry and ValueJet terms." : "How to read it, where it comes from, how to install it."), seg + body);
+  return shell(band("Reference", state.ref === "glossary" ? "Industry and ValueJet terms." : "How to read it, sources and installing."), seg + body);
 }
 const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 function aboutBody() {
@@ -585,7 +593,10 @@ function paintRail() {
 }
 const TITLES = {today: "Today", dials: "Dials", updates: "Updates", search: "Search", reference: "Reference"};
 let lastPage = null;
+const scrollMem = {};
 function render(keep) {
+  const prevRoute = route && route.page;
+  if (prevRoute && lastPage) scrollMem[lastPage] = window.scrollY;
   route = parseRoute();
   const y = window.scrollY;
   view.innerHTML = PAGES[route.page]();
@@ -594,12 +605,15 @@ function render(keep) {
   paintNav(); paintRail(); reveal(); const fp=$("#floatpage"); if(fp) fp.textContent=TITLES[route.page];
   if (route.anchor) { const el = document.getElementById(route.anchor); el && requestAnimationFrame(() => el.scrollIntoView({block: "start"})); }
   else if (keep && lastPage === route.page) window.scrollTo(0, y);
-  else window.scrollTo(0, 0);
+  else if (!keep && lastPage && lastPage !== route.page && scrollMem[route.page] > 0 && route.page !== "search") window.scrollTo({top: scrollMem[route.page], behavior: "instant"});
+  else window.scrollTo({top: 0, behavior: "instant"});
+  if (!keep && lastPage !== route.page) view.focus({preventScroll: true});
   lastPage = route.page;
+  updateFloat();
   if (route.page === "search") { const q = $("#q"); if (q) q.focus({preventScroll:true}); }
 }
 function nav(name) {
-  if (("#" + name) === location.hash || (!location.hash && name === "today")) { render(false); return; }
+  if (("#" + name) === location.hash || (!location.hash && name === "today")) { window.scrollTo({top: 0, behavior: "smooth"}); return; }
   location.replace("#" + name);
 }
 window.addEventListener("hashchange", () => render(false));
@@ -683,8 +697,9 @@ document.addEventListener("click", async e => {
     case "seen": prevSeen = DATA.meta.updated; render(true); break;
     case "star": { const on = el.getAttribute("aria-pressed") !== "true"; setStar(el.dataset.key, on); if (route.page === "updates" && state.upd === "saved") render(true); else if (route.page === "updates") $$(".seg button[data-v=saved] .n").forEach(n => n.textContent = saved.size || ""); break; }
     case "more": state[el.dataset.k] = !state[el.dataset.k]; render(true); break;
-    case "smore": state.more[el.dataset.k] = !state.more[el.dataset.k]; $("#results").innerHTML = resultsHtml(); break;
+    case "smore": state.more[el.dataset.k] = !state.more[el.dataset.k]; if (el.dataset.k === "oq") render(true); else $("#results").innerHTML = resultsHtml(); break;
     case "upd": state.upd = v; history.replaceState(null, "", "#updates"); render(true); break;
+    case "readmore": { state.readOpen = !state.readOpen; const r = $(".read .rest"); if (r) r.hidden = !state.readOpen; el.textContent = state.readOpen ? "Show less" : "Read more"; el.setAttribute("aria-expanded", state.readOpen); break; }
     case "scope": state.scope = v; state.newsAll = false; render(true); break;
     case "logsec": state.logSec = v; state.logAll = false; render(true); break;
     case "ref": state.ref = v; history.replaceState(null, "", "#reference"); render(false); break;
@@ -702,11 +717,44 @@ document.addEventListener("keydown", e => {
   if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); nav("search"); setTimeout(() => $("#q") && $("#q").focus(), 30); }
 });
 
+/* ---------- Floating pane and pull to refresh ---------- */
+const fpane = $("#floatpane");
+let fpTick = false;
+function updateFloat() {
+  fpTick = false; if (!fpane) return;
+  const on = window.scrollY > 240;
+  fpane.classList.toggle("show", on); fpane.setAttribute("aria-hidden", on ? "false" : "true");
+  $$("a,button", fpane).forEach(x => x.tabIndex = on ? 0 : -1);
+}
+window.addEventListener("scroll", () => { if (!fpTick) { fpTick = true; requestAnimationFrame(updateFloat); } }, {passive: true});
+const ft = $("#floattop"); ft && ft.addEventListener("click", () => window.scrollTo({top: 0, behavior: "smooth"}));
+(() => {
+  const ptr = $("#ptr"); if (!ptr) return;
+  let y0 = null, dy = 0;
+  const reset = () => { ptr.classList.remove("pulling"); ptr.style.opacity = ""; ptr.style.transform = ""; y0 = null; dy = 0; };
+  window.addEventListener("touchstart", e => { y0 = (window.scrollY <= 0 && e.touches.length === 1 && !sheet.open && !refreshing) ? e.touches[0].clientY : null; dy = 0; }, {passive: true});
+  window.addEventListener("touchmove", e => {
+    if (y0 == null) return;
+    dy = e.touches[0].clientY - y0;
+    if (dy > 8 && window.scrollY <= 0) { const p = Math.min(dy, 120); ptr.classList.add("pulling"); ptr.style.opacity = Math.min(1, p / 60); ptr.style.transform = `translate(-50%,${p * .5}px) rotate(${p * 3}deg)`; }
+    else if (dy <= 8) reset();
+  }, {passive: true});
+  window.addEventListener("touchend", () => { const go = y0 != null && dy > 90; reset(); if (go) refresh(true); }, {passive: true});
+  window.addEventListener("touchcancel", reset, {passive: true});
+})();
+
 /* ---------- Boot ---------- */
 bind();
 render(false);
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !window.DROVJ_STATIC) {
-  window.addEventListener("load", () => { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch {} });
+  const had = !!navigator.serviceWorker.controller;
+  let reg = null, upgraded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) upgraded = true; });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    if (upgraded) location.reload(); else reg && reg.update().catch(() => {});
+  });
+  window.addEventListener("load", () => { try { navigator.serviceWorker.register("sw.js").then(r => { reg = r; }).catch(() => {}); } catch {} });
 }
 window.DROVJ_APP = {refresh, render, state, get data() { return DATA; }};
 })();
