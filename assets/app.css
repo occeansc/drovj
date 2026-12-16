@@ -512,3 +512,47 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 .grp h3.glabel{white-space:nowrap}
 .pills .pill{font-size:14px;padding:7px 12px}
 .nl .txt{font-size:16px}
+
+/* ---------- Polish pass ---------- */
+#view:focus{outline:none}
+.band .read{max-width:64ch;margin-top:16px}
+.read p{font:400 clamp(18px,2.7vw,20px)/1.5 var(--serif);color:#e3efee}
+.readbtn{margin-top:8px;padding:8px 0;min-height:36px;font-size:14px;font-weight:600;color:var(--band-mute);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.readbtn:hover{color:var(--band-ink)}
+.fresh h2{display:flex;align-items:center;gap:8px}
+.fresh h2 .cnt{font:600 12px var(--sans);background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:2px 8px}
+.fresh li{padding:9px 0}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fmore{margin-top:8px;font-size:14.5px;font-weight:600}
+.tl a.row{grid-template-columns:54px minmax(0,1fr);align-items:start}
+.tl .d{margin-top:2px}
+.tl .in{display:block;text-align:left;font-size:12.5px;margin-bottom:1px}
+.tl .tb{min-width:0}
+.nl li{padding:14px 10px 14px 16px;gap:8px}
+.nl .meta{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);gap:3px 8px;margin-bottom:5px}
+.nl .meta b{color:var(--ink);font-weight:650;font-size:13.5px}
+.nl .meta .via{color:var(--muted)}
+.nl .meta .tag{font-size:11.5px;padding:2px 8px}
+.nl .txt{font-size:15.5px;line-height:1.5}
+.nl .go{font-size:13px;font-weight:500;color:var(--muted)}
+.nl .go:hover{color:var(--accent-text)}
+.grp h3.glabel{font-size:14px;font-weight:650;letter-spacing:0;text-transform:none;margin-bottom:10px}
+.grp h3.glabel .ic{width:16px;height:16px}
+.monthh{font:600 14px var(--sans);color:var(--muted);padding:14px 16px 6px}
+.ptr{position:fixed;left:50%;top:calc(var(--safe-t) + 6px);z-index:54;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--accent-text);box-shadow:0 6px 18px -6px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,0);pointer-events:none;transition:opacity .2s,transform .25s}
+.ptr.pulling{transition:none}
+@media (min-width:1024px){
+  .ptr{display:none}
+  .floatpane{top:auto;bottom:26px;left:auto;right:30px;transform:translateY(12px)}
+  .floatpane.show{transform:none}
+  .floatpane .fp-brand,.floatpane .fp-sep,.floatpane .fp-search{display:none}
+}
+.fresh h2{font-size:17px;white-space:nowrap}
+.fresh header{flex-wrap:nowrap}
+.fresh button.txt{white-space:nowrap;font-size:14px}
+.nl li.new{box-shadow:none}
+.nl li.new .meta b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:.08em}
+.chips.wrapchips{flex-wrap:wrap;overflow:visible;margin:0 0 14px;padding:0}
+.chips.wrapchips button{min-height:36px;padding:0 13px}
+.chips.wrapchips.chiprow{margin:18px 0 0}.chips.wrapchips a{min-height:36px;padding:0 13px}.delta{font-size:12.5px;padding:5px 9px}.trend{gap:6px}
+@media (max-width:359px){.fresh{padding:14px}.fresh h2{font-size:16px;gap:6px}.fresh button.txt{font-size:13px}}
