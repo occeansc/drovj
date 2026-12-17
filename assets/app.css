@@ -847,3 +847,18 @@ button.term.cterm:hover{color:var(--accent-text);background:var(--accent-soft);b
 .croute header{padding:0 14px 6px}
 .croute h3{font:600 20px var(--serif)}
 .croute header p{font-size:14px;color:var(--muted);margin-top:2px}
+
+/* Headlines: publisher headlines, kept visibly apart from the checked News (dashed edge) */
+.wirecard{border-style:dashed}
+.wirenote{font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 12px;max-width:62ch}
+.wirenote .oldtxt{color:var(--hold)}
+.iconbtn.sm{width:32px;height:32px;vertical-align:middle;margin-left:2px}
+.iconbtn.sm .ic{width:16px;height:16px}
+.nl .hlink{display:block;font-size:16px;line-height:1.45;font-weight:500;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.nl .hlink:hover{text-decoration:underline}
+.nl .hlink:visited{color:var(--ink2)}
+.seg .nd{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;margin-left:-2px}
+.seg .nd[hidden]{display:none}
+.skl{height:12px;border-radius:6px;background:var(--line2);margin:6px 0}
+.skl.s1{width:38%}.skl.s2{width:86%;height:16px}
+@media (prefers-reduced-motion:no-preference){.skl{animation:sklp 1.4s ease-in-out infinite}@keyframes sklp{50%{opacity:.5}}}
