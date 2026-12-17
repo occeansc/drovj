@@ -2,7 +2,7 @@
 window.DROVJ_DATA = {
  "meta": {
   "updated": "2026-12-17",
-  "baseline": "Fleet and routes checked 12 to 13 Dec 2026. News checked to 17 Dec 2026.",
+  "baseline": "Fleet, routes and news checked 17 Dec 2026.",
   "schema": 2,
   "read": "Enugu Air resumed Lagos to London Gatwick flights on 16 December after federal intervention, and Air Peace has UK approval for Lagos to Manchester from 30 March 2027. Jet A1 is about NGN 1,800 a litre in Lagos and some festive fares top NGN 400,000. Eight ValueJet aircraft are in service, with 5N-CGA and 5N-CFY awaiting induction. The V-Pass deadline closes on 31 December."
  },
@@ -10,7 +10,8 @@ window.DROVJ_DATA = {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
-    "kind": "reading"
+    "kind": "reading",
+    "checked": "2026-12-17"
    },
    "lagos": 1800,
    "inland": [
@@ -70,7 +71,8 @@ window.DROVJ_DATA = {
    "published": "2026-09-13",
    "fresh": {
     "date": "2026-09-13",
-    "kind": "reading"
+    "kind": "reading",
+    "checked": "2026-12-17"
    },
    "rows": [
     {
@@ -111,7 +113,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-15",
+    "date": "2026-12-17",
     "kind": "checked"
    },
    "inService": [
@@ -163,7 +165,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-15",
+    "date": "2026-12-17",
     "kind": "checked"
    },
    "items": [
@@ -353,7 +355,8 @@ window.DROVJ_DATA = {
   "industry": {
    "fresh": {
     "date": "2026-12-08",
-    "kind": "reading"
+    "kind": "reading",
+    "checked": "2026-12-17"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -647,7 +650,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CGA and 5N-CFY entry into service",
-    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 15 Dec. No confirmed date for either aircraft to start flying passengers.",
+    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 17 Dec. No confirmed date for either aircraft to start flying passengers.",
     "dial": 3
    },
    {
@@ -657,12 +660,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 15 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 17 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 16 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 17 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
