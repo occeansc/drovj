@@ -58,7 +58,7 @@ store.set("drovj.seen", DATA.meta.updated);
 let saved = new Set(store.get("drovj.saved", []));
 const persistSaved = () => store.set("drovj.saved", [...saved]);
 
-const state = {readOpen: false, scope: "all", upd: "news", ref: "glossary", courseSec: null, courseQ: "", courseHl: "", newsAll: false, logSec: "all", logAll: false, q: "", gq: "", gg: "all", sub: "fleet", more: {}, checked: null, offline: !navigator.onLine};
+const state = {readOpen: false, scope: "all", upd: "wire", ref: "glossary", courseSec: null, courseQ: "", courseHl: "", newsAll: false, logSec: "all", logAll: false, q: "", gq: "", gg: "all", sub: "fleet", more: {}, checked: null, offline: !navigator.onLine};
 
 /* ---------- Data accessors ---------- */
 let D, G, gMap, aliasRe, aliasMap, SEARCH;
@@ -437,7 +437,7 @@ function updatesPage() {
   if (state.upd === "people" && !hasTeam) state.upd = "news";
   const hasWire = !!(WIRE && DATA.wire);
   if (state.upd === "wire" && !hasWire) state.upd = "news";
-  const tabs = [["news", "News", (DATA.news || []).length], ...(hasWire ? [["wire", "Headlines", WIRE.count()]] : []), ...(hasTeam ? [["people", "People", DATA.team.length]] : []), ["log", "Log", (DATA.log || []).length], ["saved", "Saved", nSaved]];
+  const tabs = [...(hasWire ? [["wire", "Headlines", WIRE.count()]] : []), ["news", "News", (DATA.news || []).length], ...(hasTeam ? [["people", "People", DATA.team.length]] : []), ["log", "Log", (DATA.log || []).length], ["saved", "Saved", nSaved]];
   const seg = `<div class="segwrap"><div class="seg" role="group" aria-label="Updates">${tabs.map(([k, l, c]) => `<button type="button" data-act="upd" data-v="${k}" aria-pressed="${state.upd === k}">${l}${c ? `<span class="n">${c}</span>` : ""}${k === "wire" ? `<i class="nd" ${WIRE.badge() && state.upd !== "wire" ? "" : "hidden"}></i>` : ""}</button>`).join("")}</div></div>`;
   let body = "";
   if (state.upd === "news") {
@@ -460,7 +460,7 @@ function updatesPage() {
   } else {
     body = savedList();
   }
-  return shell(band("Updates", "News, team items and every change to the data."), seg + `<div id="ulist">${body}</div>`);
+  return shell(band("Updates", "Headlines, news, team items and every change to the data."), seg + `<div id="ulist">${body}</div>`);
 }
 function savedList() {
   const news = (DATA.news || []).filter(e => saved.has(newsKey(e))), team = (DATA.team || []).filter(e => saved.has(teamKey(e))), terms = G.filter(g => saved.has(termKey(g.term)));
