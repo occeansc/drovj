@@ -86,7 +86,7 @@ function listHtml() {
 WR.badge = () => { const n = items().filter(isNew).length; return n; };
 WR.count = () => items().length;
 
-WR.page = () => `<p class="wirenote">Headlines as publishers ran them, gathered automatically. The News tab is the checked read. <span id="wirestat">${statusLine()}</span> <button type="button" class="iconbtn sm" data-wr="refresh" aria-label="Check for headlines">${ic("refresh")}</button></p><div id="wirelist">${listHtml()}</div>`;
+WR.page = () => `<p class="wirenote">Headlines as publishers ran them. The News tab is the checked read. <span id="wirestat">${statusLine()}</span> <button type="button" class="iconbtn sm" data-wr="refresh" aria-label="Check for headlines">${ic("refresh")}</button></p><div id="wirelist">${listHtml()}</div>`;
 
 WR.card = () => {
   const c = cfg(); if (!c) return "";
