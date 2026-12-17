@@ -171,7 +171,7 @@ Pipeline: cron, push helper/token, Vercel deploy, page fetch, service worker. Da
 
 ## Live tracker (set up once, then it runs itself)
 
-What it is: the Live tab shows which ValueJet aircraft are in the air now, and flights seen today, this week, month and quarter. Live positions are fetched by the browser from public ADS-B services. The totals come from a small log (`flights.json`) that a GitHub Action writes to a branch called `tracker` every 10 minutes (`.github/workflows/track.yml`, logic in `scripts/track.mjs`).
+What it is: the Live tab shows which ValueJet aircraft are in the air now, and flights seen today, this week, month and quarter. Live positions are fetched server-side by `api/live.js` (a Vercel function) from public ADS-B services, because they send no CORS headers and the browser cannot read them directly. The browser asks `/api/live?regs=...`; the function tries adsb.lol, airplanes.live, then adsb.fi, and returns only watched registrations and FVJ-callsign aircraft. The service worker must never cache `/api/`. The totals come from a small log (`flights.json`) that a GitHub Action writes to a branch called `tracker` every 10 minutes (`.github/workflows/track.yml`, logic in `scripts/track.mjs`).
 
 Set up, once:
 1. GitHub, repository Settings, Actions, General, Workflow permissions: choose "Read and write permissions".
