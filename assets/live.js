@@ -1,5 +1,6 @@
 /* DROVJ Live. Where ValueJet aircraft are right now, and what they have flown.
-   Live positions come straight from public ADS-B aggregators (by registration). History comes from the
+   Live positions come from public ADS-B aggregators via /api/live (they send no CORS headers,
+   so the browser cannot read them directly). History comes from the
    "tracker" branch, written every 10 minutes by .github/workflows/track.yml. Config lives in data/data.js (tracking).
    Everything here is observed, never announced: a flight only counts if a receiver saw the aircraft. */
 (() => {
@@ -11,11 +12,6 @@ try { const p = localStorage.getItem("drovj.live.period"); if (p) S.period = JSO
 
 const MIN = 60e3, TYPES = {B738: "Boeing 737-800", CRJ9: "CRJ900", CRJX: "CRJ1000", CRJ7: "CRJ700", CRJ2: "CRJ200"};
 const PERIODS = [["today", "Today"], ["7d", "7 days"], ["30d", "30 days"], ["qtd", "Quarter"], ["all", "All"]];
-const PROV = [
-  {n: "adsb.lol", base: "https://api.adsb.lol/v2", reg: "/reg/"},
-  {n: "airplanes.live", base: "https://api.airplanes.live/v2", reg: "/reg/"},
-  {n: "adsb.fi", base: "https://opendata.adsb.fi/api/v2", reg: "/registration/"}
-];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const nf = n => Number(n).toLocaleString("en-GB");
 const ic = (n, c = "") => X ? X.ic(n, c) : "";
@@ -62,14 +58,11 @@ const watchRegs = () => {
   return [...set];
 };
 async function loadLive() {
-  const regs = watchRegs().join(",");
-  for (const p of PROV) {
-    try {
-      const j = await getJSON(p.base + p.reg + regs, 7000), list = Array.isArray(j.ac) ? j.ac : Array.isArray(j.aircraft) ? j.aircraft : [];
-      S.live = list.map(norm).filter(Boolean); S.liveAt = Date.now(); S.liveErr = false; S.liveSrc = p.n; return;
-    } catch {}
-  }
-  S.liveErr = true;
+  try {
+    const j = await getJSON("/api/live?regs=" + encodeURIComponent(watchRegs().join(",")), 15000);
+    S.live = (Array.isArray(j.ac) ? j.ac : []).map(norm).filter(Boolean);
+    S.liveAt = Date.now(); S.liveErr = false; S.liveSrc = j.src || "";
+  } catch { S.liveErr = true; }
 }
 async function loadHist() {
   const url = cfg().history;
