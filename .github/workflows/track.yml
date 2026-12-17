@@ -28,15 +28,20 @@ jobs:
             (cd tr && git checkout --orphan tracker && git rm -rf . >/dev/null 2>&1 || true)
           fi
           cp tr/flights.json out/flights.json 2>/dev/null || true
+          cp tr/wire.json out/wire.json 2>/dev/null || true
       - name: Poll
         run: node scripts/track.mjs out/flights.json
+      - name: Headlines
+        continue-on-error: true
+        run: node scripts/wire.mjs out/wire.json
       - name: Save
         run: |
-          cp out/flights.json tr/flights.json 2>/dev/null || exit 0
+          cp out/flights.json tr/flights.json 2>/dev/null || true
+          cp out/wire.json tr/wire.json 2>/dev/null || true
           cd tr
           git config user.name "drovj-tracker"
           git config user.email "drovj-tracker@users.noreply.github.com"
-          git add flights.json
+          git add -A
           git diff --cached --quiet && exit 0
-          git commit -m "Fleet log $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -m "Fleet and headlines $(date -u +%Y-%m-%dT%H:%MZ)"
           git push origin tracker
