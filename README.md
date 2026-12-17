@@ -17,13 +17,9 @@ The first page, **Today**, holds only what changes: the read, the four key numbe
 | Search | One search over news, log, fleet, routes, dials, live and the glossary, with ready answers. Open it from the magnifier at the top of any page, or the Search button on Today |
 | Reference | The 49-term glossary (word for word), the Aviation Crash Course (with self-check questions, links into the dials, and a short route) and About |
 
-## Put it online (GitHub Pages)
+## Put it online (Vercel)
 
-1. Create a **private** repository and push this folder to the `main` branch.
-2. In the repository, open Settings, then Pages. Set Source to "Deploy from a branch", branch `main`, folder `/ (root)`.
-3. Wait a minute. The site is at `https://<your-account>.github.io/<repository>/`.
-
-Private repositories can publish Pages on paid GitHub plans. On a free plan the repository has to be public, so check what your team is comfortable with before pushing. Every path in the app is relative, so it works under any sub-path.
+The site is deployed from the `main` branch on Vercel, which also runs the `api/live.js` function the Live tab needs. Push to `main` and it updates within a minute. Static hosting alone (for example GitHub Pages) shows the app but not live positions, because `/api/live` would not exist. Every path in the app is relative.
 
 ## Install on iPhone
 
