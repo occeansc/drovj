@@ -186,6 +186,18 @@ Looking after it:
 - If GitHub pauses scheduled workflows after a long quiet spell, re-enable them from the Actions tab.
 - Tests: `node --test scripts/track.test.mjs`. `node scripts/validate-data.mjs` checks the tracking block.
 
+## Headlines (automatic, with Muse as the editor)
+
+The Updates tab has a Headlines view, and Today has a Headlines card. They fill by themselves: `scripts/wire.mjs` runs inside the Track fleet workflow, reads public news RSS feeds (queries in the `wire` block of `data/data.js`) at most every 45 minutes, and writes `wire.json` to the `tracker` branch. Only headline, publisher, link and time are kept, for 21 days, newest first. They are labelled as publishers' headlines and are not checked. The curated News stays the checked read.
+
+Muse's job here, part of the daily refresh (step 1 of section 3):
+1. Open `https://raw.githubusercontent.com/occeansc/drovj/tracker/wire.json` (or the Headlines tab) and scan what arrived since the last update, ValueJet items first.
+2. Promote what matters into `news` in `data/data.js` with a sentence of context, the source and the date, the same as any other news item. Headlines that are already covered need no action.
+3. Check feed health: in `wire.json`, `feeds` shows `ok: 1` or `ok: 0` with a reason for each query. A feed at `ok: 0` for a day means the query or provider needs attention. Edit the query in `data/data.js`, run `node scripts/validate-data.mjs`, and push.
+4. Tune the queries when noise creeps in: `must` (the headline has to match) and `not` (drop if it matches) are patterns per feed, and `firmPattern` marks anything naming ValueJet as the ValueJet tier whatever feed found it.
+
+If the Headlines tab says "not available yet", the Track fleet workflow has not written `wire.json`. Run it once from the Actions tab and read the "Headlines" step log: it prints how many feeds answered. If Google News refuses GitHub's servers the script falls back to Bing News automatically.
+
 ## Crash Course quiz
 
 `data/quiz.js` holds two self-check questions per section (`window.DROVJ_QUIZ`, keyed by section id, options `o`, correct index `a`, explanation `why`). Questions are conceptual so monthly figure refreshes do not break them. When you change what a section says, re-read its two questions. The validator checks shape and that every key is a real section id.
