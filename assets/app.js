@@ -35,17 +35,18 @@ const since = s => Math.round((ts(todayKey()) - ts(s)) / 864e5);
 const rel = n => n <= 0 ? "today" : n === 1 ? "yesterday" : n < 45 ? `${n} days ago` : `${Math.round(n / 30.4)} months ago`;
 const inDays = n => n === 0 ? "today" : n === 1 ? "tomorrow" : n < 0 ? `${-n} ${-n === 1 ? "day" : "days"} ago` : n <= 60 ? `in ${n} days` : `in about ${Math.round(n / 30.4)} months`;
 function ageText(f) {
+  /* Checked dates stay in the data; the hero stamp already says when the last check happened.
+     Cards show only a reading's age, where that age is itself information. */
+  if (f.kind === "checked") return "";
   const n = since(f.date);
-  if (f.kind === "checked") return `Checked ${rel(n)}`;
-  const age = n <= 0 ? "Reading from today" : n === 1 ? "1 day old" : n < 45 ? `${n} days old` : `${Math.round(n / 30.4)} months old`;
-  return f.checked ? `${age}, checked ${rel(since(f.checked))}` : age;
+  return n <= 0 ? "Reading from today" : n === 1 ? "1 day old" : n < 45 ? `${n} days old` : `${Math.round(n / 30.4)} months old`;
 }
 function monthRel(key) {
   const c = dd(todayKey()), t = dd(key), d = (t.getUTCFullYear() * 12 + t.getUTCMonth()) - (c.getUTCFullYear() * 12 + c.getUTCMonth());
   return d <= 0 ? "this month" : d === 1 ? "next month" : `in ${d} months`;
 }
 const isOld = f => f.kind !== "checked" && since(f.date) > 45;
-const ageChip = f => `<span class="age${isOld(f) ? " old" : ""}">${esc(ageText(f))}</span>`;
+const ageChip = f => { const t = ageText(f); return t ? `<span class="age${isOld(f) ? " old" : ""}">${esc(t)}</span>` : ""; };
 
 /* ---------- Persistent state, safe if storage is blocked ---------- */
 const store = {
@@ -329,7 +330,7 @@ function dial3() {
     <div class="keyrow"><span class="chip ok">${ic("check")}Solid: real today</span><span class="chip dash">${ic("clock")}Dashed: not yet</span></div>
     <div class="swrap"><div class="seg" role="group" aria-label="Fleet or routes"><button type="button" data-act="sub" data-v="fleet" aria-pressed="${state.sub === "fleet"}">Fleet</button><button type="button" data-act="sub" data-v="routes" aria-pressed="${state.sub === "routes"}">Routes</button></div></div>
     <div id="fr">${state.sub === "fleet" ? fleetPanel() : routesPanel()}</div>
-    <p class="dmeta"><span>Checked <b>${esc(fmt(f.fresh.date))}</b></span><span>${srcLink(f.source)}</span></p></article>`;
+    <p class="dmeta"><span>${srcLink(f.source)}</span></p></article>`;
 }
 function dial4() {
   const f = D.competitors, m = f.market, a = f.accra, S = shorts(), vp = f.vpass, d = vpDays();
@@ -348,7 +349,7 @@ function dial4() {
     <section class="blk"><h3>${term("State airline", "State airlines")}</h3><div class="state">${f.state.map(s => `<div class="sc"><h4>${esc(s.name)}</h4><p class="own">${esc(s.owner)}</p><p>${esc(s.text)}</p>${s.term ? `<p>${term(s.term, "In the glossary")}</p>` : ""}</div>`).join("")}</div></section>
     <section class="blk"><h3>${term("V-Pass")} deadline</h3><div class="vp ${d < 0 ? "done" : ""}"><div class="cd"><span class="big num">${Math.abs(d)}</span><span>${d < 0 ? (d === -1 ? "day since the deadline" : "days since the deadline") : d === 1 ? "day to the deadline" : "days to the deadline"}</span></div>
       <p>${esc(vp.text)}</p><p>${esc(vp.then)}</p></div><p class="dmeta"><span>Deadline <b>${esc(fmt(vp.deadline))}</b></span><span>${srcLink(vp.source)}</span></p></section>
-    <p class="dmeta"><span>Checked <b>${esc(fmt(f.fresh.date))}</b></span></p></article>`;
+    </article>`;
 }
 
 function dial5() {
@@ -388,7 +389,7 @@ function today() {
     <button type="button" class="iconbtn" data-act="refresh" aria-label="Check for updates">${ic("refresh")}</button></div>`;
   const S = shorts(), fd = fuelDelta(), v = vj(), n = nat(), gap = Math.round((n.delayedPct - v.delayedPct) * 10) / 10;
   const arr = D.fleet.pipeline.filter(p => p.status === "arrived").length;
-  const tile = (href, k, val, unit, sub, fresh) => `<a class="tile" href="${href}"><span class="k">${k}</span><span class="v num">${val}${unit ? `<small>${unit}</small>` : ""}</span><span class="s">${sub}</span><span class="f ${isOld(fresh) ? "old" : ""}">${ic("clock")}${esc(ageText(fresh))}</span></a>`;
+  const tile = (href, k, val, unit, sub, fresh) => { const age = ageText(fresh); return `<a class="tile" href="${href}"><span class="k">${k}</span><span class="v num">${val}${unit ? `<small>${unit}</small>` : ""}</span><span class="s">${sub}</span>${age ? `<span class="f ${isOld(fresh) ? "old" : ""}">${ic("clock")}${esc(age)}</span>` : ""}</a>`; };
   const pulse = `<section class="pulse" aria-label="Key numbers">
     ${tile("#dial-1", "Jet A1, Lagos", nf(D.fuel.lagos), "NGN a litre", `Inland ${nf(D.fuel.inland[0])} to ${nf(D.fuel.inland[1])}`, D.fuel.fresh)}
     ${tile("#dial-2", "Flights delayed", v.delayedPct, "%", `${Math.abs(gap)} points ${gap >= 0 ? "under" : "over"} the national average`, D.delays.fresh)}
@@ -411,7 +412,7 @@ function today() {
   const people = (DATA.team || []).slice().sort((a, b) => byDate(a, b, DATA.team)).slice(0, 3);
   const peopleHtml = people.length ? `<section class="sec o2"><header><h2>From the team</h2><a class="more" href="#people">All</a></header><div class="card"><ul class="nl">${people.map(e => newsRow(e, "team")).join("")}</ul></div></section>` : "";
   const out = (DATA.news || []).filter(e => e.scope === "global" || e.scope === "africa").sort((a, b) => byDate(a, b, DATA.news)).slice(0, 3);
-  const outHtml = out.length ? `<section class="sec o3"><header><div class="sec-t"><h2>Beyond Nigeria</h2><span class="checked">Checked ${rel(since(DATA.meta.updated))}</span></div><a class="more" href="#dial-5">Industry context</a></header><div class="card"><ul class="nl">${out.map(e => newsRow(e, "news")).join("")}</ul></div></section>` : "";
+  const outHtml = out.length ? `<section class="sec o3"><header><h2>Beyond Nigeria</h2><a class="more" href="#dial-5">Industry context</a></header><div class="card"><ul class="nl">${out.map(e => newsRow(e, "news")).join("")}</ul></div></section>` : "";
   const g = G.length ? G[Math.floor(ts(t) / 864e5) % G.length] : null;
   const totd = g ? `<section class="sec o5"><header><h2>Term of the day</h2></header><div class="card totd"><h3>${esc(g.term)}</h3><p>${xref(esc(g.definition))}</p>
     <div class="row"><a href="#glossary">Open the glossary</a>${star(termKey(g.term))}</div></div></section>` : "";
