@@ -1,7 +1,7 @@
 // Run: node --test scripts/
 import test from "node:test";
 import assert from "node:assert/strict";
-import { blank, applyPoll, normalise, prune, collect, flightNo, nearest, lagosDay, loadConfig } from "./track.mjs";
+import { material, blank, applyPoll, normalise, prune, collect, flightNo, nearest, lagosDay, loadConfig, shouldWrite } from "./track.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -93,4 +93,13 @@ test("collect falls back to the next aggregator and finds FVJ aircraft by callsi
 test("nearest airport helper", () => {
   assert.equal(nearest(cfg.airports, [6.58, 3.32], 8), "LOS");
   assert.equal(nearest(cfg.airports, [0, 0], 8), null);
+});
+
+test("a quiet first run still creates the file, later quiet runs do not", () => {
+  const now = Date.now(), S = blank(now);
+  const h = material(S);
+  assert.equal(shouldWrite(h, h, Date.parse(S.updated), now, false), true);
+  assert.equal(shouldWrite(h, h, now - 10 * 60000, now, true), false);
+  assert.equal(shouldWrite(h, h, now - 56 * 60000, now, true), true);
+  assert.equal(shouldWrite(h, h + "x", now, now, true), true);
 });
