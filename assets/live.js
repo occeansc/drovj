@@ -1,4 +1,7 @@
-/* DROVJ Live. Where ValueJet aircraft are right now, and what they have flown.
+/* DROVJ Live. Today's ValueJet timetable, with what ADS-B receivers have actually seen laid over it.
+   The timetable (data/data.js, schedule) is the spine and is always labelled as scheduled. ADS-B adds positions and
+   "seen" marks only when a receiver saw the aircraft, which over Nigeria is often never. A scheduled flight is never shown as tracked.
+   Where ValueJet aircraft are right now, and what they have flown.
    Live positions come from public ADS-B aggregators via /api/live (they send no CORS headers,
    so the browser cannot read them directly). History comes from the
    "tracker" branch, written every 10 minutes by .github/workflows/track.yml. Config lives in data/data.js (tracking).
@@ -7,7 +10,7 @@
 "use strict";
 const LV = window.DROVJ_LIVE = {};
 let X = null; // app context: {ic, rerender, data}
-const S = {live: null, liveAt: 0, liveErr: false, liveSrc: "", hist: null, histAt: 0, histErr: false, loading: false, period: "7d", timer: 0, where: null};
+const S = {early: false, lastMin: -1, live: null, liveAt: 0, liveErr: false, liveSrc: "", hist: null, histAt: 0, histErr: false, loading: false, period: "7d", timer: 0, where: null};
 try { const p = localStorage.getItem("drovj.live.period"); if (p) S.period = JSON.parse(p); } catch {}
 
 const MIN = 60e3, TYPES = {B738: "Boeing 737-800", CRJ9: "CRJ900", CRJX: "CRJ1000", CRJ7: "CRJ700", CRJ2: "CRJ200"};
@@ -35,6 +38,39 @@ const ap = c => (cfg().airports.find(a => a.c === c) || {n: c, c});
 const apName = c => ap(c).n;
 const nearestAp = (pos, max = 400) => { let b = null, bd = Infinity; for (const a of cfg().airports) { const d = km(pos, [a.lat, a.lon]); if (d < bd) { bd = d; b = a; } } return b && bd <= max ? {a: b, d: bd} : null; };
 const level = a => a == null ? "" : a >= 18000 ? "FL" + String(Math.round(a / 100)).padStart(3, "0") : nf(Math.round(a / 100) * 100) + " ft";
+
+/* ---------- Timetable ---------- */
+const sched = () => (X && X.data().schedule) || null;
+const dow = k => { const d = new Date(ts(k)).getUTCDay(); return d === 0 ? 7 : d; };
+const mm = t => +t.slice(0, 2) * 60 + +t.slice(3);
+const hhmm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+const nowMin = () => { const [h, m] = HM.format(new Date()).split(":").map(Number); return (h % 24) * 60 + m; };
+const inTxt = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min`;
+function plan(k) {
+  const sc = sched(); if (!sc) return [];
+  const d = dow(k);
+  return sc.flights.filter(f => f.days.includes(String(d))).map(f => { const t = (f.x && f.x[d]) || f.t; return {f: f.f, o: f.o, d: f.d, dep: mm(t[0]), arr: mm(t[1])}; })
+    .sort((a, b) => a.dep - b.dep || a.f.localeCompare(b.f));
+}
+function weekDays(today) { const start = addDays(today, 1 - dow(today)); return Array.from({length: 7}, (_, i) => addDays(start, i)); }
+/* What receivers saw for one scheduled flight today: a closed or open log entry, or the aircraft in the air now */
+function seenFor(fl, today) {
+  const H = S.hist, hit = H ? H.flights.filter(x => x.f === fl.f && dayKey(Date.parse(x.s)) === today).sort((a, b) => b.s.localeCompare(a.s))[0] : null;
+  const live = (S.live || []).find(o => o.air && o.flt && flightNo(o.flt) === fl.f);
+  if (live) return {air: true, at: live.t, from: hit ? Date.parse(hit.s) : null, reg: live.reg};
+  if (hit) return hit.x ? {air: true, at: Date.parse(S.hist.updated), from: Date.parse(hit.s), reg: hit.r} : {air: false, from: Date.parse(hit.s), to: Date.parse(hit.e), reg: hit.r};
+  return null;
+}
+function board() {
+  const today = dayKey(Date.now()), rows = plan(today), now = nowMin();
+  const list = rows.map(r => {
+    const seen = seenFor(r, today);
+    const st = seen ? (seen.air ? "air" : "seen") : now < r.dep ? "up" : now < r.arr ? "win" : "done";
+    return {...r, st, seen};
+  });
+  return {today, now, list, n: list.length, win: list.filter(r => r.st === "win").length, air: list.filter(r => r.st === "air").length, up: list.filter(r => r.st === "up").length,
+    done: list.filter(r => r.st === "done" || r.st === "seen").length, seenN: list.filter(r => r.seen).length};
+}
 
 /* ---------- Fetching ---------- */
 async function getJSON(url, ms) {
@@ -227,30 +263,66 @@ function recentBlock(recs) {
 }
 
 /* ---------- Page ---------- */
+const chipSched = r => {
+  if (r.st === "air") return `<span class="chip acc lvlive"><i></i>In the air, seen ${esc(ago(r.seen.at))}</span>`;
+  if (r.st === "seen") return `<span class="chip acc">Seen ${esc(hm(r.seen.from))} to ${esc(hm(r.seen.to))}</span>`;
+  if (r.st === "win") return `<span class="chip dash">In flight by timetable</span>`;
+  if (r.st === "up") { const m = r.dep - nowMin(); return m <= 90 ? `<span class="chip plain">In ${esc(inTxt(m))}</span>` : ""; }
+  return "";
+};
+function ttRow(r) {
+  const pct = r.st === "win" ? Math.max(4, Math.min(96, (nowMin() - r.dep) / (r.arr - r.dep) * 100)) : 0, chip = chipSched(r);
+  return `<li class="tt ${r.st}"><span class="tm"><b>${hhmm(r.dep)}</b><small>${hhmm(r.arr)}</small></span>
+    <span class="tr"><span class="rw"><b>${esc(r.f)}</b><span>${esc(apName(r.o))} to ${esc(apName(r.d))}</span></span>${chip ? `<span class="ts">${chip}</span>` : ""}${r.st === "win" ? `<i class="pg" style="--p:${pct.toFixed(0)}%"></i>` : ""}</span></li>`;
+}
+function boardHtml() {
+  const B = board(), sc = sched();
+  if (!B.n) {
+    let next = "";
+    for (let i = 1; i <= 7 && !next; i++) { const k = addDays(B.today, i), p = plan(k); if (p.length) next = `Next departure ${dayLabel(k)} at ${hhmm(p[0].dep)}, ${p[0].f}.`; }
+    return `<div class="card empty"><b>No flights are scheduled today</b>${esc(next)}</div>`;
+  }
+  const earlier = B.list.filter(r => r.st === "done" || r.st === "seen"), later = B.list.filter(r => !(r.st === "done" || r.st === "seen"));
+  const hide = earlier.length > 3 && !S.early ? earlier.slice(0, earlier.length - 3) : [];
+  const shownEarlier = earlier.filter(r => !hide.includes(r));
+  const toggle = earlier.length > 3 ? `<li class="ttmore"><button type="button" data-lv="early">${S.early ? "Hide earlier flights" : `Show ${hide.length} earlier ${hide.length === 1 ? "flight" : "flights"}`}</button></li>` : "";
+  const nowLine = later.length ? `<li class="nowline" aria-label="Now"><span>${esc(hhmm(B.now))}</span></li>` : "";
+  return `<div class="card ttcard"><ul class="ttl">${toggle}${shownEarlier.map(ttRow).join("")}${nowLine}${later.map(ttRow).join("")}</ul></div>`;
+}
+function weekHtml() {
+  const today = dayKey(Date.now()), days = weekDays(today), counts = days.map(k => plan(k).length), max = Math.max(1, ...counts), total = counts.reduce((a, b) => a + b, 0);
+  if (!total) return "";
+  return `<section class="sec"><header><h2>This week</h2><span class="hcount">${nf(total)} scheduled</span></header><div class="card lvweek"><div class="wk" role="img" aria-label="Scheduled flights per day: ${days.map((k, i) => `${dayLabel(k)} ${counts[i]}`).join(", ")}">${days.map((k, i) => `<div class="d${k === today ? " now" : ""}"><span class="c">${counts[i]}</span><span class="b"><i style="height:${counts[i] ? Math.max(8, counts[i] / max * 100) : 3}%"></i></span><span class="l">${WD[new Date(ts(k)).getUTCDay()]}</span></div>`).join("")}</div></div></section>`;
+}
+function sourceLine() {
+  const sc = sched(); if (!sc) return "";
+  const age = Math.floor((Date.now() - Date.parse(sc.checked)) / 864e5);
+  return `<p class="lvsrc">Times are scheduled, in Lagos time. Source: ${esc(sc.source)}, checked ${esc(shortDay(sc.checked))}${age > 21 ? `, <span class="oldtxt">${age} days ago</span>` : ""}. Flights marked seen were picked up by ADS-B receivers, which cover little of Nigeria, so many flights are never seen.</p>`;
+}
+function tilesSched(B) {
+  const t = (v, k) => `<div class="lvq"><span class="v num">${v}</span><span class="k">${k}</span></div>`;
+  return `<section class="lvsum2" aria-label="Today by timetable">${t(B.n, "Scheduled today")}${t(B.win, "In flight by timetable")}${t(B.up, "Still to depart")}${t(B.seenN, "Seen on ADS-B")}</section>`;
+}
 function body() {
   const T = cfg();
   if (!T) return `<div class="card empty"><b>Live tracking is not set up</b>Add a tracking block to data/data.js.</div>`;
   const recs = records().sort((a, b) => ORDER[a.st] - ORDER[b.st] || b.seen - a.seen || a.reg.localeCompare(b.reg));
-  const visible = recs.filter(r => r.st !== "unseen"), unseen = recs.filter(r => r.st === "unseen");
-  const pos = recs.some(r => r.pos), st = stats(S.period);
-  const dead = S.liveErr && !S.hist && !S.loading;
+  const visible = recs.filter(r => r.st !== "unseen"), pos = recs.some(r => r.pos), st = stats(S.period), H = S.hist;
+  const hasHist = H && ((H.flights || []).length || Object.keys(H.daily || {}).length);
+  const B = sched() ? board() : null;
   const map = pos ? `<div class="card lvmap">${radar(recs)}<p class="mapkey"><span><i class="a"></i>Airborne</span><span><i class="g"></i>On the ground</span><span class="mapnote">Airports for orientation, not a map</span></p></div>` : "";
-  const list = visible.length ? `<ul class="lvlist">${visible.map(r => acCard(r, st)).join("")}</ul>` : dead ? "" : `<div class="card empty"><b>${S.loading ? "Checking the fleet" : "No aircraft on ADS-B right now"}</b>${S.loading ? "One moment." : "Coverage over Nigeria is patchy, so an aircraft on the ground at a quiet airport may simply not be seen."}</div>`;
-  const deadCard = dead ? `<div class="card empty"><b>Live positions are not reachable</b>The public flight data services did not answer. Check the connection and refresh.</div>` : "";
-  const un = unseen.length && !dead ? `<details class="notes lvun"><summary>${ic("chevron")}Watched, not seen yet (${unseen.length})</summary><ul>${unseen.map(r => `<li><b>${esc(r.reg)}</b> ${esc(r.label)}${r.note ? `, ${esc(r.note)}` : ""}</li>`).join("")}</ul><p>${esc(T.note)}</p></details>` : "";
+  const list = visible.length ? `<ul class="lvlist">${visible.map(r => acCard(r, st)).join("")}</ul>` : "";
+  const seenSec = visible.length ? `<section class="sec"><header><h2>Aircraft on ADS-B</h2></header><div class="lvnow">${map}<div class="lvcol">${list}</div></div></section>` : "";
+  const hist = hasHist ? `<section class="sec"><header><h2>Seen on ADS-B</h2></header>${statsBlock(recs)}</section>${recentBlock(recs)}` : "";
   return `<div id="lvroot">
-    ${tiles(recs)}
-    <section class="sec"><header><h2>Fleet now</h2></header>${deadCard}<div class="lvnow">${map}<div class="lvcol">${list}${un}</div></div></section>
-    <section class="sec"><header><h2>What it has flown</h2></header>${statsBlock(recs)}</section>
-    ${recentBlock(recs)}
+    ${B ? tilesSched(B) : tiles(recs)}
+    ${B ? `<section class="sec"><header><h2>Today</h2></header>${boardHtml()}</section>${weekHtml()}` : ""}
+    ${seenSec}${hist}${sourceLine()}
   </div>`;
 }
 function stampHtml() {
-  const recs = records(), pos = recs.some(r => r.pos);
-  const status = S.loading && !S.liveAt && !S.hist ? "Checking the fleet" : S.liveErr
-    ? (S.hist && pos ? `Live feed unreachable, showing the log from ${hm(Date.parse(S.hist.updated))}` : "Live feed unreachable")
-    : S.liveAt ? `Live, updated ${hm(S.liveAt)}` : "Checking the fleet";
-  return `<div class="stamp"><span class="when ${S.liveErr ? "old" : ""}"><i></i>${esc(status)}</span><button type="button" class="iconbtn${S.loading ? " spin" : ""}" data-lv="refresh" aria-label="Refresh live positions">${ic("refresh")}</button></div>`;
+  const status = S.liveErr ? "ADS-B feed unreachable, timetable only" : S.liveAt ? `ADS-B checked ${hm(S.liveAt)}` : "Checking ADS-B";
+  return `<div class="stamp"><span class="when ${S.liveErr ? "old" : ""}"><i></i>${esc(status)}</span><button type="button" class="iconbtn${S.loading ? " spin" : ""}" data-lv="refresh" aria-label="Refresh">${ic("refresh")}</button></div>`;
 }
 LV.stamp = () => `<div id="lvstamp">${stampHtml()}</div>`;
 LV.page = () => body();
@@ -258,14 +330,15 @@ LV.page = () => body();
 /* the compact card on Today */
 function cardHtml() {
   if (!cfg()) return "";
-  const recs = records(), air = recs.filter(r => r.st === "air").length, t = stats("today"), ok = (S.liveAt && !S.liveErr) || (S.hist && recs.some(r => r.pos));
-  const main = !ok ? (S.loading || !S.liveAt && !S.liveErr ? "Checking the fleet" : "Live fleet view") : air ? `${air} ${air === 1 ? "aircraft" : "aircraft"} airborne now` : "No aircraft airborne now";
-  const sub = t => t ? `${t.f} ${t.f === 1 ? "flight" : "flights"} seen today${t.m ? `, ${durShort(t.m)} in the air` : ""}` : (ok ? "Open Live for positions" : "Open Live for positions and flight totals");
-  return `<a class="lvcard${air ? " on" : ""}" href="#live"><span class="ico">${ic("plane")}</span><span class="tx"><b>${esc(main)}</b><span>${esc(sub(t))}</span></span><span class="go">${ic("chevron")}</span></a>`;
+  if (!sched()) return `<a class="lvcard" href="#live"><span class="ico">${ic("plane")}</span><span class="tx"><b>Live fleet view</b><span>Open Live</span></span><span class="go">${ic("chevron")}</span></a>`;
+  const B = board(), air = B.list.filter(r => r.st === "air").length;
+  const main = !B.n ? "No flights scheduled today" : `${B.n} flights scheduled today`;
+  const sub = !B.n ? "Open Live for the week" : B.win || B.up ? `${B.win ? `${B.win} in flight by timetable, ` : ""}${B.up} still to depart${B.seenN ? `, ${B.seenN} seen on ADS-B` : ""}` : `All departed by timetable${B.seenN ? `, ${B.seenN} seen on ADS-B` : ""}`;
+  return `<a class="lvcard${air ? " on" : ""}" href="#live"><span class="ico">${ic("plane")}</span><span class="tx"><b>${esc(main)}</b><span>${esc(sub)}</span></span><span class="go">${ic("chevron")}</span></a>`;
 }
 LV.card = () => `<div id="lvcard">${cardHtml()}</div>`;
-LV.brief = () => { const recs = records(); if (!(S.liveAt && !S.liveErr)) return null; const air = recs.filter(r => r.st === "air").length, g = recs.filter(r => r.st === "ground").length, t = stats("today");
-  return `Fleet on ADS-B at ${hm(S.liveAt)}: ${air} airborne, ${g} on the ground.${t ? ` ${t.f} ${t.f === 1 ? "flight" : "flights"} seen today.` : ""}`; };
+LV.brief = () => { if (!sched()) return null; const B = board(); if (!B.n) return null;
+  return `Timetable today: ${B.n} flights scheduled, ${B.win} in flight by timetable, ${B.up} still to depart.${B.seenN ? ` ${B.seenN} seen on ADS-B.` : ""}`; };
 
 /* ---------- Painting and lifecycle ---------- */
 function paint() {
@@ -283,7 +356,11 @@ function clear() { if (S.timer) { clearInterval(S.timer); S.timer = 0; } }
 LV.attach = ctx => { X = ctx; };
 LV.enter = where => {
   clear(); S.where = where; load(false);
-  if (where === "live") S.timer = setInterval(() => { if (document.visibilityState === "visible" && document.getElementById("lvroot")) load(false); }, 30e3);
+  S.timer = setInterval(() => {
+    if (document.visibilityState !== "visible") return;
+    if (where === "live" && document.getElementById("lvroot")) load(false);
+    const m = nowMin(); if (m !== S.lastMin) { S.lastMin = m; paint(); }
+  }, 30e3);
 };
 LV.leave = clear;
 LV.visible = () => { if (S.where && document.visibilityState === "visible") load(false); };
@@ -292,6 +369,7 @@ document.addEventListener("click", e => {
   const el = e.target.closest("[data-lv]"); if (!el) return;
   const a = el.dataset.lv;
   if (a === "refresh") { load(true); }
+  else if (a === "early") { S.early = !S.early; paint(); }
   else if (a === "period") { S.period = el.dataset.v; try { localStorage.setItem("drovj.live.period", JSON.stringify(S.period)); } catch {} paint(); }
   else if (a === "focus") { const c = document.getElementById("lv-" + el.dataset.k); if (c) { document.querySelectorAll(".lvac.hl").forEach(x => x.classList.remove("hl")); c.classList.add("hl"); c.scrollIntoView({block: "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); } }
 });
