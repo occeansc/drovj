@@ -85,7 +85,7 @@ window.DROVJ_QUIZ = {
     "They are underdeveloped here, which is both a weakness and an opportunity."
    ],
    "a": 2,
-   "why": "Ancillaries are well under 15 percent of revenue for African carriers, so there is room to grow."
+   "why": "Ancillaries are underdeveloped for African carriers, so there is room to grow."
   }
  ],
  "1.5": [
@@ -169,11 +169,11 @@ window.DROVJ_QUIZ = {
    "q": "Why does Nigeria's fuel problem carry extra currency exposure?",
    "o": [
     "Nigerian airlines buy all their fuel abroad and ship it in.",
-    "Even locally refined fuel is priced in dollars.",
+    "Fuel pricing remains largely dollar linked, even for locally refined fuel.",
     "The state fixes naira fuel prices, so airlines cannot pass costs on."
    ],
    "a": 1,
-   "why": "Fuel is dollar-priced even when refined locally, which adds currency risk to the fuel shock."
+   "why": "That dollar link, only partly eased by Dangote's move toward naira pricing, adds currency risk to the fuel shock."
   }
  ],
  "1.9": [
@@ -222,7 +222,7 @@ window.DROVJ_QUIZ = {
  ],
  "2.1": [
   {
-   "q": "Why do 18 million airport movements not mean 18 million Nigerians flew?",
+   "q": "Why do 17.94 million airport movements in 2025 not mean that many Nigerians flew?",
    "o": [
     "Movements count arrivals and departures, and frequent travellers make repeated journeys.",
     "The figure counts only foreign visitors and excludes the Nigerians who fly abroad.",
@@ -393,7 +393,7 @@ window.DROVJ_QUIZ = {
     "On offering the lowest base fare on every route it flies."
    ],
    "a": 1,
-   "why": "Oversight has improved and no fatal scheduled passenger crash was identified, so reliability and trust are the contest."
+   "why": "Oversight has improved and no fatal scheduled passenger crash was identified in 2024 to 2026 reporting, so reliability and trust are the contest."
   }
  ],
  "2.9": [
@@ -518,14 +518,14 @@ window.DROVJ_QUIZ = {
    "why": "Launches show the ambition, and the gap between announced and operating routes shows the constraint."
   },
   {
-   "q": "How should a reader treat Cotonou and Malabo, according to the text?",
+   "q": "How should a reader treat Cotonou and Malabo as of December 2026, according to the text?",
    "o": [
     "As suspended, even though company boilerplate still lists them.",
     "As newly launched, because trackers show upcoming flights.",
     "As operating, because company materials still list them."
    ],
    "a": 0,
-   "why": "The service last operated in July and trackers show no upcoming flights."
+   "why": "The Lagos to Cotonou to Malabo service last operated on 27 July 2026, and as of December 2026 trackers showed no upcoming flights."
   }
  ],
  "3.6": [
@@ -540,7 +540,7 @@ window.DROVJ_QUIZ = {
    "why": "ValueJet is responsible for day-to-day operations."
   },
   {
-   "q": "What does the third CRJ1000 going to Aero Contractors show?",
+   "q": "What does the third CRJ1000 reportedly going to Aero Contractors show?",
    "o": [
     "ValueJet manages only part of Cally's expansion, and such business can be taken away.",
     "Cally Air is shutting down and returning all of its aircraft to the lessors.",
@@ -566,10 +566,10 @@ window.DROVJ_QUIZ = {
    "o": [
     "ValueJet disputed the figure and the NCAA has not replied.",
     "The NCAA later withdrew the August table as inaccurate.",
-    "No later NCAA table was found."
+    "No later NCAA table had been found as of December 2026."
    ],
    "a": 2,
-   "why": "The course found no September to November table, so August may not reflect current performance."
+   "why": "As of December 2026, the course had found no September to November table, so August may not reflect current performance."
   }
  ],
  "3.8": [
@@ -622,10 +622,10 @@ window.DROVJ_QUIZ = {
    "o": [
     "The NCAA rationed supply, which kept prices high and supply steady for airlines.",
     "Imports rose sharply, and marketers passed on lower shipping costs to airlines.",
-    "Dangote kept supply up, but dollar pricing and marketer margins added the rest."
+    "Dangote kept supply up, but largely dollar linked pricing and marketer margins added the rest."
    ],
    "a": 2,
-   "why": "Supply held, but dollar pricing and marketer margins still pushed the naira price up."
+   "why": "Supply held, but dollar linked pricing and marketer margins still pushed the naira price up."
   },
   {
    "q": "How does the section describe the task of management in the face of cost shocks?",
@@ -738,7 +738,7 @@ window.DROVJ_QUIZ = {
    "why": "Training pipelines are thin and hard currency pulls licensed staff abroad."
   },
   {
-   "q": "What do the two-month 737 induction and the captain vacancy illustrate?",
+   "q": "What do the two-month 737 induction and the December 2026 captain vacancy illustrate?",
    "o": [
     "That people are a scarce input, not just aircraft.",
     "That weak revenue management is slowing the airline's growth.",
