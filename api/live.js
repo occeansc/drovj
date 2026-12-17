@@ -46,7 +46,7 @@ async function viaProvider(p, regs, known) {
 
 module.exports = async (req, res) => {
   const raw = String((req.query && req.query.regs) || "");
-  const regs = [...new Set(raw.split(",").map(s => s.trim().toUpperCase()).filter(s => /^5N-[A-Z]{3}$/.test(s)))].slice(0, 30);
+  const regs = [...new Set(raw.split(",").map(s => s.trim().toUpperCase()).filter(s => /^5N-[A-Z0-9]{3}$/.test(s)))].slice(0, 30);
   if (!regs.length) { res.status(400).json({ error: "regs required" }); return; }
   const known = new Set(regs);
   for (const p of PROVIDERS) {
