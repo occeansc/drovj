@@ -74,6 +74,26 @@ if (W) {
   if (W.firmPattern) { try { new RegExp(W.firmPattern, "i"); } catch { err("wire.firmPattern is not a valid pattern"); } }
 }
 
+// Timetable (read by the Live tab). Times are Lagos time. Days run 1 (Monday) to 7 (Sunday).
+const SCH = D.schedule;
+if (SCH) {
+  const hhmm = t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t || ""), mins = t => +t.slice(0, 2) * 60 + +t.slice(3);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(SCH.checked || "")) err("schedule.checked must be a date such as 2026-12-17");
+  else { const age = Math.floor((Date.now() - Date.parse(SCH.checked)) / 864e5); if (age > 21) warn.push(`schedule was checked ${age} days ago; re-read the timetable and update schedule.checked`); }
+  if (!str(SCH.source)) err("schedule.source is required, in plain words");
+  const known = new Set(((D.tracking || {}).airports || []).map(a => a.c)), seen = new Set();
+  if (!Array.isArray(SCH.flights) || !SCH.flights.length) err("schedule.flights needs at least one flight");
+  (SCH.flights || []).forEach((f, i) => {
+    const w = `schedule.flights[${i}] (${f.f})`;
+    if (!/^VK\d{2,4}$/.test(f.f || "")) err(`${w}: f must look like VK200`);
+    if (!known.has(f.o) || !known.has(f.d) || f.o === f.d) err(`${w}: o and d must be different airport codes from tracking.airports`);
+    if (!Array.isArray(f.t) || !hhmm(f.t[0]) || !hhmm(f.t[1]) || mins(f.t[1]) <= mins(f.t[0])) err(`${w}: t must be [departure, arrival] as HH:MM, arrival after departure`);
+    if (!/^[1-7]{1,7}$/.test(f.days || "") || new Set(f.days).size !== f.days.length) err(`${w}: days must be digits 1 to 7, each once, for example 12345`);
+    Object.entries(f.x || {}).forEach(([k, v]) => { if (!(f.days || "").includes(k) || !Array.isArray(v) || !hhmm(v[0]) || !hhmm(v[1]) || mins(v[1]) <= mins(v[0])) err(`${w}: x[${k}] must be a day the flight operates and [departure, arrival]`); });
+    const key = f.f + f.o + f.d; if (seen.has(key)) err(`${w}: listed twice`); seen.add(key);
+  });
+}
+
 // Live tracking config (read by the app and by scripts/track.mjs)
 const T = D.tracking;
 if (!T) err("tracking block is missing (see HANDOFF-MUSE.md, Live tracker)");
