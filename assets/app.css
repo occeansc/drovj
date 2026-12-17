@@ -863,7 +863,7 @@ button.term.cterm:hover{color:var(--accent-text);background:var(--accent-soft);b
 .skl.s1{width:38%}.skl.s2{width:86%;height:16px}
 @media (prefers-reduced-motion:no-preference){.skl{animation:sklp 1.4s ease-in-out infinite}@keyframes sklp{50%{opacity:.5}}}
 
-/* Section header: title one line, checked small, link right */
+/* Section header: title one line, link right */
 .sec>header{align-items:baseline;flex-wrap:nowrap}
 .sec>header h2{white-space:nowrap}
 .sec>header .cnt{font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap}
@@ -878,10 +878,7 @@ button.term.cterm:hover{color:var(--accent-text);background:var(--accent-soft);b
 .tl p,.oq p{font-size:13.5px}
 .fresh li{font-size:14.5px}
 .wirenote{font-size:13px}
-.sec>header{align-items:flex-end}
-.sec-t{min-width:0}
-.sec-t .checked{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap}
-.sec .more{flex:none;padding-bottom:2px}
+.sec .more{flex:none}
 .nl li{padding:12px 10px 12px 15px}
 .nl .meta .tag{font-size:11px;padding:1px 7px}
 .totd p{font-size:15px;line-height:1.5}
