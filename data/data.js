@@ -1287,5 +1287,58 @@ window.DROVJ_DATA = {
    "ABV",
    "PHC"
   ]
+ },
+ "wire": {
+  "history": "https://raw.githubusercontent.com/occeansc/drovj/tracker/wire.json",
+  "everyMin": 45,
+  "keepDays": 21,
+  "cap": 150,
+  "firmPattern": "value\\s?jet|cally air",
+  "feeds": [
+   {
+    "id": "firm",
+    "tier": "firm",
+    "label": "ValueJet",
+    "q": "ValueJet OR \"Value Jet\" OR \"Cally Air\" airline",
+    "days": 14,
+    "must": "value\\s?jet|cally air"
+   },
+   {
+    "id": "ng-airlines",
+    "tier": "nigeria",
+    "label": "Nigerian airlines",
+    "q": "\"Air Peace\" OR \"Ibom Air\" OR \"Overland Airways\" OR \"United Nigeria Airlines\" OR \"Arik Air\" OR \"Nigerian airlines\"",
+    "days": 7
+   },
+   {
+    "id": "ng-regulators",
+    "tier": "nigeria",
+    "label": "Regulators and airports",
+    "q": "NCAA Nigeria OR FAAN OR NAMA OR NSIB OR \"Minister of Aviation\" Nigeria",
+    "days": 7,
+    "must": "nigeri|ncaa|faan|nama|nsib|lagos|abuja|aviation"
+   },
+   {
+    "id": "ng-fuel",
+    "tier": "nigeria",
+    "label": "Fuel and FX for airlines",
+    "q": "\"aviation fuel\" OR \"Jet A1\" Nigeria airlines",
+    "days": 7
+   },
+   {
+    "id": "africa",
+    "tier": "africa",
+    "label": "Africa",
+    "q": "AFRAA OR \"African airlines\" OR \"Africa aviation\" OR \"IATA Africa\"",
+    "days": 7
+   },
+   {
+    "id": "global",
+    "tier": "global",
+    "label": "Global",
+    "q": "IATA airlines outlook OR \"jet fuel price\" OR \"Boeing 737\" OR \"Bombardier CRJ\"",
+    "days": 7
+   }
+  ]
  }
 };
