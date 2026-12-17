@@ -363,7 +363,8 @@ function dial5() {
 }
 
 /* ---------- Page shells ---------- */
-const band = (title, lede) => `<header class="band"><div class="wrap"><a class="iconbtn bandsearch" href="#search" aria-label="Search">${ic("search")}</a><h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ""}</div></header>`;
+const shareBtn = `<button type="button" class="iconbtn bandshare" data-act="share" aria-label="Share">${ic("share")}</button>`;
+const band = (title, lede) => `<header class="band"><div class="wrap">${shareBtn}<a class="iconbtn bandsearch" href="#search" aria-label="Search">${ic("search")}</a><h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ""}</div></header>`;
 const shell = (b, body) => `<div class="page-in">${b}<div class="wrap">${body}</div></div>`;
 
 /* ---------- Today ---------- */
@@ -420,7 +421,7 @@ function today() {
   return `<div class="page-in"><header class="band today"><div class="wrap">${stamp}<h1 class="sr">Today</h1>
     <div class="band-grid"><div class="date"><span class="wd">${WDL[dt.getUTCDay()]}</span><span class="dm">${dt.getUTCDate()} ${MONL[dt.getUTCMonth()]}</span></div>
     ${(() => { const r = readParts(DATA.meta.read); return `<div class="read"><p>${esc(r.lead)}${r.rest ? `<span class="rest" ${state.readOpen ? "" : "hidden"}> ${esc(r.rest)}</span>` : ""}</p>${r.rest ? `<button type="button" class="readbtn" data-act="readmore" aria-expanded="${!!state.readOpen}">${state.readOpen ? "Show less" : "Read more"}</button>` : ""}</div>`; })()}</div>
-    <div class="actions"><button type="button" class="btn primary" data-act="brief">${ic("sparkle")}Brief me</button><a class="btn ghost" href="#search">${ic("search")}Search</a></div></div></header>
+    <div class="actions"><button type="button" class="btn primary" data-act="brief">${ic("sparkle")}Brief me</button><a class="btn ghost" href="#search">${ic("search")}Search</a><button type="button" class="btn ghost" data-act="share">${ic("share")}Share</button></div></div></header>
     <div class="wrap">${pulse}${LIVE ? LIVE.card() : ""}${newCard}<div class="today-cols"><div class="colA">${upHtml}${newsHtml}${WIRE ? WIRE.card() : ""}${peopleHtml}${totd}</div><div class="colB">${outHtml}${oqHtml}${learn}</div></div></div></div>`;
 }
 
@@ -970,7 +971,7 @@ function parseRoute() {
 }
 const NAV = [["today", "Today", "pulse"], ["live", "Live", "live"], ["dials", "Dials", "gauge"], ["updates", "Updates", "news"], ["reference", "Reference", "book"]];
 function livePage() {
-  return `<div class="page-in"><header class="band today livehead"><div class="wrap">${LIVE ? LIVE.stamp() : ""}<h1>Live</h1></div></header><div class="wrap">${LIVE ? LIVE.page() : ""}</div></div>`;
+  return `<div class="page-in"><header class="band today livehead"><div class="wrap">${shareBtn}${LIVE ? LIVE.stamp() : ""}<h1>Live</h1></div></header><div class="wrap">${LIVE ? LIVE.page() : ""}</div></div>`;
 }
 const PAGES = {today, live: livePage, dials: dialsPage, updates: updatesPage, search: searchPage, reference: referencePage};
 function paintNav() {
@@ -1091,6 +1092,9 @@ document.addEventListener("click", async e => {
     case "term": lastTermBtn = el; openTerm(el.dataset.term); break;
     case "toglossary": { closeSheet(); state.gq = ""; state.gg = "all"; const k = el.dataset.term; state.ref = "glossary"; nav("glossary");
       setTimeout(() => { const t = document.getElementById("g-" + k.replace(/\W+/g, "-").toLowerCase()); if (t) { t.scrollIntoView({block: "center"}); t.animate([{background: "var(--accent-soft)"}, {background: "transparent"}], {duration: 1600}); } }, 60); break; }
+    case "share": { const url = location.origin + location.pathname + location.hash; const data = {title: "DROVJ, Daily Read on ValueJet", text: "DROVJ, Daily Read on ValueJet", url};
+      if (navigator.share) { try { await navigator.share(data); } catch (e) { if (e.name !== "AbortError") toast(await copyText(url) ? "Link copied" : "Could not share"); } }
+      else toast(await copyText(url) ? "Link copied" : "Could not copy"); break; }
     case "brief": openBrief(); break;
     case "copybrief": { const d = todayKey(); const txt = `DROVJ brief, ${WDL[dd(d).getUTCDay()]} ${fmt(d)}\n\n` + briefItems().map(i => `${i.q}\n${i.a}`).join("\n\n"); toast(await copyText(txt) ? "Copied" : "Could not copy"); break; }
     case "refresh": refresh(true); break;
