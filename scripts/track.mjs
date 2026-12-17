@@ -174,10 +174,16 @@ export function loadConfig(root) {
   return { tracking: D.tracking, airports: D.tracking.airports, dials: D.dials };
 }
 
+// Write when something material changed, when the file is more than 55 minutes old,
+// or when there is no file yet (a quiet first run must still create it).
+export const shouldWrite = (before, after, prevUpdated, now, existed) =>
+  !existed || before !== after || now - prevUpdated >= 55 * MIN;
+
 async function main(file) {
   const root = join(dirname(fileURLToPath(import.meta.url)), "..");
   const cfg = loadConfig(root), now = Date.now();
-  const S = existsSync(file) && readFileSync(file, "utf8").trim() ? JSON.parse(readFileSync(file, "utf8")) : blank(now);
+  const existed = existsSync(file) && readFileSync(file, "utf8").trim().length > 0;
+  const S = existed ? JSON.parse(readFileSync(file, "utf8")) : blank(now);
   const before = createHash("sha1").update(material(S)).digest("hex"), prevUpdated = Date.parse(S.updated) || 0;
   const { obs, ok, src } = await collect(cfg, S, now);
   if (!ok) { console.log("No aggregator answered. Nothing written."); return; }
@@ -185,7 +191,7 @@ async function main(file) {
   applyPoll(S, obs, now, cfg); prune(S, now);
   const after = createHash("sha1").update(material(S)).digest("hex");
   console.log(`${obs.length} ValueJet aircraft seen via ${src}, ${S.flights.filter(f => f.x).length} flights open, ${S.flights.length} logged.`);
-  if (before === after && now - prevUpdated < 55 * MIN) { console.log("No material change. Not writing."); return; }
+  if (!shouldWrite(before, after, prevUpdated, now, existed)) { console.log("No material change. Not writing."); return; }
   S.updated = iso(now);
   writeFileSync(file, JSON.stringify(S));
   console.log("Wrote", file);
