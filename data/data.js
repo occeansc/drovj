@@ -1,10 +1,10 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-16",
-  "baseline": "Fleet and routes checked 12 to 13 Dec 2026. News checked to 16 Dec 2026.",
+  "updated": "2026-12-17",
+  "baseline": "Fleet and routes checked 12 to 13 Dec 2026. News checked to 17 Dec 2026.",
   "schema": 2,
-  "read": "Jet A1 is about NGN 1,800 a litre in Lagos, airlines are seeking a fuel subsidy, and some festive one way fares now top NGN 400,000. Eight aircraft are in service, with two more Boeing 737-800s, 5N-CGA and 5N-CFY, on the ground in Lagos awaiting induction. Air Peace began London to Owerri flights on 15 December and announced a Lagos to Manchester permit for 30 March 2027, while Enugu Air London Gatwick flights were suspended days after launch. The V-Pass deadline closes on 31 December. Globally, IATA expects industry profit to fall to USD 13.9 billion in 2027, with African carriers forecast to lose USD 100 million."
+  "read": "Enugu Air resumed Lagos to London Gatwick flights on 16 December after federal intervention, and Air Peace has UK approval for Lagos to Manchester from 30 March 2027. Jet A1 is about NGN 1,800 a litre in Lagos and some festive fares top NGN 400,000. Eight ValueJet aircraft are in service, with 5N-CGA and 5N-CFY awaiting induction. The V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
@@ -281,7 +281,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-15",
+    "date": "2026-12-17",
     "kind": "checked"
    },
    "market": {
@@ -591,6 +591,30 @@ window.DROVJ_DATA = {
    "url": "https://www.flightglobal.com/airlines/2026/12/iata-confident-on-fuel-supply-but-not-expecting-oil-market-normalisation/",
    "added": "2026-12-16",
    "text": "IATA expects jet fuel shortages to be avoided but rates the disruption threat as high, with the industry fuel bill set to rise 18 percent in 2027."
+  },
+  {
+   "date": "2026-12-16",
+   "scope": "nigeria",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/enugu-air-cleared-to-resume-london-flights-after-fgs-intervention-keyamo/",
+   "added": "2026-12-17",
+   "text": "Enugu Air resumed its five weekly Lagos to London Gatwick flights on 16 December after UK authorities accepted its direct designation as a Nigerian flag carrier."
+  },
+  {
+   "date": "2026-12-16",
+   "scope": "nigeria",
+   "source": "Aviation Week",
+   "url": "https://aviationweek.com/air-transport/airlines-lessors/air-peace-wins-uk-approval-direct-lagos-manchester-flights",
+   "added": "2026-12-17",
+   "text": "Air Peace has UK regulatory approval for direct Lagos to Manchester flights from 30 March 2027, operating from Terminal 2."
+  },
+  {
+   "date": "2026-12-14",
+   "scope": "nigeria",
+   "source": "Daily Champion",
+   "url": "https://championnews.com.ng/aviation-firm-launches-aircraft-refueling-point-in-enugu-intl-airport/",
+   "added": "2026-12-17",
+   "text": "Masters Energy Aviation commissioned a jet fuel facility at Enugu airport, with fuelling to start within a week and Owerri and Abuja facilities planned by February."
   }
  ],
  "watch": {
@@ -616,7 +640,7 @@ window.DROVJ_DATA = {
    {
     "date": "2027-03-30",
     "title": "Air Peace Lagos to Manchester announced start",
-    "text": "Announced on Instagram on 15 Dec 2026. Permit not confirmed with the UK regulator.",
+    "text": "UK approval reported. Flights from Terminal 2.",
     "dial": 4
    }
   ],
@@ -644,16 +668,6 @@ window.DROVJ_DATA = {
    {
     "title": "Third CRJ1000",
     "text": "Reported to be going to Aero Contractors, not confirmed.",
-    "dial": 4
-   },
-   {
-    "title": "Enugu Air London Gatwick resumption",
-    "text": "Suspended or disrupted days after the 10 Dec 2026 launch over its operating arrangement. Resumption date unknown.",
-    "dial": 4
-   },
-   {
-    "title": "Air Peace Manchester permit",
-    "text": "Announced for 30 Mar 2027. Permit details not confirmed with the UK regulator.",
     "dial": 4
    }
   ]
@@ -821,6 +835,30 @@ window.DROVJ_DATA = {
    "section": "delays",
    "added": "2026-12-16",
    "text": "No NCAA September to November delays table found as of 16 Dec. August 2026 remains the latest."
+  },
+  {
+   "date": "2026-12-17",
+   "section": "competitors",
+   "added": "2026-12-17",
+   "text": "Enugu Air London Gatwick resumption confirmed for 16 Dec 2026; awaiting verification item removed.",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/enugu-air-cleared-to-resume-london-flights-after-fgs-intervention-keyamo/"
+  },
+  {
+   "date": "2026-12-17",
+   "section": "competitors",
+   "added": "2026-12-17",
+   "text": "Air Peace Manchester permit reported as UK regulatory approval by Aviation Week; awaiting verification item removed.",
+   "source": "Aviation Week",
+   "url": "https://aviationweek.com/air-transport/airlines-lessors/air-peace-wins-uk-approval-direct-lagos-manchester-flights"
+  },
+  {
+   "date": "2026-12-17",
+   "section": "fuel",
+   "added": "2026-12-17",
+   "text": "Masters Energy Enugu jet fuel facility added to news. No new Jet A1 price reading found.",
+   "source": "Daily Champion",
+   "url": "https://championnews.com.ng/aviation-firm-launches-aircraft-refueling-point-in-enugu-intl-airport/"
   }
  ],
  "glossary": [
