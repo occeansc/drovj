@@ -411,7 +411,7 @@ function today() {
   const people = (DATA.team || []).slice().sort((a, b) => byDate(a, b, DATA.team)).slice(0, 3);
   const peopleHtml = people.length ? `<section class="sec o2"><header><h2>From the team</h2><a class="more" href="#people">All</a></header><div class="card"><ul class="nl">${people.map(e => newsRow(e, "team")).join("")}</ul></div></section>` : "";
   const out = (DATA.news || []).filter(e => e.scope === "global" || e.scope === "africa").sort((a, b) => byDate(a, b, DATA.news)).slice(0, 3);
-  const outHtml = out.length ? `<section class="sec o3"><header><h2>Beyond Nigeria</h2><span class="cnt">Checked ${rel(since(DATA.meta.updated))}</span><a class="more" href="#dial-5">Industry context</a></header><div class="card"><ul class="nl">${out.map(e => newsRow(e, "news")).join("")}</ul></div></section>` : "";
+  const outHtml = out.length ? `<section class="sec o3"><header><div class="sec-t"><h2>Beyond Nigeria</h2><span class="checked">Checked ${rel(since(DATA.meta.updated))}</span></div><a class="more" href="#dial-5">Industry context</a></header><div class="card"><ul class="nl">${out.map(e => newsRow(e, "news")).join("")}</ul></div></section>` : "";
   const g = G.length ? G[Math.floor(ts(t) / 864e5) % G.length] : null;
   const totd = g ? `<section class="sec o5"><header><h2>Term of the day</h2></header><div class="card totd"><h3>${esc(g.term)}</h3><p>${xref(esc(g.definition))}</p>
     <div class="row"><a href="#glossary">Open the glossary</a>${star(termKey(g.term))}</div></div></section>` : "";
