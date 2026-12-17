@@ -37,7 +37,8 @@ const inDays = n => n === 0 ? "today" : n === 1 ? "tomorrow" : n < 0 ? `${-n} ${
 function ageText(f) {
   const n = since(f.date);
   if (f.kind === "checked") return `Checked ${rel(n)}`;
-  return n <= 0 ? "Reading from today" : n === 1 ? "1 day old" : n < 45 ? `${n} days old` : `${Math.round(n / 30.4)} months old`;
+  const age = n <= 0 ? "Reading from today" : n === 1 ? "1 day old" : n < 45 ? `${n} days old` : `${Math.round(n / 30.4)} months old`;
+  return f.checked ? `${age}, checked ${rel(since(f.checked))}` : age;
 }
 function monthRel(key) {
   const c = dd(todayKey()), t = dd(key), d = (t.getUTCFullYear() * 12 + t.getUTCMonth()) - (c.getUTCFullYear() * 12 + c.getUTCMonth());
@@ -410,7 +411,7 @@ function today() {
   const people = (DATA.team || []).slice().sort((a, b) => byDate(a, b, DATA.team)).slice(0, 3);
   const peopleHtml = people.length ? `<section class="sec o2"><header><h2>From the team</h2><a class="more" href="#people">All</a></header><div class="card"><ul class="nl">${people.map(e => newsRow(e, "team")).join("")}</ul></div></section>` : "";
   const out = (DATA.news || []).filter(e => e.scope === "global" || e.scope === "africa").sort((a, b) => byDate(a, b, DATA.news)).slice(0, 3);
-  const outHtml = out.length ? `<section class="sec o3"><header><h2>Beyond Nigeria</h2><a class="more" href="#dial-5">Industry context</a></header><div class="card"><ul class="nl">${out.map(e => newsRow(e, "news")).join("")}</ul></div></section>` : "";
+  const outHtml = out.length ? `<section class="sec o3"><header><h2>Beyond Nigeria</h2><span class="cnt">Checked ${rel(since(DATA.meta.updated))}</span><a class="more" href="#dial-5">Industry context</a></header><div class="card"><ul class="nl">${out.map(e => newsRow(e, "news")).join("")}</ul></div></section>` : "";
   const g = G.length ? G[Math.floor(ts(t) / 864e5) % G.length] : null;
   const totd = g ? `<section class="sec o5"><header><h2>Term of the day</h2></header><div class="card totd"><h3>${esc(g.term)}</h3><p>${xref(esc(g.definition))}</p>
     <div class="row"><a href="#glossary">Open the glossary</a>${star(termKey(g.term))}</div></div></section>` : "";
