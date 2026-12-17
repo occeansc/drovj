@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-17",
-  "baseline": "Fleet, routes and news checked 17 Dec 2026.",
+  "updated": "2026-12-18",
+  "baseline": "Fleet, routes and news checked 18 Dec 2026.",
   "schema": 2,
-  "read": "Enugu Air resumed Lagos to London Gatwick flights on 16 December after federal intervention, and Air Peace has UK approval for Lagos to Manchester from 30 March 2027. Jet A1 is about NGN 1,800 a litre in Lagos and some festive fares top NGN 400,000. Eight ValueJet aircraft are in service, with 5N-CGA and 5N-CFY awaiting induction. The V-Pass deadline closes on 31 December."
+  "read": "ValueJet formally welcomes its two additional Boeing 737 aircraft in Lagos today, completing its three aircraft expansion, though neither is yet confirmed in passenger service. The NCAA now requires departure terminals on domestic tickets and emails, and stakeholders propose NGN 100 billion minimum capital for domestic airlines. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2026-12-17"
+    "checked": "2026-12-18"
    },
    "lagos": 1800,
    "inland": [
@@ -72,7 +72,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2026-12-17"
+    "checked": "2026-12-18"
    },
    "rows": [
     {
@@ -103,7 +103,7 @@ window.DROVJ_DATA = {
     }
    ],
    "notes": [
-    "Latest table published. No September to November table found as of 16 Dec 2026.",
+    "Latest table published. No September to November table found as of 18 Dec 2026.",
     "Carriers dispute NCAA flight counts."
    ],
    "source": {
@@ -113,7 +113,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "kind": "checked"
    },
    "inService": [
@@ -165,7 +165,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "kind": "checked"
    },
    "items": [
@@ -283,7 +283,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "kind": "checked"
    },
    "market": {
@@ -356,7 +356,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2026-12-17"
+    "checked": "2026-12-18"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -618,10 +618,56 @@ window.DROVJ_DATA = {
    "url": "https://championnews.com.ng/aviation-firm-launches-aircraft-refueling-point-in-enugu-intl-airport/",
    "added": "2026-12-17",
    "text": "Masters Energy Aviation commissioned a jet fuel facility at Enugu airport, with fuelling to start within a week and Owerri and Abuja facilities planned by February."
+  },
+  {
+   "date": "2026-12-17",
+   "scope": "firm",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/valuejet-completes-three-aircraft-boeing-737-expansion-to-boost-regional-reach/",
+   "added": "2026-12-18",
+   "text": "ValueJet will formally welcome its two additional Boeing 737 aircraft in Lagos on 18 December, completing its planned three aircraft Boeing 737 expansion, with no passenger service start date yet confirmed for either aircraft."
+  },
+  {
+   "date": "2026-12-17",
+   "scope": "nigeria",
+   "source": "Premium Times",
+   "url": "https://www.premiumtimesng.com/business/business-news/933233-ncaa-directs-airlines-to-include-departure-terminals-on-flight-tickets.html",
+   "added": "2026-12-18",
+   "text": "The NCAA has directed domestic airlines to show the departure terminal on tickets and in passenger emails with immediate effect at airports with more than one terminal."
+  },
+  {
+   "date": "2026-12-17",
+   "scope": "nigeria",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/nimet-united-nigeria-airlines-sign-five-year-deal-to-boost-aviation-safety/",
+   "added": "2026-12-18",
+   "text": "NiMet signed a five year agreement with United Nigeria Airlines on 17 December, making the airline its official partner for weather information dissemination."
+  },
+  {
+   "date": "2026-12-17",
+   "scope": "nigeria",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/ncaa-pushes-n100bn-airline-recapitalisation-threatens-sanctions-over-unremitted-funds/",
+   "added": "2026-12-18",
+   "text": "Aviation stakeholders have proposed minimum paid up capital of NGN 100 billion for domestic airlines and a no pay, no service rule for unremitted NCAA charges, with binding timelines still to be set."
+  },
+  {
+   "date": "2026-12-17",
+   "scope": "africa",
+   "source": "The Exchange",
+   "url": "https://theexchange.africa/ncba-group-aviation-east-africa/",
+   "added": "2026-12-18",
+   "text": "NCBA Group has launched an aircraft leasing offering in Kenya and East Africa with financing of up to 10 years for private jet, helicopter and light and heavy aircraft owners and operators."
   }
  ],
  "watch": {
   "dates": [
+   {
+    "date": "2026-12-18",
+    "title": "ValueJet Boeing 737 welcome",
+    "text": "Formal welcome in Lagos for the two additional Boeing 737 aircraft.",
+    "dial": 3
+   },
    {
     "date": "2026-12-31",
     "title": "V-Pass integration deadline",
@@ -650,7 +696,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CGA and 5N-CFY entry into service",
-    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 17 Dec. No confirmed date for either aircraft to start flying passengers.",
+    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 18 Dec, ahead of a formal welcome in Lagos today. No confirmed date for either aircraft to start flying passengers.",
     "dial": 3
    },
    {
@@ -660,12 +706,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 17 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 18 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 17 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 18 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -862,6 +908,26 @@ window.DROVJ_DATA = {
    "text": "Masters Energy Enugu jet fuel facility added to news. No new Jet A1 price reading found.",
    "source": "Daily Champion",
    "url": "https://championnews.com.ng/aviation-firm-launches-aircraft-refueling-point-in-enugu-intl-airport/"
+  },
+  {
+   "date": "2026-12-18",
+   "section": "fleet",
+   "added": "2026-12-18",
+   "text": "ValueJet formal welcome for its two additional Boeing 737 aircraft is in Lagos today. Neither aircraft is yet confirmed in passenger service, so both stay in the pipeline.",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/valuejet-completes-three-aircraft-boeing-737-expansion-to-boost-regional-reach/"
+  },
+  {
+   "date": "2026-12-18",
+   "section": "news",
+   "added": "2026-12-18",
+   "text": "News checked to 18 Dec across firm, Nigeria, Africa and global tiers, including official social channels. Five items added. No new Jet A1 price reading and no new IATA or AFRAA outlook found."
+  },
+  {
+   "date": "2026-12-18",
+   "section": "delays",
+   "added": "2026-12-18",
+   "text": "No NCAA September to November delays table found as of 18 Dec. August 2026 remains the latest."
   }
  ],
  "glossary": [
