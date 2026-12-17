@@ -175,7 +175,7 @@ What it is: the Live tab shows which ValueJet aircraft are in the air now, and f
 
 Set up, once:
 1. GitHub, repository Settings, Actions, General, Workflow permissions: choose "Read and write permissions".
-2. Actions tab, choose "Track fleet", then "Run workflow". Confirm a `tracker` branch appears with a `flights.json` file. If nothing is written, open the run log: the line "No aggregator answered" means the flight data services were unreachable from GitHub that time, and the next run retries.
+2. Actions tab, choose "Track fleet", then "Run workflow". Confirm a `tracker` branch appears with a `flights.json` file. The first run now always writes the file, even when no aircraft are flying. If no branch appears, open the run log: the line "No aggregator answered" means the flight data services were unreachable from GitHub that time, and the next run retries.
 3. Vercel: `vercel.json` in this repo switches off deployments for the `tracker` branch, so the 10 minute log never triggers a build. Check the Vercel dashboard shows no deployments from `tracker` after a few runs. If it does, add the branch to the project's ignored branches.
 4. Open the Live tab. The first day or two will show short totals; it says "Tracking since" the date the log started.
 
