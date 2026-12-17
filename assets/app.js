@@ -460,7 +460,7 @@ function updatesPage() {
   } else {
     body = savedList();
   }
-  return shell(band("Updates", "Headlines, news, team items and every change to the data."), seg + `<div id="ulist">${body}</div>`);
+  return shell(band("Updates", "Headlines, news, team items."), seg + `<div id="ulist">${body}</div>`);
 }
 function savedList() {
   const news = (DATA.news || []).filter(e => saved.has(newsKey(e))), team = (DATA.team || []).filter(e => saved.has(teamKey(e))), terms = G.filter(g => saved.has(termKey(g.term)));
