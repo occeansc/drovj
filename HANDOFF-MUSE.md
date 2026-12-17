@@ -186,6 +186,21 @@ Looking after it:
 - If GitHub pauses scheduled workflows after a long quiet spell, re-enable them from the Actions tab.
 - Tests: `node --test scripts/track.test.mjs`. `node scripts/validate-data.mjs` checks the tracking block.
 
+## Live timetable (Muse keeps it current)
+
+Free ADS-B networks see almost no aircraft over Nigeria, so Live is built on the timetable and ADS-B is laid over it. The timetable is the `schedule` block in `data/data.js`: `checked` (date of the last read), `source` (plain words, shown on the page), and `flights`, each `{ "f": "VK200", "o": "LOS", "d": "ABV", "t": ["06:45", "08:00"], "days": "123456", "x": { "6": ["08:00", "09:15"] } }`. Times are Lagos time. `days` are digits, 1 Monday to 7 Sunday. `t` is the usual departure and arrival; `x` lists days with different times (a Monday or Saturday pattern is common). Airport codes must exist in `tracking.airports`.
+
+Weekly job (Monday is best, add to the daily refresh on that day):
+1. Read this week's times for each flight number in a public flight status listing for the airline (a flight tracker page per flight number shows Monday to Sunday), and compare with `schedule.flights`. Change times, days and `x` where they differ. Remove flights no longer scheduled, add new ones.
+2. Set `schedule.checked` to the day you read it. The validator warns when it is more than 21 days old and the page shows the age.
+3. Never fill a gap by guessing. A missing flight is better than a wrong time. Each time on the page is labelled scheduled.
+
+Known gaps in the 17 Dec 2026 seed: Accra and Banjul flights (VK110, VK1100, VK1101), any Jos or Calabar afternoon return (VK611) and the short Lagos to Gateway (GWI) legs of VK203 are not included. VK201 days (Monday to Friday) come from an older listing and its 09:00 departure from a departure board, so confirm both. The Monday times differ from Tuesday to Friday on several flights because the schedule changed on 15 December.
+
+What Live shows from this: flights scheduled today, which are inside their departure and arrival window ("In flight by timetable", dashed amber), and what is still to depart. When a receiver saw a flight, the same row turns solid teal and says Seen with the observed times. Nothing scheduled is ever shown as a tracked position.
+
+Better data later: run "Probe flight data coverage" in the Actions tab at a busy hour (10:00 Lagos). It prints what each free source sees over Lagos, Abuja, Port Harcourt and Kano. If a source shows ValueJet aircraft, add it to the provider list in `api/live.js` and `scripts/track.mjs`. If every source shows zero, the timetable stays the spine.
+
 ## Headlines (automatic, with Muse as the editor)
 
 The Updates tab has a Headlines view, and Today has a Headlines card. They fill by themselves: `scripts/wire.mjs` runs inside the Track fleet workflow, reads public news RSS feeds (queries in the `wire` block of `data/data.js`) at most every 45 minutes, and writes `wire.json` to the `tracker` branch. Only headline, publisher, link and time are kept, for 21 days, newest first. They are labelled as publishers' headlines and are not checked. The curated News stays the checked read.
