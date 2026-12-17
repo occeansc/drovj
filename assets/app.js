@@ -15,6 +15,8 @@ const plural = (n, w, p) => `${nf(n)} ${n === 1 ? w : (p || w + "s")}`;
 const ic = (n, c = "") => `<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const LIVE = window.DROVJ_LIVE || null;
 if (LIVE) LIVE.attach({ic, data: () => DATA});
+const WIRE = window.DROVJ_WIRE || null;
+if (WIRE) WIRE.attach({ic, data: () => DATA});
 const ordinal = n => { const s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 const view = $("#view");
 
@@ -417,7 +419,7 @@ function today() {
     <div class="band-grid"><div class="date"><span class="wd">${WDL[dt.getUTCDay()]}</span><span class="dm">${dt.getUTCDate()} ${MONL[dt.getUTCMonth()]}</span></div>
     ${(() => { const r = readParts(DATA.meta.read); return `<div class="read"><p>${esc(r.lead)}${r.rest ? `<span class="rest" ${state.readOpen ? "" : "hidden"}> ${esc(r.rest)}</span>` : ""}</p>${r.rest ? `<button type="button" class="readbtn" data-act="readmore" aria-expanded="${!!state.readOpen}">${state.readOpen ? "Show less" : "Read more"}</button>` : ""}</div>`; })()}</div>
     <div class="actions"><button type="button" class="btn primary" data-act="brief">${ic("sparkle")}Brief me</button><a class="btn ghost" href="#search">${ic("search")}Search</a></div></div></header>
-    <div class="wrap">${pulse}${LIVE ? LIVE.card() : ""}${newCard}<div class="today-cols"><div class="colA">${upHtml}${newsHtml}${peopleHtml}${totd}</div><div class="colB">${outHtml}${oqHtml}${learn}</div></div></div></div>`;
+    <div class="wrap">${pulse}${LIVE ? LIVE.card() : ""}${newCard}<div class="today-cols"><div class="colA">${upHtml}${newsHtml}${WIRE ? WIRE.card() : ""}${peopleHtml}${totd}</div><div class="colB">${outHtml}${oqHtml}${learn}</div></div></div></div>`;
 }
 
 /* ---------- Dials ---------- */
@@ -431,8 +433,10 @@ function dialsPage() {
 function updatesPage() {
   const hasTeam = (DATA.team || []).length > 0, nSaved = saved.size;
   if (state.upd === "people" && !hasTeam) state.upd = "news";
-  const tabs = [["news", "News", (DATA.news || []).length], ...(hasTeam ? [["people", "People", DATA.team.length]] : []), ["log", "Log", (DATA.log || []).length], ["saved", "Saved", nSaved]];
-  const seg = `<div class="segwrap"><div class="seg" role="group" aria-label="Updates">${tabs.map(([k, l, c]) => `<button type="button" data-act="upd" data-v="${k}" aria-pressed="${state.upd === k}">${l}${c ? `<span class="n">${c}</span>` : ""}</button>`).join("")}</div></div>`;
+  const hasWire = !!(WIRE && DATA.wire);
+  if (state.upd === "wire" && !hasWire) state.upd = "news";
+  const tabs = [["news", "News", (DATA.news || []).length], ...(hasWire ? [["wire", "Headlines", WIRE.count()]] : []), ...(hasTeam ? [["people", "People", DATA.team.length]] : []), ["log", "Log", (DATA.log || []).length], ["saved", "Saved", nSaved]];
+  const seg = `<div class="segwrap"><div class="seg" role="group" aria-label="Updates">${tabs.map(([k, l, c]) => `<button type="button" data-act="upd" data-v="${k}" aria-pressed="${state.upd === k}">${l}${c ? `<span class="n">${c}</span>` : ""}${k === "wire" ? `<i class="nd" ${WIRE.badge() && state.upd !== "wire" ? "" : "hidden"}></i>` : ""}</button>`).join("")}</div></div>`;
   let body = "";
   if (state.upd === "news") {
     const n = DATA.news || [];
@@ -441,6 +445,8 @@ function updatesPage() {
     const fl = n.filter(e => state.scope === "all" || e.scope === state.scope);
     const chips = scs.length ? `<div class="chips wrapchips">${["all", ...Object.keys(SCOPES)].filter(k => k === "all" || scs.includes(k)).map(k => `<button type="button" data-act="scope" data-v="${k}" aria-pressed="${state.scope === k}">${k === "all" ? "All" : SCOPES[k]}<span class="n">${cnt(k)}</span></button>`).join("")}</div>` : "";
     body = n.length ? chips + monthList(fl, 8, "newsAll", e => newsRow(e, "news")) : `<div class="card empty"><b>No news yet</b>New items appear here as they are logged.</div>`;
+  } else if (state.upd === "wire") {
+    body = WIRE.page();
   } else if (state.upd === "people") {
     body = monthList(DATA.team, 8, "teamAll", e => newsRow(e, "team"));
   } else if (state.upd === "log") {
@@ -952,7 +958,7 @@ function parseRoute() {
   if (/^dial-[1-5]$/.test(h)) return {page: "dials", anchor: h};
   if (h === "fleet" || h === "routes") { state.sub = h; return {page: "dials", anchor: "dial-3"}; }
   if (h === "dials") return {page: "dials"};
-  if (["news", "people", "log", "saved"].includes(h)) { state.upd = h; return {page: "updates"}; }
+  if (["news", "wire", "people", "log", "saved"].includes(h)) { state.upd = h; return {page: "updates"}; }
   if (h === "updates") return {page: "updates"};
   if (h === "search") return {page: "search"};
   if (h === "live") return {page: "live"};
@@ -999,6 +1005,7 @@ function render(keep) {
   updateFloat(); updateCourseProgress();
   if (route.page === "today") warmCourse();
   if (LIVE) { if (route.page === "live" || route.page === "today") LIVE.enter(route.page); else LIVE.leave(); }
+  if (WIRE) { if (route.page === "updates" && state.upd === "wire") WIRE.enter("wire"); else { WIRE.leave(); if (route.page === "today" || route.page === "updates") WIRE.enter(route.page); } }
   if (route.page === "search") { const q = $("#q"); if (q) q.focus({preventScroll:true}); }
 }
 function nav(name) {
@@ -1061,6 +1068,7 @@ document.addEventListener("visibilitychange", () => {
   if (todayKey() !== lastDay) { lastDay = todayKey(); render(true); }
   if (Date.now() - lastCheck > 10 * 60 * 1000) refresh(false);
   if (LIVE) LIVE.visible();
+  if (WIRE) WIRE.visible();
 });
 setInterval(() => refresh(false), 30 * 60 * 1000);
 
