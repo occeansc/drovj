@@ -417,7 +417,7 @@ function today() {
   const totd = g ? `<section class="sec o5"><header><h2>Term of the day</h2></header><div class="card totd"><h3>${esc(g.term)}</h3><p>${xref(esc(g.definition))}</p>
     <div class="row"><a href="#glossary">Open the glossary</a>${star(termKey(g.term))}</div></div></section>` : "";
   const learn = `<section class="sec o6"><header><h2>Keep learning</h2><a class="more" href="#course">Crash Course</a></header><div id="lrnbody">${learnBody()}</div></section>`;
-  return `<div class="page-in"><header class="band today"><div class="wrap">${stamp}
+  return `<div class="page-in"><header class="band today"><div class="wrap">${stamp}<h1 class="sr">Today</h1>
     <div class="band-grid"><div class="date"><span class="wd">${WDL[dt.getUTCDay()]}</span><span class="dm">${dt.getUTCDate()} ${MONL[dt.getUTCMonth()]}</span></div>
     ${(() => { const r = readParts(DATA.meta.read); return `<div class="read"><p>${esc(r.lead)}${r.rest ? `<span class="rest" ${state.readOpen ? "" : "hidden"}> ${esc(r.rest)}</span>` : ""}</p>${r.rest ? `<button type="button" class="readbtn" data-act="readmore" aria-expanded="${!!state.readOpen}">${state.readOpen ? "Show less" : "Read more"}</button>` : ""}</div>`; })()}</div>
     <div class="actions"><button type="button" class="btn primary" data-act="brief">${ic("sparkle")}Brief me</button><a class="btn ghost" href="#search">${ic("search")}Search</a></div></div></header>
@@ -970,7 +970,7 @@ function parseRoute() {
 }
 const NAV = [["today", "Today", "pulse"], ["live", "Live", "live"], ["dials", "Dials", "gauge"], ["updates", "Updates", "news"], ["reference", "Reference", "book"]];
 function livePage() {
-  return `<div class="page-in"><header class="band today livehead"><div class="wrap">${LIVE ? LIVE.stamp() : ""}<h1>Live</h1><p class="lede">Where the fleet is now, and what it has flown.</p></div></header><div class="wrap">${LIVE ? LIVE.page() : ""}</div></div>`;
+  return `<div class="page-in"><header class="band today livehead"><div class="wrap">${LIVE ? LIVE.stamp() : ""}<h1>Live</h1></div></header><div class="wrap">${LIVE ? LIVE.page() : ""}</div></div>`;
 }
 const PAGES = {today, live: livePage, dials: dialsPage, updates: updatesPage, search: searchPage, reference: referencePage};
 function paintNav() {
