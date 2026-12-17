@@ -92,6 +92,6 @@ No build step, no dependencies. To try it locally: `python3 -m http.server` in t
 
 ## Live
 
-Live positions come from public ADS-B aggregators, asked directly by the browser by aircraft registration (adsb.lol first, then airplanes.live and adsb.fi). Day, week, month and quarter totals come from a log that `.github/workflows/track.yml` writes every 10 minutes to the `tracker` branch. Setup is in [HANDOFF-MUSE.md](HANDOFF-MUSE.md), section "Live tracker".
+Live positions come from public ADS-B aggregators by aircraft registration (adsb.lol first, then airplanes.live and adsb.fi), asked server-side by `api/live.js` because those services send no CORS headers for the browser. Day, week, month and quarter totals come from a log that `.github/workflows/track.yml` writes every 10 minutes to the `tracker` branch. Setup is in [HANDOFF-MUSE.md](HANDOFF-MUSE.md), section "Live tracker".
 
 Everything on Live is observed, never announced. A flight is counted only when a receiver saw the aircraft, so totals are a floor and not a count of every flight.
