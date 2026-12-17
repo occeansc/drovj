@@ -59,6 +59,21 @@ walk(D, "");
 
 for (const sc of scopes) { const newest = (D.news || []).filter(e => e.scope === sc).map(e => e.date).sort().pop(); const age = newest ? Math.round((Date.parse(D.meta.updated) - Date.parse(newest)) / 864e5) : null; if (age === null) warn.push(`no ${sc} news at all`); else if (age > 30) warn.push(`${sc} news is ${age} days old`); }
 
+// Headlines feed config (read by scripts/wire.mjs and the app)
+const W = D.wire;
+if (W) {
+  if (!isUrl(W.history)) err("wire.history must be the raw URL of wire.json on the tracker branch");
+  if (!Array.isArray(W.feeds) || !W.feeds.length) err("wire.feeds needs at least one feed");
+  const ids = new Set();
+  (W.feeds || []).forEach((f, i) => {
+    if (!str(f.id) || ids.has(f.id)) err(`wire.feeds[${i}] needs a unique id`); ids.add(f.id);
+    if (!["firm", "nigeria", "africa", "global"].includes(f.tier)) err(`wire.feeds[${i}].tier must be firm, nigeria, africa or global`);
+    if (!str(f.q)) err(`wire.feeds[${i}] needs a search query q`);
+    for (const k of ["must", "not"]) if (f[k]) { try { new RegExp(f[k], "i"); } catch { err(`wire.feeds[${i}].${k} is not a valid pattern`); } }
+  });
+  if (W.firmPattern) { try { new RegExp(W.firmPattern, "i"); } catch { err("wire.firmPattern is not a valid pattern"); } }
+}
+
 // Live tracking config (read by the app and by scripts/track.mjs)
 const T = D.tracking;
 if (!T) err("tracking block is missing (see HANDOFF-MUSE.md, Live tracker)");
