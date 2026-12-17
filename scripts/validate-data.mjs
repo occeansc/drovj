@@ -15,7 +15,7 @@ const isDate = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !i
 const isMonth = s => typeof s === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(s);
 const isUrl = s => typeof s === "string" && /^https?:\/\/\S+$/.test(s);
 const str = s => typeof s === "string" && s.trim().length > 0;
-const fresh = (f, p) => { if (!f || !isDate(f.date) || !["reading", "checked"].includes(f.kind)) err(`${p}.fresh needs date and kind (reading or checked)`); };
+const fresh = (f, p) => { if (!f || !isDate(f.date) || !["reading", "checked"].includes(f.kind) || (f.checked !== undefined && !isDate(f.checked))) err(`${p}.fresh needs date and kind (reading or checked), checked must be a date if present`); };
 
 if (!D) { console.error("window.DROVJ_DATA is missing"); process.exit(1); }
 if (!isDate(D.meta?.updated)) err("meta.updated must be YYYY-MM-DD");
