@@ -1,7 +1,7 @@
 /* DROVJ service worker.
    Code and data: network first (3 s), falling back to the saved copy, so a push to GitHub shows up on the next open
    without anyone bumping a version. Fonts, icons and launch screens: saved copy first. */
-const VERSION = "drovj-v36";
+const VERSION = "drovj-v37";
 const CORE = ["./", "index.html", "assets/app.css", "assets/app.js", "assets/live.js", "assets/liveviz.js", "assets/wire.js", "assets/fonts/source-serif-4.woff2", "assets/fonts/inter.woff2",
   "data/data.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png"];
 const STATIC = /\.(?:woff2|png|svg)$/;
@@ -22,7 +22,7 @@ async function networkFirst(req, key) {
     if (r.ok) c.put(key, r.clone());
     return r;
   } catch {
-    return (await c.match(key, {ignoreSearch: true})) || (await c.match("index.html")) || Response.error();
+    return (await c.match(key, {ignoreSearch: true})) || Response.error();
   }
 }
 async function cacheFirst(req) {
