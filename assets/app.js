@@ -150,11 +150,11 @@ function briefItems() {
     a: `In ${dl.period}, ${v.delayedPct}% of ValueJet flights were delayed, against ${list(rows)}. The national average was ${n.delayedPct}%. ${delayRank() === 1 ? "That is the lowest of the big three. " : ""}${dl.notes[0] || ""}`.trim()});
   out.push({k: "fleet aircraft plane planes 737 crj boeing induction registration seats", q: "What is the fleet?",
     a: `${fleetCount()} aircraft in service: ${list(types)}. ${pipe.length ? pipe.map(s => s[0].toUpperCase() + s.slice(1)).join(". ") + "." : ""}`.trim()});
-  out.push({k: "route routes airport airports destination destinations fly flying accra banjul " + r.map(i => i.name.toLowerCase()).join(" "), q: "Where do we fly?",
+  out.push({k: "route routes airport airports destination destinations fly flying accra banjul " + r.map(i => i.name.toLowerCase()).join(" "), q: "Where does ValueJet fly?",
     a: `Domestic: ${list(dom)}. Regional: ${list(reg)}.${names("suspended").length ? ` Suspended: ${list(names("suspended"))}.` : ""}${names("announced").length ? ` Announced, not launched: ${list(names("announced"))}.` : ""}${names("unverified").length ? ` Awaiting verification: ${list(names("unverified"))}.` : ""}`});
   const lead = m.rows.filter(x => !x.focus).map(x => `${x.name} (${nf(x.flights)} flights)`);
   const accra = a.rows.map(x => x.weekly != null ? `${x.name} about ${x.weekly} a week` : `${x.name} ${String(x.text).toLowerCase()}`);
-  out.push({k: "competitor competitors rival rivals market share air peace united nigeria accra cally gateway state", q: "How do we compare?",
+  out.push({k: "competitor competitors rival rivals market share air peace united nigeria accra cally gateway state", q: "How does ValueJet compare?",
     a: `${ordinal(marketRank())} of ${m.carriers} carriers on domestic flights in ${m.period}, about ${m.rows.find(x => x.focus).sharePct}%, behind ${list(lead)}. On Lagos to Accra: ${list(accra)}.`});
   const d = vpDays();
   out.push({k: "v-pass vpass nin boarding verification deadline", q: "What is V-Pass?",
@@ -411,7 +411,7 @@ function today() {
   const news = (DATA.news || []).filter(e => e.scope !== "global" && e.scope !== "africa").sort((a, b) => byDate(a, b, DATA.news)).slice(0, 3);
   const newsHtml = news.length ? `<section class="sec o2"><header><h2>Latest news</h2><a class="more" href="#news">All news</a></header><div class="card"><ul class="nl">${news.map(e => newsRow(e, "news")).join("")}</ul></div></section>` : "";
   const people = (DATA.team || []).slice().sort((a, b) => byDate(a, b, DATA.team)).slice(0, 3);
-  const peopleHtml = people.length ? `<section class="sec o2"><header><h2>From the team</h2><a class="more" href="#people">All</a></header><div class="card"><ul class="nl">${people.map(e => newsRow(e, "team")).join("")}</ul></div></section>` : "";
+  const peopleHtml = people.length ? `<section class="sec o2"><header><h2>People</h2><a class="more" href="#people">All</a></header><div class="card"><ul class="nl">${people.map(e => newsRow(e, "team")).join("")}</ul></div></section>` : "";
   const out = (DATA.news || []).filter(e => e.scope === "global" || e.scope === "africa").sort((a, b) => byDate(a, b, DATA.news)).slice(0, 3);
   const outHtml = out.length ? `<section class="sec o3"><header><h2>Beyond Nigeria</h2><a class="more" href="#dial-5">Industry context</a></header><div class="card"><ul class="nl">${out.map(e => newsRow(e, "news")).join("")}</ul></div></section>` : "";
   const g = G.length ? G[Math.floor(ts(t) / 864e5) % G.length] : null;
@@ -918,7 +918,7 @@ function aboutBody() {
       <div class="actions" style="margin-top:14px"><button type="button" class="btn ghost" data-act="refresh">${ic("refresh")}Check for updates</button></div></section>
     <section class="card"><h2>Sources</h2><p style="margin-bottom:12px">Public sources only. Links open in a new tab.</p><div class="srcs">${[...srcs].map(([n, u]) => `<a href="${esc(safe(u))}" target="_blank" rel="noopener noreferrer">${esc(n)}${ic("ext")}</a>`).join("")}</div></section>
     ${install}
-    <section class="card"><h2>DROVJ</h2><p>Daily Read on ValueJet. A private briefing for the team, built from public sources.</p><p class="sub">Version ${esc(String(DATA.meta.schema || 2))}.0</p></section></div>`;
+    <section class="card"><h2>DROVJ</h2><p>Daily Read on ValueJet. A private briefing tool, built from public sources. Independent, not affiliated with ValueJet.</p><p class="sub">Version ${esc(String(DATA.meta.schema || 2))}.0</p></section></div>`;
 }
 
 /* ---------- Sheet, toast ---------- */
