@@ -19,7 +19,12 @@ jobs:
           node-version: 22
       - name: Open the tracker branch
         run: |
-          git fetch origin
+          for attempt in 1 2 3; do
+            git fetch origin && break
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            echo "git fetch failed (attempt $attempt of 3); retrying in 15s"
+            sleep 15
+          done
           mkdir -p out
           if git ls-remote --exit-code --heads origin tracker >/dev/null 2>&1; then
             git worktree add -B tracker tr origin/tracker
