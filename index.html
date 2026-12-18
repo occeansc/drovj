@@ -6,6 +6,7 @@
 <title>DROVJ, Daily Read on ValueJet</title>
 <meta name="description" content="Daily Read on ValueJet. A briefing tool.">
 <meta name="theme-color" content="#0c2e33">
+<script>try{var t=localStorage.getItem("drovj-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DROVJ">
 <meta property="og:title" content="DROVJ, Daily Read on ValueJet">
@@ -46,6 +47,8 @@
 html{background:#0c2e33}
 body{margin:0;background:#0c2e33;color:#eaf3f2;font-family:Inter,system-ui,sans-serif}
 @media (prefers-color-scheme:light){html,body{background:#f4f1ea;color:#14252a}}
+html[data-theme=dark],html[data-theme=dark] body{background:#0a1114;color:#e5eded}
+html[data-theme=light],html[data-theme=light] body{background:#eef0ec;color:#16222a}
 .floatpane{opacity:0;pointer-events:none;position:fixed;top:10px;left:50%;transform:translateX(-50%)}
 .rail{display:none}
 #view{min-height:100vh}
@@ -86,6 +89,7 @@ body{margin:0;background:#0c2e33;color:#eaf3f2;font-family:Inter,system-ui,sans-
 <dialog class="sheet" id="sheet" aria-label="Details"></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script src="data/data.js"></script>
+<script src="assets/liveviz.js"></script>
 <script src="assets/live.js"></script>
 <script src="assets/wire.js"></script>
 <script src="assets/app.js"></script>

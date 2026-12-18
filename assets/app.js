@@ -913,6 +913,7 @@ function aboutBody() {
       <li><span class="chip dash">${ic("clock")}Dashed</span><span>Announced or not confirmed yet. Not operating yet.</span></li>
       <li><span class="age old">3 months old</span><span>Readings older than 45 days are flagged. Every number shows its age.</span></li>
       <li><span class="chip acc">${ic("star")}Saved</span><span>Stars keep news, people and terms in Updates, on this device.</span></li></ul></section>
+    <section class="card"><h2>Appearance</h2><p>Match the phone, or choose a theme.</p><div class="seg themeseg" role="group" aria-label="Appearance">${[["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]].map(([k, l]) => `<button type="button" data-act="theme" data-v="${k}" aria-pressed="${themePref() === k}">${l}</button>`).join("")}</div></section>
     <section class="card"><h2>Data</h2><dl class="kv"><dt>Updated</dt><dd>${esc(fmt(DATA.meta.updated))}</dd><dt>Coverage</dt><dd>${esc(DATA.meta.baseline || "")}</dd><dt>News items</dt><dd>${n}</dd>
       <dt>Checked</dt><dd id="chk">${state.checked ? esc(state.checked) : "On open"}</dd></dl>
       <div class="actions" style="margin-top:14px"><button type="button" class="btn ghost" data-act="refresh">${ic("refresh")}Check for updates</button></div></section>
@@ -1039,6 +1040,14 @@ function reveal() {
 }
 window.addEventListener("beforeprint", () => $$(".br").forEach(e => e.classList.add("in")));
 
+/* ---------- Theme ---------- */
+function themePref() { try { const t = localStorage.getItem("drovj-theme"); return t === "light" || t === "dark" ? t : "auto"; } catch (e) { return "auto"; } }
+function applyTheme(v) {
+  const r = document.documentElement;
+  try { v === "auto" ? localStorage.removeItem("drovj-theme") : localStorage.setItem("drovj-theme", v); } catch (e) {}
+  v === "auto" ? r.removeAttribute("data-theme") : r.setAttribute("data-theme", v);
+}
+
 /* ---------- Refresh ---------- */
 let refreshing = false, lastCheck = Date.now();
 function loadData() {
@@ -1108,6 +1117,7 @@ document.addEventListener("click", async e => {
     case "logsec": state.logSec = v; state.logAll = false; render(true); break;
     case "coursesec": state.courseHl = state.courseQ.trim().split(/\s+/)[0] || ""; openCourseSection(v); break;
     case "courseback": state.courseSec = null; state.courseHl = ""; render(false); break;
+    case "theme": applyTheme(v); $$("[data-act=theme]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); break;
     case "coursefont": store.set("drovj-course-font", v); { const art = $(".course-read"); if (art) art.dataset.font = v; $$("[data-act=coursefont]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); } break;
     case "coursebm": { const marks = courseBookmarks(); marks.has(v) ? marks.delete(v) : marks.add(v); store.set("drovj-course-bookmarks", [...marks]);
       $$(`[data-act="coursebm"][data-v="${v}"]`).forEach(b => { b.classList.toggle("on", marks.has(v)); b.setAttribute("aria-pressed", marks.has(v)); });

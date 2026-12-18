@@ -186,6 +186,14 @@ Looking after it:
 - If GitHub pauses scheduled workflows after a long quiet spell, re-enable them from the Actions tab.
 - Tests: `node --test scripts/track.test.mjs`. `node scripts/validate-data.mjs` checks the tracking block.
 
+## Appearance
+
+The app follows the phone's light or dark setting by default. Reference, About has an Appearance switch (Auto, Light, Dark) saved on the device under `drovj-theme`. Theme variables are in `assets/app.css`, with a small script in `index.html` that applies the saved choice before first paint.
+
+## Live design (assets/liveviz.js)
+
+Live sections, top to bottom: Today at a glance (flight strips per corridor, aircraft-in-the-air curve, block hours per in-service aircraft), Today (next flights list), Week rhythm (departures by hour and weekday), Network (route arcs sized by weekly flights), Period ledger (flights and block hours elapsed and remaining, plus the August NCAA figure against the timetable). Everything is derived from `schedule`, `tracking.airports`, `dials.fleet.inService` and `dials.delays`, so keeping the timetable current keeps every chart current. Colour code: solid teal is seen on ADS-B, dashed or hatched amber is scheduled, grey is done. Wording rule for all copy: no "private", "team" or "we", no disclaimers beyond the plain labels. The service worker is v32 and `assets/liveviz.js` is in its core list; bump VERSION when this file changes.
+
 ## Live timetable (Muse keeps it current)
 
 Free ADS-B networks see almost no aircraft over Nigeria, so Live is built on the timetable and ADS-B is laid over it. The timetable is the `schedule` block in `data/data.js`: `checked` (date of the last read), `source` (plain words, shown on the page), and `flights`, each `{ "f": "VK200", "o": "LOS", "d": "ABV", "t": ["06:45", "08:00"], "days": "123456", "x": { "6": ["08:00", "09:15"] } }`. Times are Lagos time. `days` are digits, 1 Monday to 7 Sunday. `t` is the usual departure and arrival; `x` lists days with different times (a Monday or Saturday pattern is common). Airport codes must exist in `tracking.airports`.

@@ -11,7 +11,7 @@ The first page, **Today**, holds only what changes: the read, the four key numbe
 | Page | What it holds |
 | --- | --- |
 | Today | The read, key numbers, a live fleet line, new since your last visit, coming up, open questions, latest news, term of the day, Keep learning, Brief me |
-| Live | Today's ValueJet timetable with what ADS-B receivers saw laid over it, the week's schedule, and flights seen on ADS-B over time |
+| Live | Today as flight strips by corridor with an aircraft-in-the-air curve, the timetable list with Seen marks, an hour by weekday departure heatmap, a route network map, and a period ledger (today, week, month, quarter, year) |
 | Dials | Jet A1 price, flight delays, fleet and routes, competitors, plus industry context for Global and Africa, each with a one-line summary |
 | Updates | News, People (only when there are entries), the data log, Saved items |
 | Search | One search over news, log, fleet, routes, dials, live and the glossary, with ready answers. Open it from the magnifier at the top of any page, or the Search button on Today |
@@ -69,7 +69,8 @@ icons/, splash/       app icon and iPhone launch screens
 scripts/              data validator, fleet tracker and its tests
 data/course.js        Crash Course text (loaded when needed)
 data/quiz.js          Crash Course self-check questions
-assets/live.js        the Live page
+assets/live.js        the Live page (data, state, timetable list)
+assets/liveviz.js     Live charts: flight strips, heatmap, route network, period ledger
 .github/workflows/    validate.yml (checks) and track.yml (fleet log every 10 minutes)
 vercel.json           stops Vercel deploying the tracker branch
 ```
@@ -93,5 +94,7 @@ Live positions come from public ADS-B aggregators by aircraft registration (adsb
 Headlines come from public news RSS feeds, collected every hour or so by `scripts/wire.mjs` into `wire.json` on the same `tracker` branch and shown in Updates and on Today. Muse reviews them daily and promotes the important ones into the curated news (HANDOFF-MUSE.md, section "Headlines").
 
 Live is built on the timetable in `data/data.js` (`schedule`), which Muse re-reads weekly (HANDOFF-MUSE.md, "Live timetable"). Scheduled flights are always labelled scheduled. ADS-B adds a Seen mark and positions only where a receiver saw the aircraft, which is rare over Nigeria. `scripts/probe.mjs` (Actions, "Probe flight data coverage") checks what each free source can see.
+
+Live charts are drawn only from `schedule`, `tracking.airports`, `dials.fleet` and `dials.delays`. Month, quarter and year figures are the current weekly timetable repeated, not a count of past flights, and each is labelled "at the current timetable". There is no delay by time of day chart because no such data exists.
 
 Everything on Live that is marked seen is observed, never announced. A flight is counted only when a receiver saw the aircraft, so totals are a floor and not a count of every flight.

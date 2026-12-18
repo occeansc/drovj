@@ -10,7 +10,7 @@
 "use strict";
 const LV = window.DROVJ_LIVE = {};
 let X = null; // app context: {ic, rerender, data}
-const S = {early: false, lastMin: -1, live: null, liveAt: 0, liveErr: false, liveSrc: "", hist: null, histAt: 0, histErr: false, loading: false, period: "7d", timer: 0, where: null};
+const S = {more: false, selF: null, selCell: null, selRt: null, refocus: "", early: false, lastMin: -1, live: null, liveAt: 0, liveErr: false, liveSrc: "", hist: null, histAt: 0, histErr: false, loading: false, period: "7d", timer: 0, where: null};
 try { const p = localStorage.getItem("drovj.live.period"); if (p) S.period = JSON.parse(p); } catch {}
 
 const MIN = 60e3, TYPES = {B738: "Boeing 737-800", CRJ9: "CRJ900", CRJX: "CRJ1000", CRJ7: "CRJ700", CRJ2: "CRJ200"};
@@ -286,8 +286,9 @@ function boardHtml() {
   const hide = earlier.length > 3 && !S.early ? earlier.slice(0, earlier.length - 3) : [];
   const shownEarlier = earlier.filter(r => !hide.includes(r));
   const toggle = earlier.length > 3 ? `<li class="ttmore"><button type="button" data-lv="early">${S.early ? "Hide earlier flights" : `Show ${hide.length} earlier ${hide.length === 1 ? "flight" : "flights"}`}</button></li>` : "";
+  const showLater = S.more ? later : later.slice(0, 6), moreLater = later.length > 6 ? `<li class="ttmore"><button type="button" data-lv="more">${S.more ? "Show fewer flights" : `Show ${later.length - 6} more flights`}</button></li>` : "";
   const nowLine = later.length ? `<li class="nowline" aria-label="Now"><span>${esc(hhmm(B.now))}</span></li>` : "";
-  return `<div class="card ttcard"><ul class="ttl">${toggle}${shownEarlier.map(ttRow).join("")}${nowLine}${later.map(ttRow).join("")}</ul></div>`;
+  return `<div class="card ttcard"><ul class="ttl">${toggle}${shownEarlier.map(ttRow).join("")}${nowLine}${showLater.map(ttRow).join("")}${moreLater}</ul></div>`;
 }
 function weekHtml() {
   const today = dayKey(Date.now()), days = weekDays(today), counts = days.map(k => plan(k).length), max = Math.max(1, ...counts), total = counts.reduce((a, b) => a + b, 0);
@@ -295,24 +296,26 @@ function weekHtml() {
   return `<section class="sec"><header><h2>This week</h2><span class="hcount">${nf(total)} scheduled</span></header><div class="card lvweek"><div class="wk" role="img" aria-label="Scheduled flights per day: ${days.map((k, i) => `${dayLabel(k)} ${counts[i]}`).join(", ")}">${days.map((k, i) => `<div class="d${k === today ? " now" : ""}"><span class="c">${counts[i]}</span><span class="b"><i style="height:${counts[i] ? Math.max(8, counts[i] / max * 100) : 3}%"></i></span><span class="l">${WD[new Date(ts(k)).getUTCDay()]}</span></div>`).join("")}</div></div></section>`;
 }
 
-function reconHtml() {
-  const today = dayKey(Date.now());
-  const count = (from, to) => { let n=0, mins=0; for (let k=from; k<=to; k=addDays(k,1)) { const pl=plan(k); n+=pl.length; mins+=pl.reduce((a,r)=>a+(r.arr-r.dep),0); } return {n, hrs: Math.round(mins/60)}; };
-  const d = new Date(ts(today)), y=d.getUTCFullYear(), mo=d.getUTCMonth();
-  const fmt=(yy,mm,dd)=>`${yy}-${String(mm+1).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;
-  const monthEnd = fmt(y,mo,new Date(Date.UTC(y,mo+1,0)).getUTCDate());
-  const qStart = Math.floor(mo/3)*3, qEnd = fmt(y,qStart+2,new Date(Date.UTC(y,qStart+3,0)).getUTCDate());
-  const wk = weekDays(today);
-  const rows = [["Today",count(today,today)],["This week",count(wk[0],wk[6])],["This month",count(fmt(y,mo,1),monthEnd)],["This quarter",count(fmt(y,qStart,1),qEnd)],["This year",count(fmt(y,0,1),fmt(y,11,31))]];
-  const routes = {}; plan(today).concat(wk.flatMap(k=>plan(k))).forEach(r=>{ const key=r.o+" to "+r.d; routes[key]=(routes[key]||0)+1; });
-  const top = Object.entries(routes).sort((a,b)=>b[1]-a[1]).slice(0,6), rmax = top.length?top[0][1]:1;
-  const dl=(X.data().dials.delays||{}), delayPct=((dl.rows||[]).find(r=>r.focus)||{}).delayedPct||0, delayPeriod=dl.period||"last NCAA table";
-  const tile=(k,v,s)=>`<div class="tile lvt"><span class="k">${k}</span><span class="v num">${v}</span><span class="s">${s}</span></div>`;
-  return `<section class="sec"><header><h2>By timetable</h2><span class="hcount">reconstructed</span></header>
-  <div class="lvsum">${rows.map(([k,r])=>tile(k,nf(r.n),nf(r.hrs)+" block hours")).join("")}</div>
-  <div class="card lvrank rt"><h3>Busiest routes this week</h3><ul>${top.map(([k,n])=>`<li><span class="n"><b>${esc(k)}</b></span><span class="t"><i style="width:${Math.max(4,n/rmax*100)}%"></i></span><span class="v">${n}</span></li>`).join("")}</ul></div>
-  <p class="lvnote">At ${delayPct}% delayed (${esc(delayPeriod)}, NCAA), about ${Math.round(rows[1][1].n*delayPct/100)} of this week's departures would be delayed.</p></section>`;
+/* ---------- Visuals (assets/liveviz.js) ---------- */
+function vzCtx() {
+  const D = X.data(), today = dayKey(Date.now()), H = S.hist, week = weekDays(today), seenRoutes = new Set();
+  if (H) H.flights.forEach(f => { if (f.o && f.d && week.includes(dayKey(Date.parse(f.s)))) seenRoutes.add([f.o, f.d].sort().join("-")); });
+  const fleet = ((D.dials || {}).fleet || {}).inService || [];
+  return {esc, plan, weekDays, today, now: nowMin(), apName, hhmm, hm, addDays, nf, ts, airports: (cfg() || {}).airports || [], seenRoutes,
+    inService: fleet.reduce((s, x) => s + (x.qty || 1), 0), delays: (D.dials || {}).delays};
 }
+const sect = (h, inner, count) => inner ? `<section class="sec"><header><h2>${h}</h2>${count ? `<span class="hcount">${count}</span>` : ""}</header>${inner}</section>` : "";
+function vizSections(B) {
+  const V = window.DROVJ_LIVEVIZ;
+  if (!V) return `<section class="sec"><header><h2>Today</h2></header>${boardHtml()}</section>${weekHtml()}`;
+  const c = vzCtx(), heat = V.heat(c, S.selCell), net = V.arcs(c, S.selRt);
+  return sect("Today at a glance", V.strips(c, B.list, S.selF), "by corridor")
+    + sect("Today", boardHtml())
+    + (heat ? sect("Week rhythm", heat.html, `${nf(heat.total)} departures`) : "")
+    + (net ? sect("Network", net.html, `${nf(net.total)} flights this week`) : "")
+    + sect("Period ledger", V.ledger(c), "at the current timetable");
+}
+
 function sourceLine() {
   const sc = sched(); if (!sc) return "";
   const age = Math.floor((Date.now() - Date.parse(sc.checked)) / 864e5);
@@ -335,7 +338,7 @@ function body() {
   const hist = hasHist ? `<section class="sec"><header><h2>Seen on ADS-B</h2></header>${statsBlock(recs)}</section>${recentBlock(recs)}` : "";
   return `<div id="lvroot">
     ${B ? tilesSched(B) : tiles(recs)}
-    ${B ? `<section class="sec"><header><h2>Today</h2></header>${boardHtml()}</section>${weekHtml()}${reconHtml()}` : ""}
+    ${B ? vizSections(B) : ""}
     ${seenSec}${hist}${sourceLine()}
   </div>`;
 }
@@ -368,6 +371,7 @@ function paint() {
     root.outerHTML = body();
     if (open) { const d = document.querySelector(".lvun"); d && (d.open = true); }
     if (keep) { const e = document.getElementById(keep); e && e.classList.add("hl"); }
+    if (S.refocus) { const e = document.querySelector(S.refocus); S.refocus = ""; if (e && e.focus) e.focus({preventScroll: true}); }
   }
   if (card) card.innerHTML = cardHtml();
 }
@@ -389,8 +393,12 @@ document.addEventListener("click", e => {
   const a = el.dataset.lv;
   if (a === "refresh") { load(true); }
   else if (a === "early") { S.early = !S.early; paint(); }
+  else if (a === "more") { S.more = !S.more; paint(); }
+  else if (a === "sf") { S.selF = el.dataset.f; S.refocus = `[data-lv=sf][data-f="${el.dataset.f}"]`; paint(); }
+  else if (a === "hc") { S.selCell = {d: +el.dataset.d, h: +el.dataset.h}; S.refocus = `[data-lv=hc][data-d="${el.dataset.d}"][data-h="${el.dataset.h}"]`; paint(); }
+  else if (a === "rt") { S.selRt = el.dataset.k; S.refocus = `[data-lv=rt][data-k="${el.dataset.k}"]`; paint(); }
   else if (a === "period") { S.period = el.dataset.v; try { localStorage.setItem("drovj.live.period", JSON.stringify(S.period)); } catch {} paint(); }
   else if (a === "focus") { const c = document.getElementById("lv-" + el.dataset.k); if (c) { document.querySelectorAll(".lvac.hl").forEach(x => x.classList.remove("hl")); c.classList.add("hl"); c.scrollIntoView({block: "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); } }
 });
-document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-lv=focus]")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", {bubbles: true})); } });
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-lv=focus],[data-lv=sf],[data-lv=rt]")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", {bubbles: true})); } });
 })();

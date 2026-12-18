@@ -2,7 +2,7 @@
   "id": "./",
   "name": "DROVJ, Daily Read on ValueJet",
   "short_name": "DROVJ",
-  "description": "A private daily briefing on ValueJet and Nigerian aviation.",
+  "description": "A daily briefing on ValueJet and Nigerian aviation.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
