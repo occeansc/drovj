@@ -306,7 +306,7 @@ function reconHtml() {
   const rows = [["Today",count(today,today)],["This week",count(wk[0],wk[6])],["This month",count(fmt(y,mo,1),monthEnd)],["This quarter",count(fmt(y,qStart,1),qEnd)],["This year",count(fmt(y,0,1),fmt(y,11,31))]];
   const routes = {}; plan(today).concat(wk.flatMap(k=>plan(k))).forEach(r=>{ const key=r.o+" to "+r.d; routes[key]=(routes[key]||0)+1; });
   const top = Object.entries(routes).sort((a,b)=>b[1]-a[1]).slice(0,6), rmax = top.length?top[0][1]:1;
-  const dl=(X.data().delays||{}), delayPct=((dl.rows||[]).find(r=>r.focus)||{}).delayedPct||0, delayPeriod=dl.period||"last NCAA table";
+  const dl=(X.data().dials.delays||{}), delayPct=((dl.rows||[]).find(r=>r.focus)||{}).delayedPct||0, delayPeriod=dl.period||"last NCAA table";
   const tile=(k,v,s)=>`<div class="tile lvt"><span class="k">${k}</span><span class="v num">${v}</span><span class="s">${s}</span></div>`;
   return `<section class="sec"><header><h2>By timetable</h2><span class="hcount">reconstructed</span></header>
   <div class="lvsum">${rows.map(([k,r])=>tile(k,nf(r.n),nf(r.hrs)+" block hours")).join("")}</div>
