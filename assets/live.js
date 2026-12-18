@@ -246,7 +246,7 @@ function statsBlock(recs) {
       ${tile("Aircraft flying", st.active, `${recs.filter(r => r.st !== "unseen" || r.seen).length} ever seen`)}
       ${tile("Flights per aircraft", perAc, "per day, flying aircraft")}</div>
     ${st.f ? `<div class="card lvc">${chart(st)}</div>` : ""}
-    <p class="lvnote">${esc(since)}${st.short ? ", so this shows fewer days than the period" : ""}. Counts are aircraft a receiver saw, a floor and not a total.</p>
+    <p class="lvnote">${esc(since)}.</p>
     <div class="lvpair">${rows ? `<div class="card lvrank"><h3>By aircraft</h3><ul>${rows}</ul></div>` : ""}
     ${rt.length ? `<div class="card lvrank rt"><h3>Routes seen</h3><ul>${rt.map(([k, n]) => { const [o, d] = k.split(">"); return `<li><span class="n"><b>${esc(apName(o))} to ${esc(apName(d))}</b></span><span class="v">${n}</span></li>`; }).join("")}</ul></div>` : ""}</div>`;
 }
@@ -316,7 +316,7 @@ function reconHtml() {
 function sourceLine() {
   const sc = sched(); if (!sc) return "";
   const age = Math.floor((Date.now() - Date.parse(sc.checked)) / 864e5);
-  return `<p class="lvsrc">Times are scheduled, in Lagos time. Source: ${esc(sc.source)}, checked ${esc(shortDay(sc.checked))}${age > 21 ? `, <span class="oldtxt">${age} days ago</span>` : ""}. Flights marked seen were picked up by ADS-B receivers, which cover little of Nigeria, so many flights are never seen.</p>`;
+  return `<p class="lvsrc">Scheduled times, Lagos. Checked ${esc(shortDay(sc.checked))}.</p>`;
 }
 function tilesSched(B) {
   const t = (v, k) => `<div class="lvq"><span class="v num">${v}</span><span class="k">${k}</span></div>`;
@@ -329,7 +329,7 @@ function body() {
   const visible = recs.filter(r => r.st !== "unseen"), pos = recs.some(r => r.pos), st = stats(S.period), H = S.hist;
   const hasHist = H && ((H.flights || []).length || Object.keys(H.daily || {}).length);
   const B = sched() ? board() : null;
-  const map = pos ? `<div class="card lvmap">${radar(recs)}<p class="mapkey"><span><i class="a"></i>Airborne</span><span><i class="g"></i>On the ground</span><span class="mapnote">Airports for orientation, not a map</span></p></div>` : "";
+  const map = pos ? `<div class="card lvmap">${radar(recs)}<p class="mapkey"><span><i class="a"></i>Airborne</span><span><i class="g"></i>On the ground</span></p></div>` : "";
   const list = visible.length ? `<ul class="lvlist">${visible.map(r => acCard(r, st)).join("")}</ul>` : "";
   const seenSec = visible.length ? `<section class="sec"><header><h2>Aircraft on ADS-B</h2></header><div class="lvnow">${map}<div class="lvcol">${list}</div></div></section>` : "";
   const hist = hasHist ? `<section class="sec"><header><h2>Seen on ADS-B</h2></header>${statsBlock(recs)}</section>${recentBlock(recs)}` : "";
