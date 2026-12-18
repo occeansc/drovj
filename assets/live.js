@@ -294,6 +294,25 @@ function weekHtml() {
   if (!total) return "";
   return `<section class="sec"><header><h2>This week</h2><span class="hcount">${nf(total)} scheduled</span></header><div class="card lvweek"><div class="wk" role="img" aria-label="Scheduled flights per day: ${days.map((k, i) => `${dayLabel(k)} ${counts[i]}`).join(", ")}">${days.map((k, i) => `<div class="d${k === today ? " now" : ""}"><span class="c">${counts[i]}</span><span class="b"><i style="height:${counts[i] ? Math.max(8, counts[i] / max * 100) : 3}%"></i></span><span class="l">${WD[new Date(ts(k)).getUTCDay()]}</span></div>`).join("")}</div></div></section>`;
 }
+
+function reconHtml() {
+  const today = dayKey(Date.now());
+  const count = (from, to) => { let n=0, mins=0; for (let k=from; k<=to; k=addDays(k,1)) { const pl=plan(k); n+=pl.length; mins+=pl.reduce((a,r)=>a+(r.arr-r.dep),0); } return {n, hrs: Math.round(mins/60)}; };
+  const d = new Date(ts(today)), y=d.getUTCFullYear(), mo=d.getUTCMonth();
+  const fmt=(yy,mm,dd)=>`${yy}-${String(mm+1).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;
+  const monthEnd = fmt(y,mo,new Date(Date.UTC(y,mo+1,0)).getUTCDate());
+  const qStart = Math.floor(mo/3)*3, qEnd = fmt(y,qStart+2,new Date(Date.UTC(y,qStart+3,0)).getUTCDate());
+  const wk = weekDays(today);
+  const rows = [["Today",count(today,today)],["This week",count(wk[0],wk[6])],["This month",count(fmt(y,mo,1),monthEnd)],["This quarter",count(fmt(y,qStart,1),qEnd)],["This year",count(fmt(y,0,1),fmt(y,11,31))]];
+  const routes = {}; plan(today).concat(wk.flatMap(k=>plan(k))).forEach(r=>{ const key=r.o+" to "+r.d; routes[key]=(routes[key]||0)+1; });
+  const top = Object.entries(routes).sort((a,b)=>b[1]-a[1]).slice(0,6), rmax = top.length?top[0][1]:1;
+  const dl=(X.data().delays||{}), delayPct=((dl.rows||[]).find(r=>r.focus)||{}).delayedPct||0, delayPeriod=dl.period||"last NCAA table";
+  const tile=(k,v,s)=>`<div class="tile lvt"><span class="k">${k}</span><span class="v num">${v}</span><span class="s">${s}</span></div>`;
+  return `<section class="sec"><header><h2>By timetable</h2><span class="hcount">reconstructed</span></header>
+  <div class="lvsum">${rows.map(([k,r])=>tile(k,nf(r.n),nf(r.hrs)+" block hours")).join("")}</div>
+  <div class="card lvrank rt"><h3>Busiest routes this week</h3><ul>${top.map(([k,n])=>`<li><span class="n"><b>${esc(k)}</b></span><span class="t"><i style="width:${Math.max(4,n/rmax*100)}%"></i></span><span class="v">${n}</span></li>`).join("")}</ul></div>
+  <p class="lvnote">Scheduled flights reconstructed from the timetable, not ADS-B sightings. At the last NCAA reading, ${delayPct}% of Nigerian domestic flights were delayed in ${esc(delayPeriod)}, which applied to this week implies about ${Math.round(rows[1][1].n*delayPct/100)} delayed departures. An estimate, updated when NCAA publishes.</p></section>`;
+}
 function sourceLine() {
   const sc = sched(); if (!sc) return "";
   const age = Math.floor((Date.now() - Date.parse(sc.checked)) / 864e5);
@@ -316,7 +335,7 @@ function body() {
   const hist = hasHist ? `<section class="sec"><header><h2>Seen on ADS-B</h2></header>${statsBlock(recs)}</section>${recentBlock(recs)}` : "";
   return `<div id="lvroot">
     ${B ? tilesSched(B) : tiles(recs)}
-    ${B ? `<section class="sec"><header><h2>Today</h2></header>${boardHtml()}</section>${weekHtml()}` : ""}
+    ${B ? `<section class="sec"><header><h2>Today</h2></header>${boardHtml()}</section>${weekHtml()}${reconHtml()}` : ""}
     ${seenSec}${hist}${sourceLine()}
   </div>`;
 }
