@@ -94,7 +94,7 @@ WR.card = () => {
 };
 function todayHtml() {
   const now = Date.now(), all = items().filter(i => now - i.d < 4 * DAY);
-  const pick = all.slice().sort((a, b) => ((b.k === "firm" && now - b.d < 3 * DAY ? 1 : 0) - (a.k === "firm" && now - a.d < 3 * DAY ? 1 : 0)) || b.d - a.d).slice(0, 4);
+  const pick = all.slice().sort((a, b) => b.d - a.d).slice(0, 4);
   return pick.length ? `<div class="card wirecard"><ul class="nl">${pick.map(row).join("")}</ul></div>` : "";
 }
 
