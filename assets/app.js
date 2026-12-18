@@ -461,7 +461,7 @@ function updatesPage() {
   } else {
     body = savedList();
   }
-  return shell(band("Updates", "Headlines, news, team items."), seg + `<div id="ulist">${body}</div>`);
+  return shell(band("Updates", "Headlines, news, people and the log."), seg + `<div id="ulist">${body}</div>`);
 }
 function savedList() {
   const news = (DATA.news || []).filter(e => saved.has(newsKey(e))), team = (DATA.team || []).filter(e => saved.has(teamKey(e))), terms = G.filter(g => saved.has(termKey(g.term)));
@@ -999,7 +999,7 @@ function render(keep) {
   view.innerHTML = PAGES[route.page]();
   document.body.dataset.page = route.page;
   document.title = route.page === "today" ? "DROVJ, Daily Read on ValueJet" : `${TITLES[route.page]}, DROVJ`;
-  paintNav(); paintRail(); reveal(); const fp=$("#floatpage"); if(fp) fp.textContent=TITLES[route.page];
+  paintNav(); paintRail(); reveal(); segCues(true); const fp=$("#floatpage"); if(fp) fp.textContent=TITLES[route.page];
   if (route.anchor) { const el = document.getElementById(route.anchor); el && requestAnimationFrame(() => el.scrollIntoView({block: "start"})); }
   else if (keep && lastPage === route.page) window.scrollTo(0, y);
   else if (!keep && lastPage && lastPage !== route.page && scrollMem[route.page] > 0 && route.page !== "search") window.scrollTo({top: scrollMem[route.page], behavior: "instant"});
@@ -1039,6 +1039,20 @@ function reveal() {
   els.forEach(el => io.observe(el));
 }
 window.addEventListener("beforeprint", () => $$(".br").forEach(e => e.classList.add("in")));
+
+/* ---------- Scrollable segmented controls: edge fades and active tab in view ---------- */
+function segCue(s) {
+  const l = s.scrollLeft > 2, r = s.scrollLeft + s.clientWidth < s.scrollWidth - 2;
+  s.classList.toggle("fl", l); s.classList.toggle("fr", r);
+}
+function segCues(focusActive) {
+  $$(".seg").forEach(s => {
+    if (focusActive) { const a = $("[aria-pressed=true]", s); if (a && s.scrollWidth > s.clientWidth) s.scrollLeft = Math.max(0, a.offsetLeft - 24); }
+    segCue(s);
+  });
+}
+document.addEventListener("scroll", e => { if (e.target.classList && e.target.classList.contains("seg")) segCue(e.target); }, true);
+window.addEventListener("resize", () => segCues(false));
 
 /* ---------- Theme ---------- */
 function themePref() { try { const t = localStorage.getItem("drovj-theme"); return t === "light" || t === "dark" ? t : "auto"; } catch (e) { return "auto"; } }
@@ -1111,7 +1125,7 @@ document.addEventListener("click", async e => {
     case "star": { const on = el.getAttribute("aria-pressed") !== "true"; setStar(el.dataset.key, on); if (route.page === "updates" && state.upd === "saved") render(true); else if (route.page === "updates") $$(".seg button[data-v=saved] .n").forEach(n => n.textContent = saved.size || ""); break; }
     case "more": state[el.dataset.k] = !state[el.dataset.k]; render(true); break;
     case "smore": state.more[el.dataset.k] = !state.more[el.dataset.k]; if (el.dataset.k === "oq") render(true); else $("#results").innerHTML = resultsHtml(); break;
-    case "upd": state.upd = v; history.replaceState(null, "", "#updates"); render(true); break;
+    case "upd": state.upd = v; history.replaceState(null, "", "#updates"); render(true); segCues(true); break;
     case "readmore": { state.readOpen = !state.readOpen; const r = $(".read .rest"); if (r) r.hidden = !state.readOpen; el.textContent = state.readOpen ? "Show less" : "Read more"; el.setAttribute("aria-expanded", state.readOpen); break; }
     case "scope": state.scope = v; state.newsAll = false; render(true); break;
     case "logsec": state.logSec = v; state.logAll = false; render(true); break;
