@@ -2,7 +2,7 @@
 
 > Running this repo or the daily refresh? Start with [HANDOFF-MUSE.md](HANDOFF-MUSE.md).
 
-Daily Read on ValueJet. A private briefing tool, built from public sources. It runs as a static site and installs on an iPhone like an app.
+Daily Read on ValueJet. A briefing tool, built from public sources. It runs as a static site and installs on an iPhone like an app.
 
 The first page, **Today**, holds only what changes: the read, the four key numbers, what is coming up, open questions, the latest news, a "Beyond Nigeria" feed of global and African items, and a term of the day. Everything static lives under **Reference**.
 
