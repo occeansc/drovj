@@ -311,7 +311,7 @@ function reconHtml() {
   return `<section class="sec"><header><h2>By timetable</h2><span class="hcount">reconstructed</span></header>
   <div class="lvsum">${rows.map(([k,r])=>tile(k,nf(r.n),nf(r.hrs)+" block hours")).join("")}</div>
   <div class="card lvrank rt"><h3>Busiest routes this week</h3><ul>${top.map(([k,n])=>`<li><span class="n"><b>${esc(k)}</b></span><span class="t"><i style="width:${Math.max(4,n/rmax*100)}%"></i></span><span class="v">${n}</span></li>`).join("")}</ul></div>
-  <p class="lvnote">Scheduled flights reconstructed from the timetable, not ADS-B sightings. At the last NCAA reading, ${delayPct}% of Nigerian domestic flights were delayed in ${esc(delayPeriod)}, which applied to this week implies about ${Math.round(rows[1][1].n*delayPct/100)} delayed departures. An estimate, updated when NCAA publishes.</p></section>`;
+  <p class="lvnote">At ${delayPct}% delayed (${esc(delayPeriod)}, NCAA), about ${Math.round(rows[1][1].n*delayPct/100)} of this week's departures would be delayed.</p></section>`;
 }
 function sourceLine() {
   const sc = sched(); if (!sc) return "";
