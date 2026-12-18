@@ -234,7 +234,7 @@ function statsBlock(recs) {
   const H = S.hist;
   if (!H) return `<div class="card empty"><b>${S.histErr ? "Flight history is not available" : "Loading flight history"}</b>${S.histErr ? "It builds up once the tracker has been switched on and has run for a day. Live positions above still work." : "One moment."}</div>`;
   const st = stats(S.period), seg = `<div class="segwrap"><div class="seg" role="group" aria-label="Period">${PERIODS.map(([k, l]) => `<button type="button" data-lv="period" data-v="${k}" aria-pressed="${S.period === k}">${l}</button>`).join("")}</div></div>`;
-  const since = `Tracking since ${shortDay(new Date().toISOString().slice(0,10))}`;
+  const since = "Tracking live sightings";
   const perAc = st.active ? (st.f / st.active / Math.max(1, st.days.length)).toFixed(1) : "0";
   const rank = [...st.by.entries()].filter(([, a]) => a.f).sort((a, b) => b[1].f - a[1].f), max = rank.length ? rank[0][1].f : 1;
   const rows = rank.map(([k, a]) => { const r = recs.find(x => x.key === k) || {reg: k, label: ""}; return `<li><span class="n"><b>${esc(r.reg)}</b><small>${esc(r.label)}</small></span><span class="t"><i style="width:${Math.max(4, a.f / max * 100)}%"></i></span><span class="v">${a.f}<small>${durShort(a.m)}</small></span></li>`; }).join("");
