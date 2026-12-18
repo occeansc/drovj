@@ -67,7 +67,7 @@ a{color:var(--accent-text);text-underline-offset:2px;text-decoration-thickness:1
 /* ---------- Shell ---------- */
 .rail{display:none}
 .tabbar{position:fixed;inset:auto 0 0 0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);padding:6px calc(6px + var(--safe-r)) calc(4px + var(--safe-b)) calc(6px + var(--safe-l));
-  background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px);border-top:1px solid var(--line)}
+  background:color-mix(in srgb,var(--card) 90%,transparent);border-top:1px solid var(--line)}
 .tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;letter-spacing:.01em}
 .tabbar a .ic{width:23px;height:23px;stroke-width:1.8}
 .tabbar a[aria-current=page]{color:var(--accent-text)}
@@ -498,7 +498,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 .stat p:last-child{font-size:13.5px}.stat p a{font-size:13px;font-weight:600}
 
 /* Floating pane: appears on scroll, transparent blur, quick navigation. */
-.floatpane{position:fixed;top:calc(var(--safe-t) + 10px);left:50%;transform:translate(-50%,-16px);z-index:55;display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:999px;background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 12px 32px rgba(6,20,22,.18);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.floatpane{position:fixed;top:calc(var(--safe-t) + 10px);left:50%;transform:translate(-50%,-16px);z-index:55;display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:999px;background:color-mix(in srgb,var(--card) 72%,transparent);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 12px 32px rgba(6,20,22,.18);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
 .floatpane.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .fp-brand{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 4px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
 .fp-brand img{border-radius:8px;display:block}

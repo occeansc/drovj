@@ -919,7 +919,7 @@ function aboutBody() {
       <div class="actions" style="margin-top:14px"><button type="button" class="btn ghost" data-act="refresh">${ic("refresh")}Check for updates</button></div></section>
     <section class="card"><h2>Sources</h2><p style="margin-bottom:12px">Public sources only. Links open in a new tab.</p><div class="srcs">${[...srcs].map(([n, u]) => `<a href="${esc(safe(u))}" target="_blank" rel="noopener noreferrer">${esc(n)}${ic("ext")}</a>`).join("")}</div></section>
     ${install}
-    <section class="card"><h2>DROVJ</h2><p>Daily Read on ValueJet. A briefing tool, built from public sources. Not affiliated with ValueJet.</p><p class="sub">Version 3.3.8</p></section></div>`;
+    <section class="card"><h2>DROVJ</h2><p>Daily Read on ValueJet. A briefing tool, built from public sources. Not affiliated with ValueJet.</p><p class="sub">Version 3.3.9</p></section></div>`;
 }
 
 /* ---------- Sheet, toast ---------- */
