@@ -364,7 +364,7 @@ function dial5() {
 
 /* ---------- Page shells ---------- */
 const shareBtn = `<button type="button" class="iconbtn bandshare" data-act="share" aria-label="Share">${ic("share")}</button>`;
-const band = (title, lede) => `<header class="band"><div class="wrap">${shareBtn}<a class="iconbtn bandsearch" href="#search" aria-label="Search">${ic("search")}</a><h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ""}</div></header>`;
+const band = (title, lede) => `<header class="band"><div class="wrap">${shareBtn}<h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ""}</div></header>`;
 const shell = (b, body) => `<div class="page-in">${b}<div class="wrap">${body}</div></div>`;
 
 /* ---------- Today ---------- */
@@ -386,11 +386,11 @@ function readParts(text) {
 function today() {
   const t = todayKey(), dt = dd(t), u = DATA.meta.updated, un = since(u), nn = newItems();
   const stale = un > 2;
-  const stamp = `<div class="stamp"><span class="when ${stale ? "old" : ""}"><i></i>${state.offline ? "Offline, showing saved data" : un <= 0 ? "Updated today" : un === 1 ? "Updated yesterday" : `Last updated ${un} days ago`}</span>
+  const stamp = `<div class="stamp"><span class="when ${stale ? "old" : ""}"><i></i>${state.offline ? "Offline, showing saved data" : un <= 0 ? "Updated today " + new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}) : un === 1 ? "Updated yesterday" : `Last updated ${un} days ago`}</span>
     <button type="button" class="iconbtn" data-act="refresh" aria-label="Check for updates">${ic("refresh")}</button></div>`;
   const S = shorts(), fd = fuelDelta(), v = vj(), n = nat(), gap = Math.round((n.delayedPct - v.delayedPct) * 10) / 10;
   const arr = D.fleet.pipeline.filter(p => p.status === "arrived").length;
-  const tile = (href, k, val, unit, sub, fresh) => { const age = ageText(fresh); return `<a class="tile" href="${href}"><span class="k">${k}</span><span class="v num">${val}${unit ? `<small>${unit}</small>` : ""}</span><span class="s">${sub}</span>${age ? `<span class="f ${isOld(fresh) ? "old" : ""}">${ic("clock")}${esc(age)}</span>` : ""}</a>`; };
+  const tile = (href, k, val, unit, sub) => `<a class="tile" href="${href}"><span class="k">${k}</span><span class="v num">${val}${unit ? `<small>${unit}</small>` : ""}</span><span class="s">${sub}</span></a>`;
   const pulse = `<section class="pulse" aria-label="Key numbers">
     ${tile("#dial-1", "Jet A1, Lagos", nf(D.fuel.lagos), "NGN a litre", `Inland ${nf(D.fuel.inland[0])} to ${nf(D.fuel.inland[1])}`, D.fuel.fresh)}
     ${tile("#dial-2", "Flights delayed", v.delayedPct, "%", `${Math.abs(gap)} points ${gap >= 0 ? "under" : "over"} the national average`, D.delays.fresh)}
@@ -919,7 +919,7 @@ function aboutBody() {
       <div class="actions" style="margin-top:14px"><button type="button" class="btn ghost" data-act="refresh">${ic("refresh")}Check for updates</button></div></section>
     <section class="card"><h2>Sources</h2><p style="margin-bottom:12px">Public sources only. Links open in a new tab.</p><div class="srcs">${[...srcs].map(([n, u]) => `<a href="${esc(safe(u))}" target="_blank" rel="noopener noreferrer">${esc(n)}${ic("ext")}</a>`).join("")}</div></section>
     ${install}
-    <section class="card"><h2>DROVJ</h2><p>Daily Read on ValueJet. A briefing tool, built from public sources. Not affiliated with ValueJet.</p><p class="sub">Version 3.3.5</p></section></div>`;
+    <section class="card"><h2>DROVJ</h2><p>Daily Read on ValueJet. A briefing tool, built from public sources. Not affiliated with ValueJet.</p><p class="sub">Version 3.3.6</p></section></div>`;
 }
 
 /* ---------- Sheet, toast ---------- */

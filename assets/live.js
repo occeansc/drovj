@@ -344,7 +344,7 @@ function body() {
 }
 function stampHtml() {
   const status = S.liveErr ? "ADS-B feed unreachable, timetable only" : S.liveAt ? `ADS-B checked ${hm(S.liveAt)}` : "Checking ADS-B";
-  return `<div class="stamp"><span class="when ${S.liveErr ? "old" : ""}"><i></i>${esc(status)}</span><button type="button" class="iconbtn${S.loading ? " spin" : ""}" data-lv="refresh" aria-label="Refresh">${ic("refresh")}</button></div>`;
+  return `<div class="stamp"><span class="when ${S.liveErr ? "old" : ""}"><i></i>${esc(status)}</span></div>`;
 }
 LV.stamp = () => `<div id="lvstamp">${stampHtml()}</div>`;
 LV.page = () => body();

@@ -737,7 +737,7 @@ button.term.cterm:hover{color:var(--accent-text);background:var(--accent-soft);b
 /* ===== Live ===== */
 .band{position:relative}
 .bandsearch{position:absolute;top:calc(var(--safe-t) + 16px);right:calc(18px + var(--safe-r))}
-.bandshare{position:absolute;top:calc(var(--safe-t) + 22px);right:calc(66px + var(--safe-r));cursor:pointer}
+.bandshare{position:absolute;top:calc(var(--safe-t) + 22px);right:calc(18px + var(--safe-r));cursor:pointer}
 .band.today .bandshare{right:calc(18px + var(--safe-r))}
 .band.today .bandsearch{display:none}
 .lvcard{display:flex;align-items:center;gap:13px;margin-top:12px;padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);color:var(--ink);text-decoration:none}
