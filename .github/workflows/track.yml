@@ -26,7 +26,7 @@ jobs:
             sleep 15
           done
           mkdir -p out
-          if git ls-remote --exit-code --heads origin tracker >/dev/null 2>&1; then
+          if git rev-parse -q --verify origin/tracker >/dev/null; then
             git worktree add -B tracker tr origin/tracker
           else
             git worktree add --detach tr
