@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-18",
-  "baseline": "Fleet, routes and news checked 18 Dec 2026.",
+  "updated": "2026-12-19",
+  "baseline": "Fleet, routes and news checked 19 Dec 2026.",
   "schema": 2,
-  "read": "ValueJet formally welcomes its two additional Boeing 737 aircraft in Lagos today, completing its three aircraft expansion, though neither is yet confirmed in passenger service. The NCAA now requires departure terminals on domestic tickets and emails, and stakeholders propose NGN 100 billion minimum capital for domestic airlines. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
+  "read": "ValueJet's two additional Boeing 737 aircraft were due to be formally welcomed in Lagos on 18 December, completing its three aircraft expansion, with neither yet confirmed in passenger service. Aviation minister Festus Keyamo says dollar costs and the weak naira keep domestic fares high. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2026-12-18"
+    "checked": "2026-12-19"
    },
    "lagos": 1800,
    "inland": [
@@ -58,7 +58,8 @@ window.DROVJ_DATA = {
    },
    "notes": [
     "February is the level operators say they paid, per Air Peace chairman Allen Onyema, reported Dec 2026.",
-    "Reports of the May peak differ."
+    "Reports of the May peak differ.",
+    "PETROAN put the average Lagos depot price at NGN 1,470 a litre on 16 Dec 2026, a different measure from the price airlines reported paying."
    ],
    "source": {
     "name": "Leadership",
@@ -72,7 +73,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2026-12-18"
+    "checked": "2026-12-19"
    },
    "rows": [
     {
@@ -113,7 +114,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "kind": "checked"
    },
    "inService": [
@@ -165,7 +166,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "kind": "checked"
    },
    "items": [
@@ -283,7 +284,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "kind": "checked"
    },
    "market": {
@@ -356,7 +357,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2026-12-18"
+    "checked": "2026-12-19"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -395,7 +396,7 @@ window.DROVJ_DATA = {
    "africa": {
     "label": "Africa",
     "asOf": "AFRAA assembly, 23 Nov 2026",
-    "brief": "African airlines carried 113 million passengers in 2025, up 15.3%, the fastest growth of any region. IATA expects only about USD 100 million net profit in 2026, a 0.2% margin. 38 states have signed SAATM, though implementation gaps persist.",
+    "brief": "African airlines carried 113 million passengers in 2025, up 15.3%, the fastest growth of any region. IATA expects only about USD 100 million net profit in 2026, a 0.2% margin. 38 states have signed SAATM, though implementation gaps persist. IATA expects a combined USD 100 million loss in 2027.",
     "source": {
      "name": "Aviation Week",
      "url": "https://aviationweek.com/air-transport/airlines-lessors/africas-air-travel-surging-airlines-are-still-losing-money"
@@ -658,15 +659,47 @@ window.DROVJ_DATA = {
    "url": "https://theexchange.africa/ncba-group-aviation-east-africa/",
    "added": "2026-12-18",
    "text": "NCBA Group has launched an aircraft leasing offering in Kenya and East Africa with financing of up to 10 years for private jet, helicopter and light and heavy aircraft owners and operators."
+  },
+  {
+   "date": "2026-12-17",
+   "scope": "nigeria",
+   "source": "Legit.ng",
+   "url": "https://www.legit.ng/business-economy/industry/1747520-flight-tickets-keyamo-explains-nigerian-airlines-charging-higher-airfares-december/",
+   "added": "2026-12-19",
+   "text": "Aviation minister Festus Keyamo said on 17 December that the weak naira, dollar priced leasing, maintenance and spare parts, wet leases and Jet A1 costs keep domestic fares high."
+  },
+  {
+   "date": "2026-12-15",
+   "scope": "nigeria",
+   "source": "Aviation Business Journal",
+   "url": "https://aviationbusinessjournal.aero/nigerian-updates-blog/overland-airways-to-increase-frequencies-on-abuja-ibadan-route-from-december-21/",
+   "added": "2026-12-19",
+   "text": "Overland Airways will raise Abuja to Ibadan services from three to five weekly from 21 December, adding Monday and Friday flights."
+  },
+  {
+   "date": "2026-12-08",
+   "scope": "africa",
+   "source": "Ecofin Agency",
+   "url": "https://www.ecofinagency.com/news/1012-61719-africa-has-the-dangote-refinery-but-jet-fuel-shortages-remain-a-threat-in-2027",
+   "added": "2026-12-19",
+   "text": "IATA expects African airlines to lose a combined USD 100 million in 2027 despite 4.3% traffic growth, with Africa among the regions most exposed to jet fuel shortages."
+  },
+  {
+   "date": "2026-12-16",
+   "scope": "nigeria",
+   "source": "Punch",
+   "url": "https://punchng.com/petroan-pegs-petrol-landing-cost-at-n971-litre/",
+   "added": "2026-12-19",
+   "text": "PETROAN put the average Lagos depot price for aviation fuel at NGN 1,470 a litre on 16 December, a depot measure below the NGN 1,800 a litre airlines reported paying in Lagos on 10 December."
   }
  ],
  "watch": {
   "dates": [
    {
-    "date": "2026-12-18",
-    "title": "ValueJet Boeing 737 welcome",
-    "text": "Formal welcome in Lagos for the two additional Boeing 737 aircraft.",
-    "dial": 3
+    "date": "2026-12-21",
+    "title": "Overland Abuja to Ibadan increase",
+    "text": "Services rise from three to five weekly.",
+    "dial": 4
    },
    {
     "date": "2026-12-31",
@@ -696,7 +729,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CGA and 5N-CFY entry into service",
-    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 18 Dec, ahead of a formal welcome in Lagos today. No confirmed date for either aircraft to start flying passengers.",
+    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 19 Dec, after a formal welcome was scheduled in Lagos on 18 Dec. No confirmed date for either aircraft to start flying passengers.",
     "dial": 3
    },
    {
@@ -706,12 +739,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 18 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 19 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 18 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 19 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -928,6 +961,50 @@ window.DROVJ_DATA = {
    "section": "delays",
    "added": "2026-12-18",
    "text": "No NCAA September to November delays table found as of 18 Dec. August 2026 remains the latest."
+  },
+  {
+   "date": "2026-12-19",
+   "section": "fleet",
+   "added": "2026-12-19",
+   "text": "No report found that 5N-CGA or 5N-CFY has started passenger service after the formal welcome scheduled in Lagos on 18 Dec. Both stay in the pipeline.",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/valuejet-completes-three-aircraft-boeing-737-expansion-to-boost-regional-reach/"
+  },
+  {
+   "date": "2026-12-19",
+   "section": "news",
+   "added": "2026-12-19",
+   "text": "News checked to 19 Dec across firm, Nigeria, Africa and global tiers. Four items added."
+  },
+  {
+   "date": "2026-12-19",
+   "section": "delays",
+   "added": "2026-12-19",
+   "text": "No NCAA September to November delays table found as of 19 Dec. August 2026 remains the latest."
+  },
+  {
+   "date": "2026-12-19",
+   "section": "fuel",
+   "added": "2026-12-19",
+   "text": "PETROAN Lagos depot price for aviation fuel was NGN 1,470 a litre on 16 Dec, a different measure from the airline price. No new airline paid Jet A1 reading found.",
+   "source": "Punch",
+   "url": "https://punchng.com/petroan-pegs-petrol-landing-cost-at-n971-litre/"
+  },
+  {
+   "date": "2026-12-19",
+   "section": "competitors",
+   "added": "2026-12-19",
+   "text": "Overland Airways Abuja to Ibadan services rise from three to five weekly from 21 Dec.",
+   "source": "Aviation Business Journal",
+   "url": "https://aviationbusinessjournal.aero/nigerian-updates-blog/overland-airways-to-increase-frequencies-on-abuja-ibadan-route-from-december-21/"
+  },
+  {
+   "date": "2026-12-19",
+   "section": "industry",
+   "added": "2026-12-19",
+   "text": "Africa brief updated with IATA expectation of a combined USD 100 million loss for African airlines in 2027.",
+   "source": "Ecofin Agency",
+   "url": "https://www.ecofinagency.com/news/1012-61719-africa-has-the-dangote-refinery-but-jet-fuel-shortages-remain-a-threat-in-2027"
   }
  ],
  "glossary": [
@@ -1449,7 +1526,7 @@ window.DROVJ_DATA = {
   ]
  },
  "schedule": {
-  "checked": "2026-12-17",
+  "checked": "2026-12-19",
   "source": "Public flight status listings, timetable week of 14 December 2026",
   "tz": "Africa/Lagos",
   "flights": [
