@@ -4,7 +4,7 @@ window.DROVJ_DATA = {
   "updated": "2026-12-19",
   "baseline": "Fleet, routes and news checked 19 Dec 2026.",
   "schema": 2,
-  "read": "ValueJet's two additional Boeing 737 aircraft were due to be formally welcomed in Lagos on 18 December, completing its three aircraft expansion, with neither yet confirmed in passenger service. Aviation minister Festus Keyamo says dollar costs and the weak naira keep domestic fares high. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
+  "read": "ValueJet's two additional Boeing 737 aircraft, 5N-CGA and 5N-CFY, are still not confirmed in passenger service after the formal welcome scheduled in Lagos on 18 December. Air Peace chairman Allen Onyema puts Jet A1 at about NGN 12 million for a one hour flight in some cases. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
@@ -425,6 +425,22 @@ window.DROVJ_DATA = {
  },
  "news": [
   {
+   "date": "2026-12-19",
+   "scope": "nigeria",
+   "source": "Vanguard",
+   "url": "https://www.vanguardngr.com/2026/12/allen-onyema-dissects-factors-killing-nigerian-airlines/",
+   "added": "2026-12-19",
+   "text": "Air Peace chairman Allen Onyema, speaking as AON chairman, put Jet A1 at about NGN 12 million for a one hour flight in some cases and borrowing at 30% for four to five years, against 3 to 4% over 15 to 20 years for foreign competitors."
+  },
+  {
+   "date": "2026-12-07",
+   "scope": "nigeria",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/green-africa-acquires-3rd-aircraft-deepens-asset-financing-partnership-with-access-bank/?amp",
+   "added": "2026-12-19",
+   "text": "Green Africa took delivery of its third owned aircraft, ATR 72-600 5N-GAG, in Lagos on 6 December, part financed by Access Bank, with entry into service subject to NCAA approval."
+  },
+  {
    "date": "2026-12-08",
    "scope": "global",
    "source": "Astana Times",
@@ -765,6 +781,26 @@ window.DROVJ_DATA = {
  ],
  "log": [
   {
+   "date": "2026-12-19",
+   "section": "news",
+   "added": "2026-12-19",
+   "text": "Headlines checked again on 19 Dec. Two items added: Onyema cost figures and Green Africa third owned aircraft."
+  },
+  {
+   "date": "2026-12-19",
+   "section": "competitors",
+   "added": "2026-12-19",
+   "text": "Green Africa third owned aircraft, ATR 72-600 5N-GAG, delivered in Lagos on 6 Dec. Entry into service subject to NCAA approval.",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/green-africa-acquires-3rd-aircraft-deepens-asset-financing-partnership-with-access-bank/?amp"
+  },
+  {
+   "date": "2026-12-19",
+   "section": "fleet",
+   "added": "2026-12-19",
+   "text": "Timetable checked for Saturday 19 Dec. VK611 Abuja to Calabar, 15:30 to 16:45, and VK601 Calabar to Lagos, 17:25 to 18:40, added as daily flights. Other Saturday times sampled matched the timetable."
+  },
+  {
    "date": "2026-12-16",
    "section": "industry",
    "added": "2026-12-16",
@@ -776,7 +812,7 @@ window.DROVJ_DATA = {
    "date": "2026-12-15",
    "section": "news",
    "added": "2026-12-15",
-   "text": "News checked to 15 Dec. Six items logged. No team items found."
+   "text": "News checked to 15 Dec. Six items logged. No people items found."
   },
   {
    "date": "2026-12-13",
@@ -1821,6 +1857,16 @@ window.DROVJ_DATA = {
     }
    },
    {
+    "f": "VK611",
+    "o": "ABV",
+    "d": "CBQ",
+    "t": [
+     "15:30",
+     "16:45"
+    ],
+    "days": "1234567"
+   },
+   {
     "f": "VK214",
     "o": "LOS",
     "d": "ABV",
@@ -1861,6 +1907,16 @@ window.DROVJ_DATA = {
       "17:35"
      ]
     }
+   },
+   {
+    "f": "VK601",
+    "o": "CBQ",
+    "d": "LOS",
+    "t": [
+     "17:25",
+     "18:40"
+    ],
+    "days": "1234567"
    },
    {
     "f": "VK215",
