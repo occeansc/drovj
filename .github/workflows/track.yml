@@ -43,10 +43,21 @@ jobs:
         run: |
           cp out/flights.json tr/flights.json 2>/dev/null || true
           cp out/wire.json tr/wire.json 2>/dev/null || true
+          printf '%s\n' '{"git":{"deploymentEnabled":false}}' > tr/vercel.json
           cd tr
           git config user.name "drovj-tracker"
           git config user.email "drovj-tracker@users.noreply.github.com"
+          if git rev-parse -q --verify HEAD >/dev/null; then
+            prev="$(git rev-parse HEAD)"
+          else
+            prev=""
+          fi
           git add -A
           git diff --cached --quiet && exit 0
-          git commit -m "Fleet and headlines $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push origin tracker
+          if [ -n "$prev" ]; then
+            git commit --amend --reset-author -m "Fleet and headlines $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push --force-with-lease="tracker:$prev" origin tracker
+          else
+            git commit -m "Fleet and headlines $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push origin tracker
+          fi
