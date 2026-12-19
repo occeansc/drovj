@@ -20,7 +20,7 @@ jobs:
       - name: Open the tracker branch
         run: |
           for attempt in 1 2 3; do
-            git fetch origin && break
+            timeout 60 git fetch origin && break
             if [ "$attempt" = 3 ]; then exit 1; fi
             echo "git fetch failed (attempt $attempt of 3); retrying in 15s"
             sleep 15
