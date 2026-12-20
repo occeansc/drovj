@@ -1099,6 +1099,18 @@ window.DROVJ_DATA = {
    "section": "fuel",
    "added": "2026-12-20",
    "text": "No new airline paid Jet A1 reading found. Lagos remains about NGN 1,800 a litre from 10 Dec, with the Lagos depot average at NGN 1,470 a litre on 16 Dec."
+  },
+  {
+   "date": "2026-12-20",
+   "section": "news",
+   "added": "2026-12-20",
+   "text": "Headlines checked again on 20 Dec. No new item promoted. No report found that 5N-CGA or 5N-CFY has started passenger service, no NCAA September to November table, and no new airline paid Jet A1 reading."
+  },
+  {
+   "date": "2026-12-20",
+   "section": "fleet",
+   "added": "2026-12-20",
+   "text": "Timetable checked again for Sunday 20 Dec. Asaba rotation added daily and Jos rotation added for Monday, Wednesday, Friday and Sunday. Sunday added for VK201 at 10:15 and VK221 at 13:45, with Sunday VK602, VK612 and VK264 and the early Benin City pair VK672 and VK673 added."
   }
  ],
  "glossary": [
@@ -1702,9 +1714,13 @@ window.DROVJ_DATA = {
      "08:50",
      "10:00"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "6": [
+      "13:45",
+      "14:55"
+     ],
+     "7": [
       "13:45",
       "14:55"
      ]
@@ -1718,7 +1734,13 @@ window.DROVJ_DATA = {
      "09:00",
      "10:15"
     ],
-    "days": "12345"
+    "days": "123457",
+    "x": {
+     "7": [
+      "10:15",
+      "11:30"
+     ]
+    }
    },
    {
     "f": "VK261",
@@ -2029,6 +2051,136 @@ window.DROVJ_DATA = {
      "19:15"
     ],
     "days": "12347"
+   },
+   {
+    "f": "VK252",
+    "o": "LOS",
+    "d": "JOS",
+    "t": [
+     "07:30",
+     "08:50"
+    ],
+    "days": "1357"
+   },
+   {
+    "f": "VK672",
+    "o": "LOS",
+    "d": "BNI",
+    "t": [
+     "07:20",
+     "08:20"
+    ],
+    "days": "23456"
+   },
+   {
+    "f": "VK673",
+    "o": "BNI",
+    "d": "LOS",
+    "t": [
+     "08:50",
+     "09:50"
+    ],
+    "days": "234567"
+   },
+   {
+    "f": "VK602",
+    "o": "LOS",
+    "d": "CBQ",
+    "t": [
+     "09:00",
+     "10:15"
+    ],
+    "days": "7"
+   },
+   {
+    "f": "VK355",
+    "o": "JOS",
+    "d": "ABV",
+    "t": [
+     "09:50",
+     "10:35"
+    ],
+    "days": "1357"
+   },
+   {
+    "f": "VK280",
+    "o": "LOS",
+    "d": "ABB",
+    "t": [
+     "10:30",
+     "11:30"
+    ],
+    "days": "1234567"
+   },
+   {
+    "f": "VK612",
+    "o": "CBQ",
+    "d": "ABV",
+    "t": [
+     "10:55",
+     "12:10"
+    ],
+    "days": "7"
+   },
+   {
+    "f": "VK354",
+    "o": "ABV",
+    "d": "JOS",
+    "t": [
+     "11:15",
+     "12:00"
+    ],
+    "days": "1357"
+   },
+   {
+    "f": "VK381",
+    "o": "ABB",
+    "d": "ABV",
+    "t": [
+     "12:10",
+     "13:10"
+    ],
+    "days": "1234567"
+   },
+   {
+    "f": "VK253",
+    "o": "JOS",
+    "d": "LOS",
+    "t": [
+     "12:40",
+     "14:00"
+    ],
+    "days": "1357"
+   },
+   {
+    "f": "VK380",
+    "o": "ABV",
+    "d": "ABB",
+    "t": [
+     "13:50",
+     "14:50"
+    ],
+    "days": "1234567"
+   },
+   {
+    "f": "VK281",
+    "o": "ABB",
+    "d": "LOS",
+    "t": [
+     "15:30",
+     "16:30"
+    ],
+    "days": "1234567"
+   },
+   {
+    "f": "VK264",
+    "o": "LOS",
+    "d": "QOW",
+    "t": [
+     "16:30",
+     "17:30"
+    ],
+    "days": "7"
    }
   ]
  }
