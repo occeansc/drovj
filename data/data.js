@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-19",
-  "baseline": "Fleet, routes and news checked 19 Dec 2026.",
+  "updated": "2026-12-20",
+  "baseline": "Fleet, routes and news checked 20 Dec 2026.",
   "schema": 2,
-  "read": "ValueJet's two additional Boeing 737 aircraft, 5N-CGA and 5N-CFY, are still not confirmed in passenger service after the formal welcome scheduled in Lagos on 18 December. Air Peace chairman Allen Onyema puts Jet A1 at about NGN 12 million for a one hour flight in some cases. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
+  "read": "ValueJet received its IATA membership certificate at the Lagos event on 18 December that welcomed its two additional Boeing 737 aircraft, which are still not confirmed in passenger service. The NCAA has threatened sanctions against Arik Air after technical problems with two aircraft disrupted Lagos flights on 19 December. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2026-12-19"
+    "checked": "2026-12-20"
    },
    "lagos": 1800,
    "inland": [
@@ -73,7 +73,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2026-12-19"
+    "checked": "2026-12-20"
    },
    "rows": [
     {
@@ -104,7 +104,7 @@ window.DROVJ_DATA = {
     }
    ],
    "notes": [
-    "Latest table published. No September to November table found as of 18 Dec 2026.",
+    "Latest table published. No September to November table found as of 20 Dec 2026.",
     "Carriers dispute NCAA flight counts."
    ],
    "source": {
@@ -114,7 +114,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "kind": "checked"
    },
    "inService": [
@@ -166,7 +166,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "kind": "checked"
    },
    "items": [
@@ -284,7 +284,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "kind": "checked"
    },
    "market": {
@@ -357,7 +357,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2026-12-19"
+    "checked": "2026-12-20"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -707,6 +707,30 @@ window.DROVJ_DATA = {
    "url": "https://punchng.com/petroan-pegs-petrol-landing-cost-at-n971-litre/",
    "added": "2026-12-19",
    "text": "PETROAN put the average Lagos depot price for aviation fuel at NGN 1,470 a litre on 16 December, a depot measure below the NGN 1,800 a litre airlines reported paying in Lagos on 10 December."
+  },
+  {
+   "date": "2026-12-19",
+   "scope": "firm",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/valuejet-marks-new-chapter-in-growth-with-boeing-fleet-iata-membership/",
+   "added": "2026-12-20",
+   "text": "ValueJet received its IATA membership certificate at the Lagos event on 18 December that welcomed its two additional Boeing 737 aircraft, taking its Boeing 737NG fleet to three, with no passenger service start date yet confirmed for either new aircraft."
+  },
+  {
+   "date": "2026-12-19",
+   "scope": "nigeria",
+   "source": "Vanguard",
+   "url": "https://www.vanguardngr.com/2026/12/ncaa-vows-sanctions-against-arik-air-over-flight-delays-poor-passenger-treatment/",
+   "added": "2026-12-20",
+   "text": "The NCAA threatened sanctions against Arik Air on 19 December over prolonged delays, poor passenger communication and alleged rude treatment, after technical problems with two aircraft disrupted Lagos flights."
+  },
+  {
+   "date": "2026-12-16",
+   "scope": "nigeria",
+   "source": "Vanguard",
+   "url": "https://www.vanguardngr.com/2026/12/uzodimma-announces-arrival-of-first-direct-london-owerri-flight/",
+   "added": "2026-12-20",
+   "text": "Air Peace operated the first London to Owerri service, arriving at Sam Mbakwe Airport on 16 December after departing London Gatwick on 15 December, on a four times weekly connection via Abuja."
   }
  ],
  "watch": {
@@ -745,7 +769,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CGA and 5N-CFY entry into service",
-    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 19 Dec, after a formal welcome was scheduled in Lagos on 18 Dec. No confirmed date for either aircraft to start flying passengers.",
+    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 20 Dec, after the formal welcome in Lagos on 18 Dec where ValueJet received its IATA membership certificate. No confirmed date for either aircraft to start flying passengers.",
     "dial": 3
    },
    {
@@ -755,12 +779,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 19 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 20 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 19 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 20 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -1041,6 +1065,40 @@ window.DROVJ_DATA = {
    "text": "Africa brief updated with IATA expectation of a combined USD 100 million loss for African airlines in 2027.",
    "source": "Ecofin Agency",
    "url": "https://www.ecofinagency.com/news/1012-61719-africa-has-the-dangote-refinery-but-jet-fuel-shortages-remain-a-threat-in-2027"
+  },
+  {
+   "date": "2026-12-20",
+   "section": "news",
+   "added": "2026-12-20",
+   "text": "Headlines checked to 20 Dec. Three items added: ValueJet IATA membership certificate, NCAA sanctions warning to Arik Air, and Air Peace first London to Owerri service."
+  },
+  {
+   "date": "2026-12-20",
+   "section": "fleet",
+   "added": "2026-12-20",
+   "text": "ValueJet received its IATA membership certificate at the Lagos event on 18 Dec. No report found that 5N-CGA or 5N-CFY has started passenger service, so both stay in the pipeline.",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/valuejet-marks-new-chapter-in-growth-with-boeing-fleet-iata-membership/"
+  },
+  {
+   "date": "2026-12-20",
+   "section": "fleet",
+   "added": "2026-12-20",
+   "text": "Timetable checked for Sunday 20 Dec. Sunday added to 20 flights at Saturday times, with VK671 at 12:15, and VK218 Lagos to Abuja, 18:00 to 19:15, added for Monday to Thursday and Sunday. VK221 stays Monday to Saturday."
+  },
+  {
+   "date": "2026-12-20",
+   "section": "delays",
+   "added": "2026-12-20",
+   "text": "No NCAA September to November delays table found as of 20 Dec. August 2026 remains the latest. The NCAA threatened sanctions against Arik Air over delays on 19 Dec.",
+   "source": "Vanguard",
+   "url": "https://www.vanguardngr.com/2026/12/ncaa-vows-sanctions-against-arik-air-over-flight-delays-poor-passenger-treatment/"
+  },
+  {
+   "date": "2026-12-20",
+   "section": "fuel",
+   "added": "2026-12-20",
+   "text": "No new airline paid Jet A1 reading found. Lagos remains about NGN 1,800 a litre from 10 Dec, with the Lagos depot average at NGN 1,470 a litre on 16 Dec."
   }
  ],
  "glossary": [
@@ -1562,8 +1620,8 @@ window.DROVJ_DATA = {
   ]
  },
  "schedule": {
-  "checked": "2026-12-19",
-  "source": "Public flight status listings, timetable week of 14 December 2026",
+  "checked": "2026-12-20",
+  "source": "Public flight status listings, checked 20 December 2026",
   "tz": "Africa/Lagos",
   "flights": [
    {
@@ -1584,9 +1642,13 @@ window.DROVJ_DATA = {
      "06:45",
      "08:00"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "6": [
+      "08:00",
+      "09:15"
+     ],
+     "7": [
       "08:00",
       "09:15"
      ]
@@ -1600,9 +1662,13 @@ window.DROVJ_DATA = {
      "07:00",
      "08:10"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "6": [
+      "08:15",
+      "09:25"
+     ],
+     "7": [
       "08:15",
       "09:25"
      ]
@@ -1616,7 +1682,7 @@ window.DROVJ_DATA = {
      "07:40",
      "08:50"
     ],
-    "days": "123456"
+    "days": "1234567"
    },
    {
     "f": "VK600",
@@ -1626,7 +1692,7 @@ window.DROVJ_DATA = {
      "08:00",
      "09:15"
     ],
-    "days": "123456"
+    "days": "1234567"
    },
    {
     "f": "VK221",
@@ -1662,7 +1728,7 @@ window.DROVJ_DATA = {
      "09:30",
      "10:20"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "1": [
       "09:50",
@@ -1678,7 +1744,7 @@ window.DROVJ_DATA = {
      "09:55",
      "11:10"
     ],
-    "days": "123456"
+    "days": "1234567"
    },
    {
     "f": "VK670",
@@ -1688,7 +1754,7 @@ window.DROVJ_DATA = {
      "10:45",
      "11:45"
     ],
-    "days": "123456"
+    "days": "1234567"
    },
    {
     "f": "VK206",
@@ -1698,13 +1764,17 @@ window.DROVJ_DATA = {
      "10:55",
      "12:10"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "1": [
       "11:40",
       "12:55"
      ],
      "6": [
+      "11:40",
+      "12:55"
+     ],
+     "7": [
       "11:40",
       "12:55"
      ]
@@ -1718,7 +1788,7 @@ window.DROVJ_DATA = {
      "10:55",
      "12:05"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "1": [
       "11:15",
@@ -1734,9 +1804,13 @@ window.DROVJ_DATA = {
      "10:55",
      "12:05"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "6": [
+      "11:55",
+      "13:05"
+     ],
+     "7": [
       "11:55",
       "13:05"
      ]
@@ -1750,7 +1824,7 @@ window.DROVJ_DATA = {
      "11:50",
      "13:00"
     ],
-    "days": "123456"
+    "days": "1234567"
    },
    {
     "f": "VK207",
@@ -1760,13 +1834,17 @@ window.DROVJ_DATA = {
      "12:50",
      "14:05"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "1": [
       "13:35",
       "14:50"
      ],
      "6": [
+      "13:35",
+      "14:50"
+     ],
+     "7": [
       "13:35",
       "14:50"
      ]
@@ -1780,7 +1858,7 @@ window.DROVJ_DATA = {
      "12:45",
      "13:55"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "1": [
       "13:25",
@@ -1796,9 +1874,13 @@ window.DROVJ_DATA = {
      "12:45",
      "13:55"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "6": [
+      "10:05",
+      "11:15"
+     ],
+     "7": [
       "10:05",
       "11:15"
      ]
@@ -1812,9 +1894,13 @@ window.DROVJ_DATA = {
      "12:25",
      "13:25"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "1": [
+      "12:15",
+      "13:05"
+     ],
+     "7": [
       "12:15",
       "13:05"
      ]
@@ -1828,7 +1914,7 @@ window.DROVJ_DATA = {
      "13:40",
      "14:50"
     ],
-    "days": "123456"
+    "days": "1234567"
    },
    {
     "f": "VK216",
@@ -1848,7 +1934,7 @@ window.DROVJ_DATA = {
      "15:15",
      "16:25"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "1": [
       "14:35",
@@ -1874,7 +1960,7 @@ window.DROVJ_DATA = {
      "16:00",
      "17:15"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "1": [
       "15:35",
@@ -1900,7 +1986,7 @@ window.DROVJ_DATA = {
      "17:05",
      "18:15"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "1": [
       "16:25",
@@ -1926,13 +2012,23 @@ window.DROVJ_DATA = {
      "17:55",
      "19:10"
     ],
-    "days": "123456",
+    "days": "1234567",
     "x": {
      "1": [
       "17:50",
       "19:05"
      ]
     }
+   },
+   {
+    "f": "VK218",
+    "o": "LOS",
+    "d": "ABV",
+    "t": [
+     "18:00",
+     "19:15"
+    ],
+    "days": "12347"
    }
   ]
  }
