@@ -55,7 +55,7 @@ module.exports = async (req, res) => {
       res.setHeader("Cache-Control", "public, s-maxage=15, stale-while-revalidate=30");
       res.status(200).json({ ac, src: p.name, at: new Date().toISOString() });
       return;
-    } catch { /* next provider */ }
+    } catch {  }
   }
   res.setHeader("Cache-Control", "no-store");
   res.status(502).json({ error: "No ADS-B service answered" });

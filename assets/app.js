@@ -5,7 +5,6 @@
 let DATA = window.DROVJ_DATA;
 if (!DATA) { document.body.innerHTML = '<p style="padding:24px;font:16px system-ui">Data file missing. Check data/data.js.</p>'; return; }
 
-/* ---------- Helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe = u => /^https?:\/\//i.test(u || "") ? u : "#";
@@ -20,7 +19,6 @@ if (WIRE) WIRE.attach({ic, data: () => DATA});
 const ordinal = n => { const s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 const view = $("#view");
 
-/* ---------- Dates, always Lagos time ---------- */
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const MONL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -60,7 +58,6 @@ const persistSaved = () => store.set("drovj.saved", [...saved]);
 
 const state = {readOpen: false, scope: "all", upd: "wire", ref: "glossary", courseSec: null, courseQ: "", courseHl: "", newsAll: false, logSec: "all", logAll: false, q: "", gq: "", gg: "all", sub: "fleet", more: {}, checked: null, offline: !navigator.onLine};
 
-/* ---------- Data accessors ---------- */
 let D, G, gMap, aliasRe, aliasMap, SEARCH;
 function bind() {
   D = DATA.dials; G = DATA.glossary || [];
@@ -93,7 +90,6 @@ const term = (key, label) => gMap.has(key) ? `<button type="button" class="term"
 const xref = html => html.replace(/\bDial ([1-5])\b/g, '<a class="xref" href="#dial-$1">Dial $1</a>');
 const srcLink = s => s ? `<a href="${esc(safe(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.name)}${ic("ext")}</a>` : "";
 
-/* ---------- New since last visit ---------- */
 const isNew = it => !!prevSeen && !!it.added && it.added > prevSeen;
 const SCOPES = {firm: "ValueJet", nigeria: "Nigeria", africa: "Africa", global: "Global"};
 const SECNAME = {industry: "Industry context", fuel: "Fuel", delays: "Delays", fleet: "Fleet and routes", competitors: "Competitors", news: "News", team: "People"};
@@ -105,7 +101,6 @@ function newItems() {
   return out.sort((a, b) => b.date.localeCompare(a.date));
 }
 
-/* ---------- Derived figures ---------- */
 const fleetCount = () => D.fleet.inService.reduce((a, r) => a + r.qty, 0);
 const delayRows = () => D.delays.rows;
 const vj = () => delayRows().find(r => r.focus), nat = () => delayRows().find(r => r.ref);
@@ -133,7 +128,6 @@ function shorts() {
   return {fuel, delays, fleet, comp, ind: (D.industry || {}).short || ""};
 }
 
-/* ---------- Ready answers (Brief me) ---------- */
 function briefItems() {
   const f = D.fuel, fd = fuelDelta(), dl = D.delays, fl = D.fleet, r = D.routes.items, c = D.competitors, m = c.market, a = c.accra, vp = c.vpass;
   const list = arr => arr.length > 1 ? arr.slice(0, -1).join(", ") + " and " + arr[arr.length - 1] : arr.join("");
@@ -166,7 +160,6 @@ function briefItems() {
   return out;
 }
 
-/* ---------- Search index ---------- */
 function buildIndex() {
   const idx = [], r = D.routes.items;
   const SECT = SECNAME;
@@ -208,7 +201,6 @@ function hl(text, words) {
   return t.replace(re, "<mark>$1</mark>");
 }
 
-/* ---------- Components ---------- */
 const star = key => `<button type="button" class="star" data-act="star" data-key="${esc(key)}" aria-pressed="${saved.has(key)}" aria-label="Save">${ic("star")}</button>`;
 const newsKey = e => "news:" + (e.url || e.text);
 const teamKey = e => "team:" + (e.url || e.text);
@@ -238,7 +230,6 @@ function monthList(items, cap, key, rowFn) {
   return `<div class="card">${html}${more}</div>`;
 }
 
-/* bars */
 function bars(rows, max) {
   return `<ul class="bars">` + rows.map(r => {
     const w = r.range ? (r.range[1] - r.range[0]) / max * 100 : r.value / max * 100;
@@ -250,7 +241,6 @@ function bars(rows, max) {
 }
 const notes = arr => arr && arr.length ? `<details class="notes"><summary>${ic("chevron")}Notes</summary><ul>${arr.map(n => `<li>${esc(n)}</li>`).join("")}</ul></details>` : "";
 
-/* ---------- Dial cards ---------- */
 function dialHead(n, title, sub, fresh) {
   return `<header class="dh"><span class="dno" aria-hidden="true">${n}</span><div><h2 id="h-${n}">${title}</h2><p class="sub">${sub}</p></div>${ageChip(fresh)}</header>`;
 }
@@ -362,12 +352,10 @@ function dial5() {
     <p class="short">${esc(f.short)}</p><div class="tiers">${tier(f.global)}${tier(f.africa)}</div></article>`;
 }
 
-/* ---------- Page shells ---------- */
 const shareBtn = `<button type="button" class="iconbtn bandshare" data-act="share" aria-label="Share">${ic("share")}</button>`;
 const band = (title, lede) => `<header class="band"><div class="wrap">${shareBtn}<h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ""}</div></header>`;
 const shell = (b, body) => `<div class="page-in">${b}<div class="wrap">${body}</div></div>`;
 
-/* ---------- Today ---------- */
 function comingUp() {
   const w = (DATA.watch || {}).dates || [];
   return w.map(x => {
@@ -425,14 +413,12 @@ function today() {
     <div class="wrap">${pulse}${LIVE ? LIVE.card() : ""}${newCard}<div class="today-cols"><div class="colA">${upHtml}${newsHtml}${WIRE ? WIRE.card() : ""}${peopleHtml}${totd}</div><div class="colB">${outHtml}${oqHtml}${learn}</div></div></div></div>`;
 }
 
-/* ---------- Dials ---------- */
 function dialsPage() {
   return shell(band("Dials", "ValueJet and Nigeria in four dials, with the global and African backdrop."),
     `<div class="chips wrapchips chiprow"><a href="#dial-1">Fuel</a><a href="#dial-2">Delays</a><a href="#dial-3">Fleet and routes</a><a href="#dial-4">Competitors</a>${D.industry ? '<a href="#dial-5">Industry context</a>' : ""}</div>
     <div class="dials">${dial1()}${dial2()}${dial3()}${dial4()}${dial5()}</div>`);
 }
 
-/* ---------- Updates ---------- */
 function updatesPage() {
   const hasTeam = (DATA.team || []).length > 0, nSaved = saved.size;
   if (state.upd === "people" && !hasTeam) state.upd = "news";
@@ -472,7 +458,6 @@ function savedList() {
     (terms.length ? sec("Terms", terms.map(glEntry).join("")) : "");
 }
 
-/* ---------- Search ---------- */
 function searchPage() {
   return `<div class="page-in"><header class="band"><div class="wrap"><h1>Search</h1><div class="searchbox">${ic("search")}<input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="Search everything" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(state.q)}" aria-label="Search everything"><button type="button" class="iconbtn clear" data-act="clearq" aria-label="Clear" ${state.q ? "" : "hidden"}>${ic("x")}</button></div></div></header>
     <div class="wrap res" id="results">${resultsHtml()}</div></div>`;
@@ -498,7 +483,6 @@ function resultsHtml() {
   return ans + grp;
 }
 
-/* ---------- Reference ---------- */
 function glEntry(g) {
   return `<div class="entry" id="g-${esc(g.term.replace(/\W+/g, "-").toLowerCase())}"><div class="eb"><dl style="margin:0"><dt>${esc(g.term)}</dt><dd>${xref(esc(g.definition))}</dd></dl></div>${star(termKey(g.term))}</div>`;
 }
@@ -563,7 +547,7 @@ function linkCourseTerms(escaped, used) {
     const hit = map.get(core.toLowerCase());
     if (!hit) return m;
     const a = hit.alias;
-    if (a.length <= 6 && a === a.toUpperCase() && /[A-Z]/.test(a) && core !== a) return m; /* acronyms exact case */
+    if (a.length <= 6 && a === a.toUpperCase() && /[A-Z]/.test(a) && core !== a) return m;
     if (plural && /s$/i.test(a)) return m;
     if (used.has(hit.term)) return m;
     used.add(hit.term);
@@ -781,7 +765,6 @@ function courseRoute(all, read, marks) {
   const mins = secs.reduce((a, s) => a + s.mins, 0), left = secs.filter(s => !read.has(s.id)).length;
   return `<section class="croute card"><header><h3>If you have ${mins} minutes</h3><p>${left ? `${secs.length} sections that carry the whole argument.` : "You have read all of these."}</p></header><ul class="ctoc">${secs.map(s => cRow(s, read, marks)).join("")}</ul></section>`;
 }
-/* the card on Today */
 function learnBody() {
   const C = window.DROVJ_COURSE, read = courseRead();
   if (!C) return `<button type="button" class="lrn" data-act="learnnext" data-v=""><span class="lring"><b>${read.size || ""}</b></span><span class="tx"><b>Aviation Crash Course</b><span>${read.size ? `${read.size} sections read. Pick up where you left off.` : "How the industry works, from global economics to ValueJet."}</span></span><span class="go">${ic("chevron")}</span></button>`;
@@ -922,7 +905,6 @@ function aboutBody() {
     <section class="card"><h2>DROVJ</h2><p>Daily Read on ValueJet. A briefing tool, built from public sources. Not affiliated with ValueJet.</p><p class="sub">Version 3.3.9</p></section></div>`;
 }
 
-/* ---------- Sheet, toast ---------- */
 const sheet = $("#sheet");
 function openSheet({title, sub, body, foot}) {
   sheet.innerHTML = `<div class="grab"></div><div class="sh"><div style="flex:1;min-width:0"><h2>${esc(title)}</h2>${sub || ""}</div><button type="button" class="iconbtn" data-act="close" aria-label="Close">${ic("x")}</button></div><div class="sb">${body}</div><div class="sf">${foot || ""}</div>`;
@@ -955,7 +937,6 @@ async function copyText(text) {
   try { const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok; } catch { return false; }
 }
 
-/* ---------- Router ---------- */
 let route = {page: "today"};
 function parseRoute() {
   const h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
@@ -1054,7 +1035,6 @@ function segCues(focusActive) {
 document.addEventListener("scroll", e => { if (e.target.classList && e.target.classList.contains("seg")) segCue(e.target); }, true);
 window.addEventListener("resize", () => segCues(false));
 
-/* ---------- Theme ---------- */
 function themePref() { try { const t = localStorage.getItem("drovj-theme"); return t === "light" || t === "dark" ? t : "auto"; } catch (e) { return "auto"; } }
 function applyTheme(v) {
   const r = document.documentElement;
@@ -1062,7 +1042,6 @@ function applyTheme(v) {
   v === "auto" ? r.removeAttribute("data-theme") : r.setAttribute("data-theme", v);
 }
 
-/* ---------- Refresh ---------- */
 let refreshing = false, lastCheck = Date.now();
 function loadData() {
   return new Promise((res, rej) => {
@@ -1098,14 +1077,13 @@ document.addEventListener("visibilitychange", () => {
 });
 setInterval(() => refresh(false), 30 * 60 * 1000);
 
-/* ---------- Events ---------- */
 function setStar(key, on) {
   on ? saved.add(key) : saved.delete(key); persistSaved();
   $$(`[data-act="star"]`).filter(b => b.dataset.key === key).forEach(b => { b.setAttribute("aria-pressed", on); const sp = $("span", b); if (sp && b.dataset.label) sp.textContent = on ? "Saved" : "Save"; });
 }
 document.addEventListener("click", async e => {
   const a = e.target.closest("a[href^='#']");
-  if (a && a.getAttribute("href") === "#search") return; /* search handler above already rendered and focused */
+  if (a && a.getAttribute("href") === "#search") return;
   if (a && !e.target.closest("[data-act]")) { e.preventDefault(); closeSheet(); nav(a.getAttribute("href").slice(1)); return; }
   const el = e.target.closest("[data-act]");
   if (!el) { if (e.target === sheet) closeSheet(); return; }
@@ -1163,7 +1141,6 @@ document.addEventListener("keydown", e => {
   if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); nav("search"); setTimeout(() => $("#q") && $("#q").focus(), 30); }
 });
 
-/* ---------- Floating pane and pull to refresh ---------- */
 const fpane = $("#floatpane");
 let fpTick = false;
 function updateFloat() {
@@ -1189,7 +1166,6 @@ const ft = $("#floattop"); ft && ft.addEventListener("click", () => window.scrol
   window.addEventListener("touchcancel", reset, {passive: true});
 })();
 
-/* ---------- Boot ---------- */
 bind();
 render(false);
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !window.DROVJ_STATIC) {

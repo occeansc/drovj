@@ -9,7 +9,7 @@
 (() => {
 "use strict";
 const LV = window.DROVJ_LIVE = {};
-let X = null; // app context: {ic, rerender, data}
+let X = null;
 const S = {more: false, selF: null, selCell: null, selRt: null, refocus: "", early: false, lastMin: -1, live: null, liveAt: 0, liveErr: false, liveSrc: "", hist: null, histAt: 0, histErr: false, loading: false, period: "7d", timer: 0, where: null};
 try { const p = localStorage.getItem("drovj.live.period"); if (p) S.period = JSON.parse(p); } catch {}
 
@@ -39,7 +39,6 @@ const apName = c => ap(c).n;
 const nearestAp = (pos, max = 400) => { let b = null, bd = Infinity; for (const a of cfg().airports) { const d = km(pos, [a.lat, a.lon]); if (d < bd) { bd = d; b = a; } } return b && bd <= max ? {a: b, d: bd} : null; };
 const level = a => a == null ? "" : a >= 18000 ? "FL" + String(Math.round(a / 100)).padStart(3, "0") : nf(Math.round(a / 100) * 100) + " ft";
 
-/* ---------- Timetable ---------- */
 const sched = () => (X && X.data().schedule) || null;
 const dow = k => { const d = new Date(ts(k)).getUTCDay(); return d === 0 ? 7 : d; };
 const mm = t => +t.slice(0, 2) * 60 + +t.slice(3);
@@ -72,7 +71,6 @@ function board() {
     done: list.filter(r => r.st === "done" || r.st === "seen").length, seenN: list.filter(r => r.seen).length};
 }
 
-/* ---------- Fetching ---------- */
 async function getJSON(url, ms) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
   try { const r = await fetch(url, {signal: c.signal, cache: "no-store"}); if (!r.ok) throw new Error(r.status); return await r.json(); }
@@ -115,7 +113,6 @@ async function load(force) {
   paint();
 }
 
-/* ---------- Model ---------- */
 function records() {
   const T = cfg(), H = S.hist, map = new Map();
   const get = (key, reg) => { if (!map.has(key)) map.set(key, {key, reg: reg || key, hex: null, type: null, note: "", obs: null, snap: null, seen: 0}); return map.get(key); };
@@ -158,7 +155,6 @@ function stats(p) {
     short: p !== "today" && p !== "all" && from > periodStart(p, today, "0000-00-00")};
 }
 
-/* ---------- Radar, a schematic with no basemap ---------- */
 function radar(recs) {
   const T = cfg(), W = 360, pts = [];
   const show = recs.filter(r => r.pos && (r.st === "air" || r.st === "ground"));
@@ -185,7 +181,6 @@ function radar(recs) {
   return `<svg class="radar" viewBox="0 0 ${W} ${H}" role="group" aria-label="Schematic map of tracked aircraft. Airports are shown for orientation only.">${grid}${aps}${planes}</svg>`;
 }
 
-/* ---------- Pieces ---------- */
 function spark(key) {
   const H = S.hist; if (!H) return "";
   const today = dayKey(Date.now()), vals = []; let max = 0;
@@ -262,7 +257,6 @@ function recentBlock(recs) {
   return `<section class="sec"><header><h2>Recent flights</h2></header><div class="card lvrecent"><ul>${items}</ul></div></section>`;
 }
 
-/* ---------- Page ---------- */
 const chipSched = r => {
   if (r.st === "air") return `<span class="chip acc lvlive"><i></i>In the air, seen ${esc(ago(r.seen.at))}</span>`;
   if (r.st === "seen") return `<span class="chip acc">Seen ${esc(hm(r.seen.from))} to ${esc(hm(r.seen.to))}</span>`;
@@ -296,7 +290,6 @@ function weekHtml() {
   return `<section class="sec"><header><h2>This week</h2><span class="hcount">${nf(total)} scheduled</span></header><div class="card lvweek"><div class="wk" role="img" aria-label="Scheduled flights per day: ${days.map((k, i) => `${dayLabel(k)} ${counts[i]}`).join(", ")}">${days.map((k, i) => `<div class="d${k === today ? " now" : ""}"><span class="c">${counts[i]}</span><span class="b"><i style="height:${counts[i] ? Math.max(8, counts[i] / max * 100) : 3}%"></i></span><span class="l">${WD[new Date(ts(k)).getUTCDay()]}</span></div>`).join("")}</div></div></section>`;
 }
 
-/* ---------- Visuals (assets/liveviz.js) ---------- */
 function vzCtx() {
   const D = X.data(), today = dayKey(Date.now()), H = S.hist, week = weekDays(today), seenRoutes = new Set();
   if (H) H.flights.forEach(f => { if (f.o && f.d && week.includes(dayKey(Date.parse(f.s)))) seenRoutes.add([f.o, f.d].sort().join("-")); });
@@ -349,7 +342,6 @@ function stampHtml() {
 LV.stamp = () => `<div id="lvstamp">${stampHtml()}</div>`;
 LV.page = () => body();
 
-/* the compact card on Today */
 function cardHtml() {
   if (!cfg()) return "";
   if (!sched()) return `<a class="lvcard" href="#live"><span class="ico">${ic("plane")}</span><span class="tx"><b>Live fleet view</b><span>Open Live</span></span><span class="go">${ic("chevron")}</span></a>`;
@@ -362,7 +354,6 @@ LV.card = () => `<div id="lvcard">${cardHtml()}</div>`;
 LV.brief = () => { if (!sched()) return null; const B = board(); if (!B.n) return null;
   return `Timetable today: ${B.n} flights scheduled, ${B.win} in flight by timetable, ${B.up} still to depart.${B.seenN ? ` ${B.seenN} seen on ADS-B.` : ""}`; };
 
-/* ---------- Painting and lifecycle ---------- */
 function paint() {
   const root = document.getElementById("lvroot"), card = document.getElementById("lvcard"), st = document.getElementById("lvstamp");
   if (st) st.innerHTML = stampHtml();

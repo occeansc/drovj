@@ -59,10 +59,10 @@ const openOf = (S, key) => {
 function close(S, f, cfg, dest) {
   delete f.x;
   const mins = Math.max(0, Math.round((Date.parse(f.e) - Date.parse(f.s)) / MIN));
-  if (f.n < 2 && (f.a || 0) < 3000) { S.flights.splice(S.flights.indexOf(f), 1); return; } // a ghost, one low blip
+  if (f.n < 2 && (f.a || 0) < 3000) { S.flights.splice(S.flights.indexOf(f), 1); return; }
   f.m = mins;
   if (dest) f.d = dest;
-  else if (f.p1 && (f.l ?? 99999) < 6000) f.d = nearest(cfg.airports, f.p1, 40) || undefined; // last seen low and close to an airport
+  else if (f.p1 && (f.l ?? 99999) < 6000) f.d = nearest(cfg.airports, f.p1, 40) || undefined;
   if (f.d === undefined) delete f.d;
   const day = lagosDay(Date.parse(f.s)), d = (S.daily[day] ||= {}), cell = (d[f.r] ||= [0, 0]);
   cell[0] += 1; cell[1] += mins;
@@ -79,14 +79,14 @@ export function applyPoll(S, obs, nowMs, cfg) {
     A.hex = o.hex; if (o.type) A.t = o.type; A.seen = iso(o.t);
     if (o.reg) S.hexmap[o.hex] = key;
     const prev = S.now[key];
-    if (prev && Date.parse(prev.t) > o.t) continue; // an older reading than we already hold
+    if (prev && Date.parse(prev.t) > o.t) continue;
     S.now[key] = { t: iso(o.t), air: o.air, lat: o.lat, lon: o.lon, alt: o.alt, gs: o.gs, trk: o.trk, flt: o.flt };
     let f = openOf(S, key);
     if (o.air) {
       if (!f) {
         const g = S.ground[key];
         let from = g ? nearest(cfg.airports, [g.lat, g.lon], 8) : null;
-        if (!from && o.alt != null && o.alt < 4000 && (o.gs || 0) < 260) from = nearest(cfg.airports, [o.lat, o.lon], 30); // just departed
+        if (!from && o.alt != null && o.alt < 4000 && (o.gs || 0) < 260) from = nearest(cfg.airports, [o.lat, o.lon], 30);
         f = { r: key, s: iso(o.t), e: iso(o.t), f: flightNo(o.flt), p0: [o.lat, o.lon], p1: [o.lat, o.lon], a: o.alt || 0, n: 1, x: 1 };
         if (from) f.o = from;
         S.flights.push(f);
@@ -123,7 +123,6 @@ export const material = S => JSON.stringify([
   Object.entries(S.now).map(([k, n]) => [k, n.air])
 ]);
 
-/* ---------- Network ---------- */
 const PROVIDERS = [
   { name: "adsb.lol", base: "https://api.adsb.lol/v2", reg: r => `/reg/${r}`, point: (a, b, n) => `/point/${a}/${b}/${n}` },
   { name: "airplanes.live", base: "https://api.airplanes.live/v2", reg: r => `/reg/${r}`, point: (a, b, n) => `/point/${a}/${b}/${n}` },

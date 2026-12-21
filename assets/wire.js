@@ -4,7 +4,7 @@
 (() => {
 "use strict";
 const WR = window.DROVJ_WIRE = {};
-let X = null; // {ic, data}
+let X = null;
 const S = {wire: null, at: 0, err: false, loading: false, tier: "all", seen: 0, open: false, all: false};
 try { S.seen = JSON.parse(localStorage.getItem("drovj.wire.seen") || "0") || 0; } catch {}
 

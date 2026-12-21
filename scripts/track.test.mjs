@@ -1,4 +1,3 @@
-// Run: node --test scripts/
 import test from "node:test";
 import assert from "node:assert/strict";
 import { material, blank, applyPoll, normalise, prune, collect, flightNo, nearest, lagosDay, loadConfig, shouldWrite } from "./track.mjs";
@@ -28,13 +27,13 @@ test("stale or position-less readings are dropped", () => {
 test("a Lagos to Abuja flight is logged with route and minutes", () => {
   const S = blank(T0);
   const feed = (n, a) => applyPoll(S, [normalise(a, m(n))], m(n), cfg);
-  feed(0, ac());                                 // on the ground at Lagos
-  feed(10, air(7.2, 4.0));                       // airborne
+  feed(0, ac());
+  feed(10, air(7.2, 4.0));
   feed(20, air(8.1, 5.5));
   feed(30, air(8.9, 7.0, { alt_baro: 5000 }));
   assert.equal(S.flights.length, 1);
   assert.equal(S.flights[0].o, "LOS");
-  feed(45, ac({ lat: 9.0068, lon: 7.2632 }));    // parked at Abuja
+  feed(45, ac({ lat: 9.0068, lon: 7.2632 }));
   const f = S.flights[0];
   assert.equal(f.x, undefined);
   assert.equal(f.d, "ABV");
