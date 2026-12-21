@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-20",
-  "baseline": "Fleet, routes and news checked 20 Dec 2026.",
+  "updated": "2026-12-21",
+  "baseline": "Fleet, routes and news checked 21 Dec 2026.",
   "schema": 2,
-  "read": "ValueJet received its IATA membership certificate at the Lagos event on 18 December that welcomed its two additional Boeing 737 aircraft, which are still not confirmed in passenger service. The NCAA has threatened sanctions against Arik Air after technical problems with two aircraft disrupted Lagos flights on 19 December. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
+  "read": "Overland Airways increases Abuja to Ibadan from three to five weekly flights from today, adding Monday and Friday services. ValueJet's two additional Boeing 737 aircraft are still not confirmed in passenger service after the 18 December Lagos welcome and IATA membership certificate presentation. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
    },
    "lagos": 1800,
    "inland": [
@@ -73,7 +73,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
    },
    "rows": [
     {
@@ -114,7 +114,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "kind": "checked"
    },
    "inService": [
@@ -166,7 +166,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "kind": "checked"
    },
    "items": [
@@ -223,13 +223,13 @@ window.DROVJ_DATA = {
      "name": "Lagos to Accra",
      "status": "operating",
      "scope": "regional",
-     "note": "Daily from 30 Mar 2026."
+     "note": "Tuesday, Thursday and Sunday in December listings, continuing to Banjul."
     },
     {
      "name": "Accra to Banjul",
      "status": "operating",
      "scope": "regional",
-     "note": "3 times weekly from 14 May 2026."
+     "note": "3 times weekly, Tuesday, Thursday and Sunday."
     },
     {
      "name": "Kano",
@@ -284,7 +284,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "kind": "checked"
    },
    "market": {
@@ -324,7 +324,7 @@ window.DROVJ_DATA = {
      },
      {
       "name": "ValueJet",
-      "text": "Daily",
+      "text": "Tue, Thu, Sun",
       "focus": true
      }
     ]
@@ -357,7 +357,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -736,12 +736,6 @@ window.DROVJ_DATA = {
  "watch": {
   "dates": [
    {
-    "date": "2026-12-21",
-    "title": "Overland Abuja to Ibadan increase",
-    "text": "Services rise from three to five weekly.",
-    "dial": 4
-   },
-   {
     "date": "2026-12-31",
     "title": "V-Pass integration deadline",
     "text": "Every Nigerian carrier must integrate passenger verification.",
@@ -769,7 +763,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CGA and 5N-CFY entry into service",
-    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 20 Dec, after the formal welcome in Lagos on 18 Dec where ValueJet received its IATA membership certificate. No confirmed date for either aircraft to start flying passengers.",
+    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 21 Dec, after the formal welcome in Lagos on 18 Dec where ValueJet received its IATA membership certificate. No confirmed date for either aircraft to start flying passengers.",
     "dial": 3
    },
    {
@@ -779,12 +773,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 20 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 21 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 20 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 21 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -1111,6 +1105,44 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-20",
    "text": "Timetable checked again for Sunday 20 Dec. Asaba rotation added daily and Jos rotation added for Monday, Wednesday, Friday and Sunday. Sunday added for VK201 at 10:15 and VK221 at 13:45, with Sunday VK602, VK612 and VK264 and the early Benin City pair VK672 and VK673 added."
+  },
+  {
+   "date": "2026-12-21",
+   "section": "news",
+   "added": "2026-12-21",
+   "text": "Headlines checked to 21 Dec. No new item promoted. The ValueJet Boeing and IATA reports on 20 Dec added no new fact, and the Overland Airways Abuja to Ibadan increase recorded earlier starts today."
+  },
+  {
+   "date": "2026-12-21",
+   "section": "competitors",
+   "added": "2026-12-21",
+   "text": "Overland Airways Abuja to Ibadan rises from three to five weekly flights from 21 Dec, adding Monday and Friday services.",
+   "source": "Aviation Business Journal",
+   "url": "https://aviationbusinessjournal.aero/nigerian-updates-blog/overland-airways-to-increase-frequencies-on-abuja-ibadan-route-from-december-21/"
+  },
+  {
+   "date": "2026-12-21",
+   "section": "fleet",
+   "added": "2026-12-21",
+   "text": "No report found that 5N-CGA or 5N-CFY has started passenger service at 21 Dec. Both stay in the pipeline."
+  },
+  {
+   "date": "2026-12-21",
+   "section": "delays",
+   "added": "2026-12-21",
+   "text": "No NCAA September to November delays table found as of 21 Dec. August 2026 remains the latest."
+  },
+  {
+   "date": "2026-12-21",
+   "section": "fuel",
+   "added": "2026-12-21",
+   "text": "No new airline paid Jet A1 reading found. Lagos remains about NGN 1,800 a litre from 10 Dec, with the Lagos depot average at NGN 1,470 a litre on 16 Dec."
+  },
+  {
+   "date": "2026-12-21",
+   "section": "fleet",
+   "added": "2026-12-21",
+   "text": "Timetable checked for Monday 21 Dec and the week. Regional Lagos to Accra to Banjul legs added for Tuesday, Thursday and Sunday in Lagos time, with VK212 and VK213 on Thursday, Friday and Sunday, VK262 and VK263 on Wednesday, Friday, Saturday and Sunday, and Sunday VK265, VK603 and VK613. VK201 is daily with Saturday at 10:15, VK672 runs Tuesday to Sunday, and Monday times for VK206, VK207, VK214, VK215, VK226, VK227 and VK261 return to weekday times this week."
   }
  ],
  "glossary": [
@@ -1632,8 +1664,8 @@ window.DROVJ_DATA = {
   ]
  },
  "schedule": {
-  "checked": "2026-12-20",
-  "source": "Public flight status listings, checked 20 December 2026",
+  "checked": "2026-12-21",
+  "source": "Public flight status listings, checked 21 December 2026",
   "tz": "Africa/Lagos",
   "flights": [
    {
@@ -1734,8 +1766,12 @@ window.DROVJ_DATA = {
      "09:00",
      "10:15"
     ],
-    "days": "123457",
+    "days": "1234567",
     "x": {
+     "6": [
+      "10:15",
+      "11:30"
+     ],
      "7": [
       "10:15",
       "11:30"
@@ -1750,13 +1786,7 @@ window.DROVJ_DATA = {
      "09:30",
      "10:20"
     ],
-    "days": "1234567",
-    "x": {
-     "1": [
-      "09:50",
-      "11:00"
-     ]
-    }
+    "days": "1234567"
    },
    {
     "f": "VK610",
@@ -1788,10 +1818,6 @@ window.DROVJ_DATA = {
     ],
     "days": "1234567",
     "x": {
-     "1": [
-      "11:40",
-      "12:55"
-     ],
      "6": [
       "11:40",
       "12:55"
@@ -1858,10 +1884,6 @@ window.DROVJ_DATA = {
     ],
     "days": "1234567",
     "x": {
-     "1": [
-      "13:35",
-      "14:50"
-     ],
      "6": [
       "13:35",
       "14:50"
@@ -1956,13 +1978,7 @@ window.DROVJ_DATA = {
      "15:15",
      "16:25"
     ],
-    "days": "1234567",
-    "x": {
-     "1": [
-      "14:35",
-      "15:45"
-     ]
-    }
+    "days": "1234567"
    },
    {
     "f": "VK611",
@@ -1982,13 +1998,7 @@ window.DROVJ_DATA = {
      "16:00",
      "17:15"
     ],
-    "days": "1234567",
-    "x": {
-     "1": [
-      "15:35",
-      "16:50"
-     ]
-    }
+    "days": "1234567"
    },
    {
     "f": "VK217",
@@ -2008,13 +2018,7 @@ window.DROVJ_DATA = {
      "17:05",
      "18:15"
     ],
-    "days": "1234567",
-    "x": {
-     "1": [
-      "16:25",
-      "17:35"
-     ]
-    }
+    "days": "1234567"
    },
    {
     "f": "VK601",
@@ -2034,13 +2038,7 @@ window.DROVJ_DATA = {
      "17:55",
      "19:10"
     ],
-    "days": "1234567",
-    "x": {
-     "1": [
-      "17:50",
-      "19:05"
-     ]
-    }
+    "days": "1234567"
    },
    {
     "f": "VK218",
@@ -2070,7 +2068,7 @@ window.DROVJ_DATA = {
      "07:20",
      "08:20"
     ],
-    "days": "23456"
+    "days": "234567"
    },
    {
     "f": "VK673",
@@ -2179,6 +2177,116 @@ window.DROVJ_DATA = {
     "t": [
      "16:30",
      "17:30"
+    ],
+    "days": "7"
+   },
+   {
+    "f": "VK110",
+    "o": "LOS",
+    "d": "ACC",
+    "t": [
+     "08:00",
+     "09:00"
+    ],
+    "days": "247"
+   },
+   {
+    "f": "VK110",
+    "o": "ACC",
+    "d": "BJL",
+    "t": [
+     "10:00",
+     "13:00"
+    ],
+    "days": "247"
+   },
+   {
+    "f": "VK111",
+    "o": "BJL",
+    "d": "ACC",
+    "t": [
+     "15:00",
+     "18:00"
+    ],
+    "days": "247"
+   },
+   {
+    "f": "VK111",
+    "o": "ACC",
+    "d": "LOS",
+    "t": [
+     "19:00",
+     "20:00"
+    ],
+    "days": "247"
+   },
+   {
+    "f": "VK212",
+    "o": "LOS",
+    "d": "ABV",
+    "t": [
+     "18:55",
+     "20:10"
+    ],
+    "days": "457"
+   },
+   {
+    "f": "VK213",
+    "o": "ABV",
+    "d": "LOS",
+    "t": [
+     "20:50",
+     "22:05"
+    ],
+    "days": "457"
+   },
+   {
+    "f": "VK262",
+    "o": "LOS",
+    "d": "QOW",
+    "t": [
+     "15:15",
+     "16:25"
+    ],
+    "days": "3567"
+   },
+   {
+    "f": "VK263",
+    "o": "QOW",
+    "d": "LOS",
+    "t": [
+     "17:05",
+     "18:15"
+    ],
+    "days": "3567"
+   },
+   {
+    "f": "VK265",
+    "o": "QOW",
+    "d": "LOS",
+    "t": [
+     "18:10",
+     "19:10"
+    ],
+    "days": "7"
+   },
+   {
+    "f": "VK603",
+    "o": "CBQ",
+    "d": "LOS",
+    "t": [
+     "14:40",
+     "15:50"
+    ],
+    "days": "7"
+   },
+   {
+    "f": "VK613",
+    "o": "ABV",
+    "d": "CBQ",
+    "t": [
+     "12:50",
+     "14:00"
     ],
     "days": "7"
    }
