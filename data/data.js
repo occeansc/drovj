@@ -4,7 +4,7 @@ window.DROVJ_DATA = {
   "updated": "2026-12-21",
   "baseline": "Fleet, routes and news checked 21 Dec 2026.",
   "schema": 2,
-  "read": "Overland Airways increases Abuja to Ibadan from three to five weekly flights from today, adding Monday and Friday services. ValueJet's two additional Boeing 737 aircraft are still not confirmed in passenger service after the 18 December Lagos welcome and IATA membership certificate presentation. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
+  "read": "Harmattan haze and poor navigation aids are delaying domestic flights, with delays of up to four hours at some airports. Overland Airways increases Abuja to Ibadan from three to five weekly flights from today. ValueJet's two additional Boeing 737 aircraft are still not confirmed in passenger service. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
@@ -731,6 +731,15 @@ window.DROVJ_DATA = {
    "url": "https://www.vanguardngr.com/2026/12/uzodimma-announces-arrival-of-first-direct-london-owerri-flight/",
    "added": "2026-12-20",
    "text": "Air Peace operated the first London to Owerri service, arriving at Sam Mbakwe Airport on 16 December after departing London Gatwick on 15 December, on a four times weekly connection via Abuja."
+  },
+  {
+   "date": "2026-12-21",
+   "scope": "nigeria",
+   "source": "THISDAY",
+   "via": "oneclickafrica.com",
+   "url": "https://oneclickafrica.com/posts/harmattan-haze-poor-navigation-aids-cause-delays-for-airlines-passengers",
+   "added": "2026-12-21",
+   "text": "Harmattan haze and poor navigation aids are delaying domestic flights, with low visibility causing delays of up to four hours at some airports. Operators told THISDAY that procedural flight separation has stretched Lagos to Abuja block time to about one hour 30 minutes, from 55 minutes, raising fuel burn, and that only Lagos, Abuja, Port Harcourt, Kano and Enugu have instrument landing systems."
   }
  ],
  "watch": {
@@ -1143,6 +1152,20 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-21",
    "text": "Timetable checked for Monday 21 Dec and the week. Regional Lagos to Accra to Banjul legs added for Tuesday, Thursday and Sunday in Lagos time, with VK212 and VK213 on Thursday, Friday and Sunday, VK262 and VK263 on Wednesday, Friday, Saturday and Sunday, and Sunday VK265, VK603 and VK613. VK201 is daily with Saturday at 10:15, VK672 runs Tuesday to Sunday, and Monday times for VK206, VK207, VK214, VK215, VK226, VK227 and VK261 return to weekday times this week."
+  },
+  {
+   "date": "2026-12-21",
+   "section": "news",
+   "added": "2026-12-21",
+   "text": "Headlines checked again on 21 Dec. One item promoted: harmattan haze and poor navigation aids delaying domestic flights, with delays of up to four hours at some airports.",
+   "source": "THISDAY",
+   "url": "https://oneclickafrica.com/posts/harmattan-haze-poor-navigation-aids-cause-delays-for-airlines-passengers"
+  },
+  {
+   "date": "2026-12-21",
+   "section": "fleet",
+   "added": "2026-12-21",
+   "text": "Timetable checked again for Monday 21 Dec. Calabar rotation VK602, VK612 and VK613 added for Monday and Sunday, and Monday VK222 corrected to 11:10. Monday now has 39 scheduled flights."
   }
  ],
  "glossary": [
@@ -1839,7 +1862,7 @@ window.DROVJ_DATA = {
     "days": "1234567",
     "x": {
      "1": [
-      "11:15",
+      "11:10",
       "12:25"
      ]
     }
@@ -2088,7 +2111,7 @@ window.DROVJ_DATA = {
      "09:00",
      "10:15"
     ],
-    "days": "7"
+    "days": "17"
    },
    {
     "f": "VK355",
@@ -2118,7 +2141,7 @@ window.DROVJ_DATA = {
      "10:55",
      "12:10"
     ],
-    "days": "7"
+    "days": "17"
    },
    {
     "f": "VK354",
@@ -2288,7 +2311,7 @@ window.DROVJ_DATA = {
      "12:50",
      "14:00"
     ],
-    "days": "7"
+    "days": "17"
    }
   ]
  }
