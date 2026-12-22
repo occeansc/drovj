@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-21",
-  "baseline": "Fleet, routes and news checked 21 Dec 2026.",
+  "updated": "2026-12-22",
+  "baseline": "Fleet, routes and news checked 22 Dec 2026.",
   "schema": 2,
-  "read": "Harmattan haze and poor navigation aids are delaying domestic flights, with delays of up to four hours at some airports. Overland Airways increases Abuja to Ibadan from three to five weekly flights from today. ValueJet's two additional Boeing 737 aircraft are still not confirmed in passenger service. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
+  "read": "Harmattan haze and poor navigation aids are still delaying domestic flights, with delays of up to four hours reported at some airports. Air Peace has secured its seventh IOSA certification, the first Nigerian airline under the risk based framework. ValueJet's two additional Boeing 737 aircraft are still not confirmed in passenger service. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2026-12-21"
+    "checked": "2026-12-22"
    },
    "lagos": 1800,
    "inland": [
@@ -73,7 +73,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2026-12-21"
+    "checked": "2026-12-22"
    },
    "rows": [
     {
@@ -104,7 +104,7 @@ window.DROVJ_DATA = {
     }
    ],
    "notes": [
-    "Latest table published. No September to November table found as of 20 Dec 2026.",
+    "Latest table published. No September to November table found as of 22 Dec 2026.",
     "Carriers dispute NCAA flight counts."
    ],
    "source": {
@@ -114,7 +114,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "kind": "checked"
    },
    "inService": [
@@ -166,7 +166,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "kind": "checked"
    },
    "items": [
@@ -284,7 +284,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "kind": "checked"
    },
    "market": {
@@ -357,7 +357,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2026-12-21"
+    "checked": "2026-12-22"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -741,6 +741,23 @@ window.DROVJ_DATA = {
    "added": "2026-12-21",
    "text": "Harmattan haze and poor navigation aids are delaying domestic flights, with low visibility causing delays of up to four hours at some airports. Operators told THISDAY that procedural flight separation has stretched Lagos to Abuja block time to about one hour 30 minutes, from 55 minutes, raising fuel burn, and that only Lagos, Abuja, Port Harcourt, Kano and Enugu have instrument landing systems."
   }
+,
+  {
+   "date": "2026-12-21",
+   "scope": "nigeria",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/air-peace-secures-7th-iosa-certification-on-safety-gets-iatas-commendation/",
+   "added": "2026-12-22",
+   "text": "Air Peace secured its seventh IATA Operational Safety Audit (IOSA) certification on 21 December, the first Nigerian airline certified under the risk based IOSA framework. IATA commended the airline for uninterrupted IOSA registration over the past decade."
+  },
+  {
+   "date": "2026-12-21",
+   "scope": "nigeria",
+   "source": "Business A.M.",
+   "url": "https://businessamlive.com/nigerias-airline-capacity-reaches-1-47m-seats-in-december-2026-up-19-1/",
+   "added": "2026-12-22",
+   "text": "OAG put Nigeria's scheduled airline capacity at 1.47 million seats in December 2026, up 19.1% on December 2025, the fastest growth among Africa's ten largest country markets. Domestic capacity rose 19.3% to 1.1 million seats. The figures measure scheduled seats, not passengers carried."
+  }
  ],
  "watch": {
   "dates": [
@@ -772,7 +789,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CGA and 5N-CFY entry into service",
-    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 21 Dec, after the formal welcome in Lagos on 18 Dec where ValueJet received its IATA membership certificate. No confirmed date for either aircraft to start flying passengers.",
+    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 22 Dec, after the formal welcome in Lagos on 18 Dec where ValueJet received its IATA membership certificate. No confirmed date for either aircraft to start flying passengers.",
     "dial": 3
    },
    {
@@ -782,12 +799,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 21 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 22 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 21 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 22 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -1166,6 +1183,45 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-21",
    "text": "Timetable checked again for Monday 21 Dec. Calabar rotation VK602, VK612 and VK613 added for Monday and Sunday, and Monday VK222 corrected to 11:10. Monday now has 39 scheduled flights."
+  }
+,
+  {
+   "date": "2026-12-22",
+   "section": "news",
+   "added": "2026-12-22",
+   "text": "Headlines checked to 22 Dec. Two items promoted: Air Peace seventh IOSA certification and OAG December capacity for Nigeria at 1.47 million scheduled seats."
+  },
+  {
+   "date": "2026-12-22",
+   "section": "competitors",
+   "added": "2026-12-22",
+   "text": "Air Peace secured its seventh IOSA certification on 21 Dec, first Nigerian airline under the risk based framework.",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/air-peace-secures-7th-iosa-certification-on-safety-gets-iatas-commendation/"
+  },
+  {
+   "date": "2026-12-22",
+   "section": "fleet",
+   "added": "2026-12-22",
+   "text": "No report found that 5N-CGA or 5N-CFY has started passenger service at 22 Dec. Both stay in the pipeline."
+  },
+  {
+   "date": "2026-12-22",
+   "section": "delays",
+   "added": "2026-12-22",
+   "text": "No NCAA September to November delays table found as of 22 Dec. August 2026 remains the latest."
+  },
+  {
+   "date": "2026-12-22",
+   "section": "fuel",
+   "added": "2026-12-22",
+   "text": "No new airline paid Jet A1 reading found. Lagos remains about NGN 1,800 a litre from 10 Dec, with the Lagos depot average at NGN 1,470 on 16 Dec."
+  },
+  {
+   "date": "2026-12-22",
+   "section": "fleet",
+   "added": "2026-12-22",
+   "text": "Timetable checked for Tuesday 22 Dec. Accra to Banjul rotation and the early Benin City flights confirmed in listings. Tuesday shows 38 scheduled flights."
   }
  ],
  "glossary": [
@@ -1687,8 +1743,8 @@ window.DROVJ_DATA = {
   ]
  },
  "schedule": {
-  "checked": "2026-12-21",
-  "source": "Public flight status listings, checked 21 December 2026",
+  "checked": "2026-12-22",
+  "source": "Public flight status listings, checked 22 December 2026",
   "tz": "Africa/Lagos",
   "flights": [
    {
