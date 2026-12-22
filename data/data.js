@@ -4,7 +4,7 @@ window.DROVJ_DATA = {
   "updated": "2026-12-22",
   "baseline": "Fleet, routes and news checked 22 Dec 2026.",
   "schema": 2,
-  "read": "Harmattan haze and poor navigation aids are still delaying domestic flights, with delays of up to four hours reported at some airports. Air Peace has secured its seventh IOSA certification, the first Nigerian airline under the risk based framework. ValueJet's two additional Boeing 737 aircraft are still not confirmed in passenger service. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
+  "read": "Nigerian airlines will blacklist unruly passengers across all AON member airlines and seek prosecution, saying over 90% of delays are beyond their control as harmattan haze disrupts flights. ValueJet's two additional Boeing 737 aircraft are still not confirmed in passenger service. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
@@ -740,8 +740,7 @@ window.DROVJ_DATA = {
    "url": "https://oneclickafrica.com/posts/harmattan-haze-poor-navigation-aids-cause-delays-for-airlines-passengers",
    "added": "2026-12-21",
    "text": "Harmattan haze and poor navigation aids are delaying domestic flights, with low visibility causing delays of up to four hours at some airports. Operators told THISDAY that procedural flight separation has stretched Lagos to Abuja block time to about one hour 30 minutes, from 55 minutes, raising fuel burn, and that only Lagos, Abuja, Port Harcourt, Kano and Enugu have instrument landing systems."
-  }
-,
+  },
   {
    "date": "2026-12-21",
    "scope": "nigeria",
@@ -757,6 +756,30 @@ window.DROVJ_DATA = {
    "url": "https://businessamlive.com/nigerias-airline-capacity-reaches-1-47m-seats-in-december-2026-up-19-1/",
    "added": "2026-12-22",
    "text": "OAG put Nigeria's scheduled airline capacity at 1.47 million seats in December 2026, up 19.1% on December 2025, the fastest growth among Africa's ten largest country markets. Domestic capacity rose 19.3% to 1.1 million seats. The figures measure scheduled seats, not passengers carried."
+  },
+  {
+   "date": "2026-12-22",
+   "scope": "nigeria",
+   "source": "Radio Nigeria Lagos",
+   "url": "https://radionigerialagos.gov.ng/nigerian-airlines-threaten-travel-ban-for-passengers-disrupting-flight-operations/",
+   "added": "2026-12-22",
+   "text": "The Airline Operators of Nigeria resolved on 22 December to blacklist unruly or violent passengers across all member airlines and seek prosecution under the Nigeria Civil Aviation Regulations 2023. AON said over 90% of flight delays are caused by factors beyond airlines' control, including harmattan haze, poor navigation infrastructure and airspace restrictions."
+  },
+  {
+   "date": "2026-12-22",
+   "scope": "nigeria",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/green-africa-launches-n50000-airfares-across-all-routes/",
+   "added": "2026-12-22",
+   "text": "Green Africa launched NGN 50,000 entry fares across its domestic routes, limited per flight and requiring booking at least 60 days ahead, following the arrival of its third owned aircraft, ATR 72-600 5N-GAG."
+  },
+  {
+   "date": "2026-12-21",
+   "scope": "africa",
+   "source": "Africa Ascendant",
+   "url": "https://ascendant.africa/african-airlines-save-16m-as-free-route-airspace-cuts-costs/",
+   "added": "2026-12-22",
+   "text": "AFRAA said Free Route Airspace has saved African airlines about USD 16 million: USD 14 million in Western and Central Africa in its first year and USD 2 million in Eastern and Southern Africa trials. Eastern and Southern Africa implementation is targeted for 21 January 2027."
   }
  ],
  "watch": {
@@ -1183,8 +1206,7 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-21",
    "text": "Timetable checked again for Monday 21 Dec. Calabar rotation VK602, VK612 and VK613 added for Monday and Sunday, and Monday VK222 corrected to 11:10. Monday now has 39 scheduled flights."
-  }
-,
+  },
   {
    "date": "2026-12-22",
    "section": "news",
@@ -1222,6 +1244,18 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-22",
    "text": "Timetable checked for Tuesday 22 Dec. Accra to Banjul rotation and the early Benin City flights confirmed in listings. Tuesday shows 38 scheduled flights."
+  },
+  {
+   "date": "2026-12-22",
+   "section": "news",
+   "added": "2026-12-22",
+   "text": "Headlines checked again on 22 Dec. Three items promoted: AON industry-wide blacklist for unruly passengers, Green Africa NGN 50,000 entry fares, and AFRAA Free Route Airspace savings of about USD 16 million."
+  },
+  {
+   "date": "2026-12-22",
+   "section": "fleet",
+   "added": "2026-12-22",
+   "text": "Timetable rechecked for Tuesday 22 Dec. Accra and Banjul rotation confirmed in listings and on the Live tab. Tuesday shows 38 scheduled flights. VK217 duplicate departure times remain unresolved."
   }
  ],
  "glossary": [
