@@ -101,7 +101,7 @@ async function loadLive() {
 async function loadHist() {
   const url = cfg().history;
   if (!url) { S.histErr = true; return; }
-  try { S.hist = await getJSON(url + "?v=" + Math.floor(Date.now() / 300000), 9000); S.histAt = Date.now(); S.histErr = false; }
+  try { S.hist = await getJSON(url + "&v=" + Math.floor(Date.now() / 300000), 9000); S.histAt = Date.now(); S.histErr = false; }
   catch { S.histErr = true; }
 }
 async function load(force) {

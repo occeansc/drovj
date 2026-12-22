@@ -35,7 +35,7 @@ async function load(force) {
   S.loading = true; paint();
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 9000);
   try {
-    const r = await fetch(c.history + "?v=" + Math.floor(Date.now() / 300000), {signal: ctl.signal, cache: "no-store"});
+    const r = await fetch(c.history + "&v=" + Math.floor(Date.now() / 300000), {signal: ctl.signal, cache: "no-store"});
     if (!r.ok) throw new Error(r.status);
     const j = await r.json();
     if (!j || !Array.isArray(j.items)) throw new Error("shape");

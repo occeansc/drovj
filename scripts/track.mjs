@@ -133,7 +133,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function getJSON(url, fetchFn) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
   try {
-    const r = await fetchFn(url, { signal: c.signal, headers: { "user-agent": "drovj-tracker (github.com/occeansc/drovj)" } });
+    const r = await fetchFn(url, { signal: c.signal, headers: { "user-agent": "drovj-tracker (drovj.vercel.app)" } });
     if (!r.ok) throw new Error("HTTP " + r.status);
     const j = await r.json();
     return Array.isArray(j.ac) ? j.ac : Array.isArray(j.aircraft) ? j.aircraft : [];

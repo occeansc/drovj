@@ -62,7 +62,7 @@ for (const sc of scopes) { const newest = (D.news || []).filter(e => e.scope ===
 // Headlines feed config (read by scripts/wire.mjs and the app)
 const W = D.wire;
 if (W) {
-  if (!isUrl(W.history)) err("wire.history must be the raw URL of wire.json on the tracker branch");
+  if (W.history !== "/api/history?f=wire") err("wire.history must be /api/history?f=wire");
   if (!Array.isArray(W.feeds) || !W.feeds.length) err("wire.feeds needs at least one feed");
   const ids = new Set();
   (W.feeds || []).forEach((f, i) => {
@@ -98,7 +98,7 @@ if (SCH) {
 const T = D.tracking;
 if (!T) err("tracking block is missing (see HANDOFF-MUSE.md, Live tracker)");
 else {
-  if (!isUrl(T.history)) err("tracking.history must be the raw URL of flights.json on the tracker branch");
+  if (T.history !== "/api/history?f=flights") err("tracking.history must be /api/history?f=flights");
   if (!str(T.callsign)) err("tracking.callsign is required, for example FVJ");
   const regs = new Set();
   (T.watch || []).forEach((w, i) => { if (!/^5N-[A-Z0-9]{3}$/.test(w.reg || "")) err(`tracking.watch[${i}].reg must look like 5N-CFZ`); if (regs.has(w.reg)) err(`tracking.watch has ${w.reg} twice`); regs.add(w.reg); if (!str(w.type)) err(`tracking.watch[${i}] needs a type code such as B738 or CRJ9`); });

@@ -1473,7 +1473,7 @@ window.DROVJ_DATA = {
  ],
  "tracking": {
   "callsign": "FVJ",
-  "history": "https://raw.githubusercontent.com/occeansc/drovj/tracker/flights.json",
+  "history": "/api/history?f=flights",
   "note": "Seed list from public registers (airfleets, ch-aviation, planefinder), checked 16 Dec 2026. The tracker also adds any aircraft it sees using the FVJ callsign. A registration here is a place to look, not a claim that the aircraft is flying.",
   "watch": [
    {
@@ -1690,7 +1690,7 @@ window.DROVJ_DATA = {
   ]
  },
  "wire": {
-  "history": "https://raw.githubusercontent.com/occeansc/drovj/tracker/wire.json",
+  "history": "/api/history?f=wire",
   "everyMin": 45,
   "keepDays": 21,
   "cap": 150,
