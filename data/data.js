@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-22",
-  "baseline": "Fleet, routes and news checked 22 Dec 2026.",
+  "updated": "2026-12-23",
+  "baseline": "Fleet, routes and news checked 23 Dec 2026.",
   "schema": 2,
-  "read": "Nigerian airlines will blacklist unruly passengers across all AON member airlines and seek prosecution, saying over 90% of delays are beyond their control as harmattan haze disrupts flights. ValueJet's two additional Boeing 737 aircraft are still not confirmed in passenger service. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
+  "read": "United Nigeria will sell corps members NGN 80,000 tickets under an NYSC memorandum signed on 22 December, a safety measure after the October abduction of 20 prospective corps members. RwandAir has paid the NCAA NGN 15 million damaged baggage fine in full, the highest consumer protection payment in Nigerian civil aviation history. ValueJet's two additional Boeing 737 aircraft are still not confirmed in passenger service. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2026-12-22"
+    "checked": "2026-12-23"
    },
    "lagos": 1800,
    "inland": [
@@ -73,7 +73,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2026-12-22"
+    "checked": "2026-12-23"
    },
    "rows": [
     {
@@ -104,7 +104,7 @@ window.DROVJ_DATA = {
     }
    ],
    "notes": [
-    "Latest table published. No September to November table found as of 22 Dec 2026.",
+    "Latest table published. No September to November table found as of 23 Dec 2026.",
     "Carriers dispute NCAA flight counts."
    ],
    "source": {
@@ -114,7 +114,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "kind": "checked"
    },
    "inService": [
@@ -166,7 +166,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "kind": "checked"
    },
    "items": [
@@ -284,7 +284,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "kind": "checked"
    },
    "market": {
@@ -357,7 +357,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2026-12-22"
+    "checked": "2026-12-23"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -780,6 +780,32 @@ window.DROVJ_DATA = {
    "url": "https://ascendant.africa/african-airlines-save-16m-as-free-route-airspace-cuts-costs/",
    "added": "2026-12-22",
    "text": "AFRAA said Free Route Airspace has saved African airlines about USD 16 million: USD 14 million in Western and Central Africa in its first year and USD 2 million in Eastern and Southern Africa trials. Eastern and Southern Africa implementation is targeted for 21 January 2027."
+  },
+  {
+   "date": "2026-11-29",
+   "scope": "nigeria",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/air-peace-to-relaunch-non-stop-passenger-flights-and-cargo-services-to-guangzhou-china-in-february-2027/",
+   "added": "2026-12-23",
+   "text": "Air Peace announced on 29 November that it will relaunch non-stop passenger flights and cargo services to Guangzhou, China, in February 2027, four years after suspending China operations when a partnership agreement expired. No exact start date, frequency or fares have been announced."
+  },
+  {
+   "date": "2026-12-22",
+   "scope": "nigeria",
+   "source": "Premium Times",
+   "via": "vidianews.com",
+   "url": "https://www.vidianews.com/news/7836-rwandair-settles-15m-ncaa-fine-over-damaged-baggage-complaint",
+   "added": "2026-12-23",
+   "text": "RwandAir has paid the NCAA NGN 15 million fine in full, imposed on 11 September after it failed to resolve a passenger damaged baggage complaint within the regulatory timeframe. The NCAA said it is the highest amount paid for a consumer protection infraction in Nigerian civil aviation history. Whether the bag was replaced and the USD 170 first need compensation paid was not stated."
+  },
+  {
+   "date": "2026-12-22",
+   "scope": "nigeria",
+   "source": "Punch",
+   "via": "newsstand.ng",
+   "url": "https://newsstand.ng/news/nysc-partners-airline-to-offer-corps-members-n80000-tickets-jafg5d",
+   "added": "2026-12-23",
+   "text": "The NYSC signed a memorandum with United Nigeria Airlines on 22 December providing a reduced NGN 80,000 airfare for corps members, a safety measure after 20 prospective corps members were abducted on the Owerri to Onitsha Road on 1 October. Start date, routes covered and booking method were not stated."
   }
  ],
  "watch": {
@@ -794,6 +820,12 @@ window.DROVJ_DATA = {
     "date": "2027-01-01",
     "title": "No NIN, no boarding",
     "text": "Passengers without a NIN are not boarded from this date.",
+    "dial": 4
+   },
+   {
+    "month": "2027-02",
+    "title": "Air Peace Guangzhou relaunch announced start",
+    "text": "Non-stop passenger and cargo services to Guangzhou announced for February 2027. No exact start date or frequency yet.",
     "dial": 4
    },
    {
@@ -812,7 +844,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CGA and 5N-CFY entry into service",
-    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 22 Dec, after the formal welcome in Lagos on 18 Dec where ValueJet received its IATA membership certificate. No confirmed date for either aircraft to start flying passengers.",
+    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 23 Dec, after the formal welcome in Lagos on 18 Dec where ValueJet received its IATA membership certificate. No confirmed date for either aircraft to start flying passengers.",
     "dial": 3
    },
    {
@@ -822,12 +854,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 22 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 23 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 22 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 23 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -1256,6 +1288,42 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-22",
    "text": "Timetable rechecked for Tuesday 22 Dec. Accra and Banjul rotation confirmed in listings and on the Live tab. Tuesday shows 38 scheduled flights. VK217 duplicate departure times remain unresolved."
+  },
+  {
+   "date": "2026-12-23",
+   "section": "news",
+   "added": "2026-12-23",
+   "text": "Headlines checked to 23 Dec. Three items promoted: United Nigeria NGN 80,000 NYSC fare, RwandAir paying the NCAA NGN 15 million fine in full, and Air Peace announcing a February 2027 Guangzhou relaunch. FCCPC festive fare summons in headlines was the November summons resurfacing, not a new action."
+  },
+  {
+   "date": "2026-12-23",
+   "section": "competitors",
+   "added": "2026-12-23",
+   "text": "United Nigeria signed an NYSC memorandum on 22 Dec for NGN 80,000 corps member airfares. Air Peace Guangzhou non-stop relaunch announced for February 2027, exact date not yet given."
+  },
+  {
+   "date": "2026-12-23",
+   "section": "fleet",
+   "added": "2026-12-23",
+   "text": "No report found that 5N-CGA or 5N-CFY has started passenger service at 23 Dec. Both stay in the pipeline."
+  },
+  {
+   "date": "2026-12-23",
+   "section": "delays",
+   "added": "2026-12-23",
+   "text": "No NCAA September to November delays table found as of 23 Dec. August 2026 remains the latest."
+  },
+  {
+   "date": "2026-12-23",
+   "section": "fuel",
+   "added": "2026-12-23",
+   "text": "No new airline paid Jet A1 reading found. Lagos remains about NGN 1,800 a litre from 10 Dec, with the Lagos depot average at NGN 1,470 on 16 Dec."
+  },
+  {
+   "date": "2026-12-23",
+   "section": "fleet",
+   "added": "2026-12-23",
+   "text": "Timetable checked for Wednesday 23 Dec. Jos, Benin City and Owerri flights sampled matched listings, and Wednesday shows 40 scheduled flights. VK264 Lagos to Owerri 16:30 and VK265 return 18:10 also run Monday and Tuesday in listings, not Sunday only, and have been extended. VK217 still shows both 14:35 and 16:00 departures on 23 Dec, so the duplicate remains unresolved."
   }
  ],
  "glossary": [
@@ -1777,8 +1845,8 @@ window.DROVJ_DATA = {
   ]
  },
  "schedule": {
-  "checked": "2026-12-22",
-  "source": "Public flight status listings, checked 22 December 2026",
+  "checked": "2026-12-23",
+  "source": "Public flight status listings, checked 23 December 2026",
   "tz": "Africa/Lagos",
   "flights": [
    {
@@ -2291,7 +2359,7 @@ window.DROVJ_DATA = {
      "16:30",
      "17:30"
     ],
-    "days": "7"
+    "days": "127"
    },
    {
     "f": "VK110",
@@ -2381,7 +2449,7 @@ window.DROVJ_DATA = {
      "18:10",
      "19:10"
     ],
-    "days": "7"
+    "days": "127"
    },
    {
     "f": "VK603",
