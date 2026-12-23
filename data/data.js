@@ -806,6 +806,15 @@ window.DROVJ_DATA = {
    "url": "https://newsstand.ng/news/nysc-partners-airline-to-offer-corps-members-n80000-tickets-jafg5d",
    "added": "2026-12-23",
    "text": "The NYSC signed a memorandum with United Nigeria Airlines on 22 December providing a reduced NGN 80,000 airfare for corps members, a safety measure after 20 prospective corps members were abducted on the Owerri to Onitsha Road on 1 October. Start date, routes covered and booking method were not stated."
+  },
+  {
+   "date": "2026-12-08",
+   "scope": "nigeria",
+   "source": "Air Peace on LinkedIn",
+   "social": true,
+   "url": "https://www.linkedin.com/posts/air-peace-limited_flyairpeace-yuletideflights-christmastravel-activity-7536069793158979584-KMvH",
+   "added": "2026-12-23",
+   "text": "Air Peace introduced additional daily flights from Lagos to Port Harcourt, Owerri, Anambra and Enugu from 15 December for the festive season. No end date for the additional flights was given."
   }
  ],
  "watch": {
@@ -1324,6 +1333,26 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-23",
    "text": "Timetable checked for Wednesday 23 Dec. Jos, Benin City and Owerri flights sampled matched listings, and Wednesday shows 40 scheduled flights. VK264 Lagos to Owerri 16:30 and VK265 return 18:10 also run Monday and Tuesday in listings, not Sunday only, and have been extended. VK217 still shows both 14:35 and 16:00 departures on 23 Dec, so the duplicate remains unresolved."
+  },
+  {
+   "date": "2026-12-23",
+   "section": "news",
+   "added": "2026-12-23",
+   "text": "Headlines checked again on 23 Dec. One item promoted: Air Peace additional daily festive flights from Lagos to Port Harcourt, Owerri, Anambra and Enugu from 15 Dec. The AFRAA Free Route Airspace and ValueJet Boeing headlines added no new fact beyond items already recorded."
+  },
+  {
+   "date": "2026-12-23",
+   "section": "competitors",
+   "added": "2026-12-23",
+   "text": "Air Peace additional daily Lagos flights to Port Harcourt, Owerri, Anambra and Enugu are running for the festive season from 15 Dec, with no end date given.",
+   "source": "Air Peace on LinkedIn",
+   "url": "https://www.linkedin.com/posts/air-peace-limited_flyairpeace-yuletideflights-christmastravel-activity-7536069793158979584-KMvH"
+  },
+  {
+   "date": "2026-12-23",
+   "section": "fleet",
+   "added": "2026-12-23",
+   "text": "Timetable rechecked for Wednesday 23 Dec. Wednesday shows 40 scheduled flights, with no Accra or Banjul flight. VK260 Lagos to Owerri 07:40, VK261 return 09:30 and VK207 Abuja to Lagos 12:50 sampled matched listings. VK217 still shows both 14:35 and 16:00 departures, so the duplicate remains unresolved."
   }
  ],
  "glossary": [
