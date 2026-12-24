@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-23",
-  "baseline": "Fleet, routes and news checked 23 Dec 2026.",
+  "updated": "2026-12-24",
+  "baseline": "Fleet, routes and news checked 24 Dec 2026.",
   "schema": 2,
-  "read": "United Nigeria will sell corps members NGN 80,000 tickets under an NYSC memorandum signed on 22 December, a safety measure after the October abduction of 20 prospective corps members. RwandAir has paid the NCAA NGN 15 million damaged baggage fine in full, the highest consumer protection payment in Nigerian civil aviation history. ValueJet's two additional Boeing 737 aircraft are still not confirmed in passenger service. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
+  "read": "The NCAA said on 23 December that airlines are operating beyond the capacity of their serviceable fleets and has asked for factual reports on recent disruptions, with regulatory action to follow. United Nigeria has opened an NYSC booking form for the NGN 80,000 corps member fare, although submitting details is not a confirmed ticket. ValueJet's two additional Boeing 737 aircraft are still not confirmed in passenger service. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "lagos": 1800,
    "inland": [
@@ -73,7 +73,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "rows": [
     {
@@ -104,7 +104,7 @@ window.DROVJ_DATA = {
     }
    ],
    "notes": [
-    "Latest table published. No September to November table found as of 23 Dec 2026.",
+    "Latest table published. No September to November table found as of 24 Dec 2026.",
     "Carriers dispute NCAA flight counts."
    ],
    "source": {
@@ -114,7 +114,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "kind": "checked"
    },
    "inService": [
@@ -166,7 +166,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "kind": "checked"
    },
    "items": [
@@ -284,7 +284,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "kind": "checked"
    },
    "market": {
@@ -357,7 +357,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2026-12-23"
+    "checked": "2026-12-24"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -815,6 +815,22 @@ window.DROVJ_DATA = {
    "url": "https://www.linkedin.com/posts/air-peace-limited_flyairpeace-yuletideflights-christmastravel-activity-7536069793158979584-KMvH",
    "added": "2026-12-23",
    "text": "Air Peace introduced additional daily flights from Lagos to Port Harcourt, Owerri, Anambra and Enugu from 15 December for the festive season. No end date for the additional flights was given."
+  },
+  {
+   "date": "2026-12-23",
+   "scope": "nigeria",
+   "source": "F99 News",
+   "url": "https://f99news.com/stories/ncaa-faults-airline-capacity-planning-and-condemns-worker-assaults",
+   "added": "2026-12-24",
+   "text": "The NCAA criticised airlines on 23 December for operating beyond the capacity of their serviceable fleets, after complaints over flight disruptions, and condemned the assault of an airline worker by a passenger. The authority has asked operators for factual reports on the root causes of recent disruptions and said regulatory action will follow from the findings."
+  },
+  {
+   "date": "2026-12-23",
+   "scope": "nigeria",
+   "source": "9jaToday",
+   "url": "https://9jatoday.com/nysc-n80000-flight-fare-united-nigeria-airlines-corps-members/",
+   "added": "2026-12-24",
+   "text": "United Nigeria Airlines has added an NYSC Booking page for the NGN 80,000 corps member fare, where corps members submit travel details, state code and call-up number through an online form. The form shows no fare, seat or payment step, so submitting it is not a confirmed ticket. Eligible routes, seats and start date are still not stated."
   }
  ],
  "watch": {
@@ -853,7 +869,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CGA and 5N-CFY entry into service",
-    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 23 Dec, after the formal welcome in Lagos on 18 Dec where ValueJet received its IATA membership certificate. No confirmed date for either aircraft to start flying passengers.",
+    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 24 Dec, after the formal welcome in Lagos on 18 Dec where ValueJet received its IATA membership certificate. No confirmed date for either aircraft to start flying passengers.",
     "dial": 3
    },
    {
@@ -863,12 +879,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 23 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 24 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 23 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 24 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -1353,6 +1369,46 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-23",
    "text": "Timetable rechecked for Wednesday 23 Dec. Wednesday shows 40 scheduled flights, with no Accra or Banjul flight. VK260 Lagos to Owerri 07:40, VK261 return 09:30 and VK207 Abuja to Lagos 12:50 sampled matched listings. VK217 still shows both 14:35 and 16:00 departures, so the duplicate remains unresolved."
+  },
+  {
+   "date": "2026-12-24",
+   "section": "news",
+   "added": "2026-12-24",
+   "text": "Headlines checked to 24 Dec. Two items promoted: the NCAA faulting airline capacity planning and requesting factual reports on recent disruptions, and United Nigeria opening an NYSC booking form for the NGN 80,000 corps member fare. The Air Peace Manchester permit and Abuja to Lagos route ranking headlines added no new fact beyond items already recorded."
+  },
+  {
+   "date": "2026-12-24",
+   "section": "delays",
+   "added": "2026-12-24",
+   "text": "NCAA said on 23 Dec that airlines are operating beyond the capacity of their serviceable fleets and asked for factual reports on recent disruptions. No NCAA September to November delays table found as of 24 Dec. August 2026 remains the latest.",
+   "source": "F99 News",
+   "url": "https://f99news.com/stories/ncaa-faults-airline-capacity-planning-and-condemns-worker-assaults"
+  },
+  {
+   "date": "2026-12-24",
+   "section": "competitors",
+   "added": "2026-12-24",
+   "text": "United Nigeria NYSC booking form is open for the NGN 80,000 corps member fare. Submitting travel details is not a confirmed ticket, and routes, seats and start date are still not stated.",
+   "source": "9jaToday",
+   "url": "https://9jatoday.com/nysc-n80000-flight-fare-united-nigeria-airlines-corps-members/"
+  },
+  {
+   "date": "2026-12-24",
+   "section": "fleet",
+   "added": "2026-12-24",
+   "text": "No report found that 5N-CGA or 5N-CFY has started passenger service at 24 Dec. Both stay in the pipeline."
+  },
+  {
+   "date": "2026-12-24",
+   "section": "fuel",
+   "added": "2026-12-24",
+   "text": "No new airline paid Jet A1 reading found. Lagos remains about NGN 1,800 a litre from 10 Dec, with the Lagos depot average at NGN 1,470 on 16 Dec."
+  },
+  {
+   "date": "2026-12-24",
+   "section": "fleet",
+   "added": "2026-12-24",
+   "text": "Timetable checked for Thursday 24 Dec. Accra and Banjul rotation, VK212 and VK213 late Abuja pair, and VK200 Lagos to Abuja 06:45 sampled matched listings. Thursday shows 40 scheduled flights. VK217 still shows both 14:35 and 16:00 departures on 24 Dec, so the duplicate remains unresolved."
   }
  ],
  "glossary": [
@@ -1874,8 +1930,8 @@ window.DROVJ_DATA = {
   ]
  },
  "schedule": {
-  "checked": "2026-12-23",
-  "source": "Public flight status listings, checked 23 December 2026",
+  "checked": "2026-12-24",
+  "source": "Public flight status listings, checked 24 December 2026",
   "tz": "Africa/Lagos",
   "flights": [
    {
