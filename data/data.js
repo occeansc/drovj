@@ -831,6 +831,15 @@ window.DROVJ_DATA = {
    "url": "https://9jatoday.com/nysc-n80000-flight-fare-united-nigeria-airlines-corps-members/",
    "added": "2026-12-24",
    "text": "United Nigeria Airlines has added an NYSC Booking page for the NGN 80,000 corps member fare, where corps members submit travel details, state code and call-up number through an online form. The form shows no fare, seat or payment step, so submitting it is not a confirmed ticket. Eligible routes, seats and start date are still not stated."
+  },
+  {
+   "date": "2026-12-23",
+   "scope": "nigeria",
+   "source": "Nairametrics",
+   "via": "globalnigerianews.com",
+   "url": "https://globalnigerianews.com/index.php/2026/12/24/gov-peter-mbah-says-enugu-air-targets-us-china-routes-by-q1-2027/",
+   "added": "2026-12-24",
+   "text": "Enugu State Governor Peter Mbah said on 23 December that Enugu Air hopes to extend its international network to the United States and Guangzhou, China, before the end of the first quarter of 2027. No start dates, US city or frequency were given, and the routes still need regulatory approvals."
   }
  ],
  "watch": {
@@ -1409,6 +1418,26 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-24",
    "text": "Timetable checked for Thursday 24 Dec. Accra and Banjul rotation, VK212 and VK213 late Abuja pair, and VK200 Lagos to Abuja 06:45 sampled matched listings. Thursday shows 40 scheduled flights. VK217 still shows both 14:35 and 16:00 departures on 24 Dec, so the duplicate remains unresolved."
+  },
+  {
+   "date": "2026-12-24",
+   "section": "news",
+   "added": "2026-12-24",
+   "text": "Headlines checked again on 24 Dec. One item promoted: Enugu Air targeting United States and Guangzhou routes before the end of the first quarter of 2027. The FCCPC fare summons, Senate Najomo confirmation and NiMet weather deal headlines were older items resurfacing, already recorded, and added no new fact."
+  },
+  {
+   "date": "2026-12-24",
+   "section": "competitors",
+   "added": "2026-12-24",
+   "text": "Enugu Air is targeting United States and Guangzhou, China, routes before the end of the first quarter of 2027, per Governor Peter Mbah on 23 Dec. No start dates given.",
+   "source": "Nairametrics",
+   "url": "https://globalnigerianews.com/index.php/2026/12/24/gov-peter-mbah-says-enugu-air-targets-us-china-routes-by-q1-2027/"
+  },
+  {
+   "date": "2026-12-24",
+   "section": "fleet",
+   "added": "2026-12-24",
+   "text": "Timetable rechecked for Thursday 24 Dec. VK200 Lagos to Abuja 06:45, VK110 Lagos to Accra and Banjul rotation, VK111 return, and VK212 and VK213 late Abuja pair sampled matched listings. Thursday shows 40 scheduled flights. VK217 still shows both 14:35 and 16:00 departures on 24 Dec, so the duplicate remains unresolved."
   }
  ],
  "glossary": [
