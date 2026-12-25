@@ -4,7 +4,7 @@ window.DROVJ_DATA = {
   "updated": "2026-12-25",
   "baseline": "Fleet, routes and news checked 25 Dec 2026.",
   "schema": 2,
-  "read": "The NCAA told Bi-Courtney on 24 December to urgently fix recurring cooling failures at Lagos MMA2, citing official reports of passengers fainting in extreme heat, which Bi-Courtney denies. It said it will monitor compliance over the next couple of days. ValueJet's two additional Boeing 737 aircraft are still not confirmed in passenger service. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
+  "read": "ValueJet Boeing 737-800 5N-CGA is now operating passenger flights, seen on VK602 on 24 December and VK613 on Christmas Day, with no entry into service date announced. The NCAA is monitoring Bi-Courtney compliance over the MMA2 cooling failures it raised on 24 December. Christmas Day one-way Lagos to Owerri fares reached NGN 510,000 in a Leadership survey, with ValueJet at NGN 326,669. Jet A1 is about NGN 1,800 a litre in Lagos and the V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
@@ -140,16 +140,16 @@ window.DROVJ_DATA = {
      "qty": 1,
      "seats": 175,
      "note": "Entered service 5 Oct 2026. Single class cabin."
-    }
-   ],
-   "pipeline": [
+    },
     {
      "type": "Boeing 737-800",
      "reg": "5N-CGA",
-     "status": "arrived",
-     "note": "Landed in Lagos on 10 Dec 2026, per NewsAero report of 15 Dec. Not yet in commercial service.",
-     "flag": "Entry into service date not confirmed"
-    },
+     "qty": 1,
+     "seats": 175,
+     "note": "Landed in Lagos on 10 Dec 2026. Seen operating VK602 on 24 Dec and VK613 on 25 Dec 2026, with no entry into service date announced. Single class cabin."
+    }
+   ],
+   "pipeline": [
     {
      "type": "Boeing 737-800",
      "reg": "5N-CFY",
@@ -848,6 +848,32 @@ window.DROVJ_DATA = {
    "url": "https://businessday.ng/aviation/article/ncaa-issues-warning-on-heat-crisis-at-mma2-as-bi-courtney-dismisses-fainting-reports/",
    "added": "2026-12-25",
    "text": "The NCAA told Bi-Courtney Aviation Services on 24 December to urgently fix recurring cooling failures at Lagos MMA2, citing official reports from passengers and its personnel of people fainting in extreme heat, and said it will monitor compliance over the next couple of days. Bi-Courtney denied that any passenger fainted, saying such a case would be in its security reports, while admitting occasional air conditioning breakdowns under heavy December traffic and saying additional units are being installed."
+  },
+  {
+   "date": "2026-12-25",
+   "scope": "firm",
+   "source": "FlightAware",
+   "url": "https://www.flightaware.com/live/flight/id/5NCGA-1798197652-adhoc-3596p",
+   "added": "2026-12-25",
+   "text": "ValueJet Boeing 737-800 5N-CGA is operating passenger flights. Flight listings show it on VK602 Lagos to Calabar on 24 December and en route on VK613 Abuja to Calabar on 25 December. No entry into service date has been announced, and the other additional aircraft, 5N-CFY, has not yet been seen in commercial service."
+  },
+  {
+   "date": "2026-12-25",
+   "scope": "nigeria",
+   "source": "Leadership",
+   "via": "southeastreporters.ng",
+   "url": "https://southeastreporters.ng/christmas-airfares-south-east-510000-owerri-bus-fares/",
+   "added": "2026-12-25",
+   "text": "One-way Christmas Day fares from Lagos to Owerri reached NGN 510,000 on United Nigeria Airlines in a Leadership survey checked on 24 December for travel on 25 December. ValueJet listed Lagos to Owerri at NGN 326,669 and Lagos to Port Harcourt at NGN 250,952, below Air Peace and Enugu Air on the Owerri route. Fares were listings at the time of the checks and can change."
+  },
+  {
+   "date": "2026-12-24",
+   "scope": "nigeria",
+   "source": "Vanguard",
+   "via": "globalnigerianews.com",
+   "url": "https://globalnigerianews.com/index.php/2026/12/25/air-peace-passengers-face-hours-long-delays-on-christmas-eve/",
+   "added": "2026-12-25",
+   "text": "Air Peace passengers faced hours-long delays and repeated rescheduling across several routes, including Lagos to Enugu, on Christmas Eve. The airline apologised and attributed the disruption to unforeseen circumstances including seasonal harmattan haze reducing visibility, and appealed for patience during the Christmas travel rush."
   }
  ],
  "watch": {
@@ -885,8 +911,8 @@ window.DROVJ_DATA = {
   ],
   "open": [
    {
-    "title": "5N-CGA and 5N-CFY entry into service",
-    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 25 Dec, after the formal welcome in Lagos on 18 Dec where ValueJet received its IATA membership certificate. No confirmed date for either aircraft to start flying passengers.",
+    "title": "5N-CFY entry into service",
+    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 25 Dec. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
     "dial": 3
    },
    {
@@ -1484,6 +1510,34 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-25",
    "text": "Timetable checked for Friday 25 Dec. VK206 Lagos to Abuja 10:55, VK207 Abuja to Lagos 12:50, VK222 Lagos to Port Harcourt 11:10 and VK223 Port Harcourt to Lagos 13:25 sampled matched listings, and the VK222 and VK223 times were updated to the 11:10 and 13:25 departures shown since 21 Dec. Listings show no VK200, VK220 or VK260 departure on Christmas Day, so the Friday pattern of 41 scheduled flights is not confirmed as the Christmas Day service. VK217 still shows both 14:35 and 16:00 departures on 24 Dec, so the duplicate remains unresolved."
+  },
+  {
+   "date": "2026-12-25",
+   "section": "news",
+   "added": "2026-12-25",
+   "text": "Headlines checked again on 25 Dec. Three items promoted: 5N-CGA seen operating passenger flights, Christmas Day airfares in the Leadership survey, and Air Peace Christmas Eve delays. The NYSC fare, MMA2 cooling and ValueJet Boeing and IATA headlines were repeats of items already recorded, and the Ibom Air profit headline was the November 2026 results resurfacing."
+  },
+  {
+   "date": "2026-12-25",
+   "section": "fleet",
+   "added": "2026-12-25",
+   "text": "5N-CGA moved from pipeline to in service. Flight listings show it operating VK602 Lagos to Calabar on 24 Dec and en route on VK613 Abuja to Calabar on 25 Dec. No entry into service date announced. 5N-CFY has not yet been seen in commercial service and stays in the pipeline, so the awaiting verification item now covers 5N-CFY only.",
+   "source": "FlightAware",
+   "url": "https://www.flightaware.com/live/flight/id/5NCGA-1798197652-adhoc-3596p"
+  },
+  {
+   "date": "2026-12-25",
+   "section": "competitors",
+   "added": "2026-12-25",
+   "text": "Christmas Day one-way Lagos to Owerri fares reached NGN 510,000 on United Nigeria in a Leadership survey, with ValueJet at NGN 326,669. Air Peace passengers faced hours-long Christmas Eve delays, which the airline attributed to harmattan haze.",
+   "source": "Leadership",
+   "url": "https://southeastreporters.ng/christmas-airfares-south-east-510000-owerri-bus-fares/"
+  },
+  {
+   "date": "2026-12-25",
+   "section": "fleet",
+   "added": "2026-12-25",
+   "text": "Timetable rechecked for Friday 25 Dec. VK206 10:55, VK222 11:10 and VK207 12:50 sampled matched listings, and VK262 Lagos to Owerri was listed at 11:30 on Christmas Day rather than the Friday pattern time of 15:15, so the Friday pattern of 41 scheduled flights is not confirmed as the Christmas Day service. The Calabar rotation VK602, VK612, VK613 and VK603 was corrected to Monday to Thursday and Sunday, from listings on 20 to 24 Dec. VK217 duplicate departure times on 24 Dec remain unresolved."
   }
  ],
  "glossary": [
@@ -2417,7 +2471,7 @@ window.DROVJ_DATA = {
      "09:00",
      "10:15"
     ],
-    "days": "17"
+    "days": "12347"
    },
    {
     "f": "VK355",
@@ -2447,7 +2501,7 @@ window.DROVJ_DATA = {
      "10:55",
      "12:10"
     ],
-    "days": "17"
+    "days": "12347"
    },
    {
     "f": "VK354",
@@ -2607,7 +2661,7 @@ window.DROVJ_DATA = {
      "14:40",
      "15:50"
     ],
-    "days": "7"
+    "days": "12347"
    },
    {
     "f": "VK613",
@@ -2617,7 +2671,7 @@ window.DROVJ_DATA = {
      "12:50",
      "14:00"
     ],
-    "days": "17"
+    "days": "12347"
    }
   ]
  }
