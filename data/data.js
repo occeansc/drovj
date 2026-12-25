@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-24",
-  "baseline": "Fleet, routes and news checked 24 Dec 2026.",
+  "updated": "2026-12-25",
+  "baseline": "Fleet, routes and news checked 25 Dec 2026.",
   "schema": 2,
-  "read": "The NCAA said on 23 December that airlines are operating beyond the capacity of their serviceable fleets and has asked for factual reports on recent disruptions, with regulatory action to follow. United Nigeria has opened an NYSC booking form for the NGN 80,000 corps member fare, although submitting details is not a confirmed ticket. ValueJet's two additional Boeing 737 aircraft are still not confirmed in passenger service. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
+  "read": "The NCAA told Bi-Courtney on 24 December to urgently fix recurring cooling failures at Lagos MMA2, citing official reports of passengers fainting in extreme heat, which Bi-Courtney denies. It said it will monitor compliance over the next couple of days. ValueJet's two additional Boeing 737 aircraft are still not confirmed in passenger service. Jet A1 is about NGN 1,800 a litre in Lagos. The V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2026-12-24"
+    "checked": "2026-12-25"
    },
    "lagos": 1800,
    "inland": [
@@ -73,7 +73,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2026-12-24"
+    "checked": "2026-12-25"
    },
    "rows": [
     {
@@ -104,7 +104,7 @@ window.DROVJ_DATA = {
     }
    ],
    "notes": [
-    "Latest table published. No September to November table found as of 24 Dec 2026.",
+    "Latest table published. No September to November table found as of 25 Dec 2026.",
     "Carriers dispute NCAA flight counts."
    ],
    "source": {
@@ -114,7 +114,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "kind": "checked"
    },
    "inService": [
@@ -166,7 +166,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "kind": "checked"
    },
    "items": [
@@ -284,7 +284,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "kind": "checked"
    },
    "market": {
@@ -357,7 +357,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2026-12-24"
+    "checked": "2026-12-25"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -840,6 +840,14 @@ window.DROVJ_DATA = {
    "url": "https://globalnigerianews.com/index.php/2026/12/24/gov-peter-mbah-says-enugu-air-targets-us-china-routes-by-q1-2027/",
    "added": "2026-12-24",
    "text": "Enugu State Governor Peter Mbah said on 23 December that Enugu Air hopes to extend its international network to the United States and Guangzhou, China, before the end of the first quarter of 2027. No start dates, US city or frequency were given, and the routes still need regulatory approvals."
+  },
+  {
+   "date": "2026-12-24",
+   "scope": "nigeria",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/ncaa-issues-warning-on-heat-crisis-at-mma2-as-bi-courtney-dismisses-fainting-reports/",
+   "added": "2026-12-25",
+   "text": "The NCAA told Bi-Courtney Aviation Services on 24 December to urgently fix recurring cooling failures at Lagos MMA2, citing official reports from passengers and its personnel of people fainting in extreme heat, and said it will monitor compliance over the next couple of days. Bi-Courtney denied that any passenger fainted, saying such a case would be in its security reports, while admitting occasional air conditioning breakdowns under heavy December traffic and saying additional units are being installed."
   }
  ],
  "watch": {
@@ -878,7 +886,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CGA and 5N-CFY entry into service",
-    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 24 Dec, after the formal welcome in Lagos on 18 Dec where ValueJet received its IATA membership certificate. No confirmed date for either aircraft to start flying passengers.",
+    "text": "Both landed in Lagos, on 10 and 12 Dec 2026, and were not yet in commercial service at 25 Dec, after the formal welcome in Lagos on 18 Dec where ValueJet received its IATA membership certificate. No confirmed date for either aircraft to start flying passengers.",
     "dial": 3
    },
    {
@@ -888,12 +896,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 24 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 25 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 24 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 25 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -1438,6 +1446,44 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-24",
    "text": "Timetable rechecked for Thursday 24 Dec. VK200 Lagos to Abuja 06:45, VK110 Lagos to Accra and Banjul rotation, VK111 return, and VK212 and VK213 late Abuja pair sampled matched listings. Thursday shows 40 scheduled flights. VK217 still shows both 14:35 and 16:00 departures on 24 Dec, so the duplicate remains unresolved."
+  },
+  {
+   "date": "2026-12-25",
+   "section": "news",
+   "added": "2026-12-25",
+   "text": "Headlines checked to 25 Dec. One item promoted: the NCAA warning to Bi-Courtney over MMA2 cooling failures. The Keyamo and Atiku airfare exchange and the Enugu Air oversight commentary added no new operational fact, and the Air Peace IOSA and NYSC fare headlines were repeats of items already recorded."
+  },
+  {
+   "date": "2026-12-25",
+   "section": "industry",
+   "added": "2026-12-25",
+   "text": "NCAA told Bi-Courtney on 24 Dec to urgently fix recurring MMA2 cooling failures, citing reports of passengers fainting in extreme heat, and will monitor compliance over the next couple of days. Bi-Courtney denies any fainting was recorded and says additional air conditioning units are being installed.",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/ncaa-issues-warning-on-heat-crisis-at-mma2-as-bi-courtney-dismisses-fainting-reports/"
+  },
+  {
+   "date": "2026-12-25",
+   "section": "fleet",
+   "added": "2026-12-25",
+   "text": "No report found that 5N-CGA or 5N-CFY has started passenger service at 25 Dec. Both stay in the pipeline."
+  },
+  {
+   "date": "2026-12-25",
+   "section": "fuel",
+   "added": "2026-12-25",
+   "text": "No new airline paid Jet A1 reading found. Lagos remains about NGN 1,800 a litre from 10 Dec, with the Lagos depot average at NGN 1,470 on 16 Dec."
+  },
+  {
+   "date": "2026-12-25",
+   "section": "delays",
+   "added": "2026-12-25",
+   "text": "No NCAA September to November delays table found as of 25 Dec. August 2026 remains the latest."
+  },
+  {
+   "date": "2026-12-25",
+   "section": "fleet",
+   "added": "2026-12-25",
+   "text": "Timetable checked for Friday 25 Dec. VK206 Lagos to Abuja 10:55, VK207 Abuja to Lagos 12:50, VK222 Lagos to Port Harcourt 11:10 and VK223 Port Harcourt to Lagos 13:25 sampled matched listings, and the VK222 and VK223 times were updated to the 11:10 and 13:25 departures shown since 21 Dec. Listings show no VK200, VK220 or VK260 departure on Christmas Day, so the Friday pattern of 41 scheduled flights is not confirmed as the Christmas Day service. VK217 still shows both 14:35 and 16:00 departures on 24 Dec, so the duplicate remains unresolved."
   }
  ],
  "glossary": [
@@ -1959,8 +2005,8 @@ window.DROVJ_DATA = {
   ]
  },
  "schedule": {
-  "checked": "2026-12-24",
-  "source": "Public flight status listings, checked 24 December 2026",
+  "checked": "2026-12-25",
+  "source": "Public flight status listings, checked 25 December 2026",
   "tz": "Africa/Lagos",
   "flights": [
    {
@@ -2128,16 +2174,10 @@ window.DROVJ_DATA = {
     "o": "LOS",
     "d": "PHC",
     "t": [
-     "10:55",
-     "12:05"
+     "11:10",
+     "12:25"
     ],
-    "days": "1234567",
-    "x": {
-     "1": [
-      "11:10",
-      "12:25"
-     ]
-    }
+    "days": "1234567"
    },
    {
     "f": "VK324",
@@ -2194,16 +2234,10 @@ window.DROVJ_DATA = {
     "o": "PHC",
     "d": "LOS",
     "t": [
-     "12:45",
-     "13:55"
+     "13:25",
+     "14:35"
     ],
-    "days": "1234567",
-    "x": {
-     "1": [
-      "13:25",
-      "14:35"
-     ]
-    }
+    "days": "1234567"
    },
    {
     "f": "VK321",
