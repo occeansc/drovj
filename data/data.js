@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-25",
-  "baseline": "Fleet, routes and news checked 25 Dec 2026.",
+  "updated": "2026-12-26",
+  "baseline": "Fleet, routes and news checked 26 Dec 2026.",
   "schema": 2,
-  "read": "ValueJet Boeing 737-800 5N-CGA is now operating passenger flights, seen on VK602 on 24 December and VK613 on Christmas Day, with no entry into service date announced. The NCAA is monitoring Bi-Courtney compliance over the MMA2 cooling failures it raised on 24 December. Christmas Day one-way Lagos to Owerri fares reached NGN 510,000 in a Leadership survey, with ValueJet at NGN 326,669. Jet A1 is about NGN 1,800 a litre in Lagos and the V-Pass deadline closes on 31 December."
+  "read": "ValueJet Boeing 737-800 5N-CGA is operating passenger flights, seen on VK602 on 24 December and VK613 on Christmas Day, with 5N-CFY not yet seen in commercial service. The NCAA is monitoring Bi-Courtney compliance over the MMA2 cooling failures it raised on 24 December. Christmas Day one-way Lagos to Owerri fares reached NGN 510,000 in a Leadership survey, with ValueJet at NGN 326,669. Jet A1 is about NGN 1,800 a litre in Lagos and the V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2026-12-25"
+    "checked": "2026-12-26"
    },
    "lagos": 1800,
    "inland": [
@@ -73,7 +73,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2026-12-25"
+    "checked": "2026-12-26"
    },
    "rows": [
     {
@@ -104,7 +104,7 @@ window.DROVJ_DATA = {
     }
    ],
    "notes": [
-    "Latest table published. No September to November table found as of 25 Dec 2026.",
+    "Latest table published. No September to November table found as of 26 Dec 2026.",
     "Carriers dispute NCAA flight counts."
    ],
    "source": {
@@ -114,7 +114,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "kind": "checked"
    },
    "inService": [
@@ -166,7 +166,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "kind": "checked"
    },
    "items": [
@@ -284,7 +284,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "kind": "checked"
    },
    "market": {
@@ -357,7 +357,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2026-12-25"
+    "checked": "2026-12-26"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -874,6 +874,14 @@ window.DROVJ_DATA = {
    "url": "https://globalnigerianews.com/index.php/2026/12/25/air-peace-passengers-face-hours-long-delays-on-christmas-eve/",
    "added": "2026-12-25",
    "text": "Air Peace passengers faced hours-long delays and repeated rescheduling across several routes, including Lagos to Enugu, on Christmas Eve. The airline apologised and attributed the disruption to unforeseen circumstances including seasonal harmattan haze reducing visibility, and appealed for patience during the Christmas travel rush."
+  },
+  {
+   "date": "2026-12-08",
+   "scope": "nigeria",
+   "source": "ThisDay",
+   "url": "https://thisday.com.ng/tinubu-names-egua-to-replace-tukur-on-icao-council/",
+   "added": "2026-12-26",
+   "text": "President Bola Tinubu appointed Dr Horatius Egua as Nigeria’s Permanent Representative to the Council of the International Civil Aviation Organisation (ICAO) in Montreal, announced on 8 December with immediate effect. Egua, a former NCAA Director of Special Duties who oversaw the State Safety Programme, replaces Engr Ben Tukur, whose tenure has expired."
   }
  ],
  "watch": {
@@ -912,7 +920,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CFY entry into service",
-    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 25 Dec. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
+    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 26 Dec. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
     "dial": 3
    },
    {
@@ -922,12 +930,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 25 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 26 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 25 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 26 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -1538,6 +1546,44 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-25",
    "text": "Timetable rechecked for Friday 25 Dec. VK206 10:55, VK222 11:10 and VK207 12:50 sampled matched listings, and VK262 Lagos to Owerri was listed at 11:30 on Christmas Day rather than the Friday pattern time of 15:15, so the Friday pattern of 41 scheduled flights is not confirmed as the Christmas Day service. The Calabar rotation VK602, VK612, VK613 and VK603 was corrected to Monday to Thursday and Sunday, from listings on 20 to 24 Dec. VK217 duplicate departure times on 24 Dec remain unresolved."
+  },
+  {
+   "date": "2026-12-26",
+   "section": "news",
+   "added": "2026-12-26",
+   "text": "Headlines checked to 26 Dec. One item promoted: Dr Horatius Egua’s appointment as Nigeria’s Permanent Representative to the ICAO Council, announced on 8 Dec and resurfacing in headlines on 25 Dec. The IATA fuel margins, NYSC fare, MMA2 cooling and Air Peace Christmas Eve delay headlines were repeats of items already recorded, and the Australia aviation fuel export headline added no operational fact for Nigerian carriers."
+  },
+  {
+   "date": "2026-12-26",
+   "section": "industry",
+   "added": "2026-12-26",
+   "text": "Dr Horatius Egua was appointed Nigeria’s Permanent Representative to the ICAO Council in Montreal, announced on 8 Dec with immediate effect, replacing Engr Ben Tukur. Egua was formerly NCAA Director of Special Duties.",
+   "source": "ThisDay",
+   "url": "https://thisday.com.ng/tinubu-names-egua-to-replace-tukur-on-icao-council/"
+  },
+  {
+   "date": "2026-12-26",
+   "section": "fleet",
+   "added": "2026-12-26",
+   "text": "No report found that 5N-CFY has started passenger service at 26 Dec. It stays in the pipeline. 5N-CGA stays in service after operating VK602 on 24 Dec and VK613 on 25 Dec."
+  },
+  {
+   "date": "2026-12-26",
+   "section": "fuel",
+   "added": "2026-12-26",
+   "text": "No new airline paid Jet A1 reading found. Lagos remains about NGN 1,800 a litre from 10 Dec, with the Lagos depot average at NGN 1,470 on 16 Dec."
+  },
+  {
+   "date": "2026-12-26",
+   "section": "delays",
+   "added": "2026-12-26",
+   "text": "No NCAA September to November delays table found as of 26 Dec. August 2026 remains the latest."
+  },
+  {
+   "date": "2026-12-26",
+   "section": "fleet",
+   "added": "2026-12-26",
+   "text": "Timetable checked for Saturday 26 Dec, 32 scheduled flights. VK200 Lagos to Abuja 08:00, VK220 Lagos to Port Harcourt 08:15, VK260 Lagos to Owerri 07:40, VK201 Abuja to Lagos 10:15, VK206 Lagos to Abuja 11:40, VK221 Port Harcourt to Lagos 13:45 and VK262 Lagos to Owerri 15:15 sampled matched listings. VK207 Abuja to Lagos is listed at 12:50 on 26 Dec by Flightradar24 and at the timetable weekend time of 13:35 by another listing, so that departure time is not confirmed and the Saturday pattern is retained. VK217 duplicate departure times remain unresolved."
   }
  ],
  "glossary": [
@@ -2059,8 +2105,8 @@ window.DROVJ_DATA = {
   ]
  },
  "schedule": {
-  "checked": "2026-12-25",
-  "source": "Public flight status listings, checked 25 December 2026",
+  "checked": "2026-12-26",
+  "source": "Public flight status listings, checked 26 December 2026",
   "tz": "Africa/Lagos",
   "flights": [
    {
