@@ -1,6 +1,6 @@
 /* DROVJ, Daily Read on ValueJet. Palette: deep teal bands, warm grey paper, amber for anything not yet real. */
-@font-face{font-family:"Source Serif";font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/source-serif-4.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format("woff2")}
+@font-face{font-family:"Source Serif";font-style:normal;font-weight:200 900;font-display:optional;src:url(fonts/source-serif-4.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:optional;src:url(fonts/inter.woff2) format("woff2")}
 
 :root{
   --paper:#eef0ec;--card:#fbfbf9;--card2:#f4f6f2;--ink:#16222a;--ink2:#34444f;--muted:#586772;--line:#d8ddd5;--line2:#e5e9e2;
