@@ -1584,6 +1584,24 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-26",
    "text": "Timetable checked for Saturday 26 Dec, 32 scheduled flights. VK200 Lagos to Abuja 08:00, VK220 Lagos to Port Harcourt 08:15, VK260 Lagos to Owerri 07:40, VK201 Abuja to Lagos 10:15, VK206 Lagos to Abuja 11:40, VK221 Port Harcourt to Lagos 13:45 and VK262 Lagos to Owerri 15:15 sampled matched listings. VK207 Abuja to Lagos is listed at 12:50 on 26 Dec by Flightradar24 and at the timetable weekend time of 13:35 by another listing, so that departure time is not confirmed and the Saturday pattern is retained. VK217 duplicate departure times remain unresolved."
+  },
+  {
+   "date": "2026-12-26",
+   "section": "news",
+   "added": "2026-12-26",
+   "text": "Headlines checked again on 26 Dec. No item promoted: the Air Peace and Ibom Air check-in headline restated standing 45 minute domestic deadlines, the Keyamo aviation export and Air Peace executive headlines added no verified operational fact, and the NYSC fare, MMA2 cooling, IATA fuel and Christmas Eve delay headlines were repeats of items already recorded."
+  },
+  {
+   "date": "2026-12-26",
+   "section": "fleet",
+   "added": "2026-12-26",
+   "text": "No report found that 5N-CFY has started passenger service at 26 Dec. It stays in the pipeline, with 9 aircraft in service. No new airline paid Jet A1 reading and no NCAA September to November delays table were found."
+  },
+  {
+   "date": "2026-12-26",
+   "section": "fleet",
+   "added": "2026-12-26",
+   "text": "Timetable rechecked for Saturday 26 Dec, 36 scheduled flights. The Calabar rotation VK602 Lagos to Calabar 09:00, VK612 Calabar to Abuja 10:55, VK613 Abuja to Calabar 12:50 and VK603 Calabar to Lagos 14:40 was corrected to include Saturday, as listings show it six times a week, Monday to Thursday, Saturday and Sunday. VK264 Lagos to Owerri and VK265 Owerri to Lagos were corrected to Monday to Thursday and Sunday; a Saturday VK264 listing on 26 Dec is not added to the pattern. VK207 Abuja to Lagos is listed at 12:50 on 26 and 27 Dec, so the weekend 13:35 time was removed. VK217 duplicate departure times remain unresolved."
   }
  ],
  "glossary": [
@@ -2317,17 +2335,7 @@ window.DROVJ_DATA = {
      "12:50",
      "14:05"
     ],
-    "days": "1234567",
-    "x": {
-     "6": [
-      "13:35",
-      "14:50"
-     ],
-     "7": [
-      "13:35",
-      "14:50"
-     ]
-    }
+    "days": "1234567"
    },
    {
     "f": "VK223",
@@ -2517,7 +2525,7 @@ window.DROVJ_DATA = {
      "09:00",
      "10:15"
     ],
-    "days": "12347"
+    "days": "123467"
    },
    {
     "f": "VK355",
@@ -2547,7 +2555,7 @@ window.DROVJ_DATA = {
      "10:55",
      "12:10"
     ],
-    "days": "12347"
+    "days": "123467"
    },
    {
     "f": "VK354",
@@ -2607,7 +2615,7 @@ window.DROVJ_DATA = {
      "16:30",
      "17:30"
     ],
-    "days": "127"
+    "days": "12347"
    },
    {
     "f": "VK110",
@@ -2697,7 +2705,7 @@ window.DROVJ_DATA = {
      "18:10",
      "19:10"
     ],
-    "days": "127"
+    "days": "12347"
    },
    {
     "f": "VK603",
@@ -2707,7 +2715,7 @@ window.DROVJ_DATA = {
      "14:40",
      "15:50"
     ],
-    "days": "12347"
+    "days": "123467"
    },
    {
     "f": "VK613",
@@ -2717,7 +2725,7 @@ window.DROVJ_DATA = {
      "12:50",
      "14:00"
     ],
-    "days": "12347"
+    "days": "123467"
    }
   ]
  }
