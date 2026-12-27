@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-26",
-  "baseline": "Fleet, routes and news checked 26 Dec 2026.",
+  "updated": "2026-12-27",
+  "baseline": "Fleet, routes and news checked 27 Dec 2026.",
   "schema": 2,
-  "read": "ValueJet Boeing 737-800 5N-CGA is operating passenger flights, seen on VK602 on 24 December and VK613 on Christmas Day, with 5N-CFY not yet seen in commercial service. The NCAA is monitoring Bi-Courtney compliance over the MMA2 cooling failures it raised on 24 December. Christmas Day one-way Lagos to Owerri fares reached NGN 510,000 in a Leadership survey, with ValueJet at NGN 326,669. Jet A1 is about NGN 1,800 a litre in Lagos and the V-Pass deadline closes on 31 December."
+  "read": "ValueJet Boeing 737-800 5N-CGA is operating passenger flights, seen on VK602 on 24 December and VK613 on Christmas Day, with 5N-CFY not yet seen in commercial service. Sunday has 49 scheduled ValueJet flights, including the Accra and Banjul regional legs. The NCAA is monitoring Bi-Courtney compliance over the MMA2 cooling failures it raised on 24 December. Jet A1 is about NGN 1,800 a litre in Lagos and the V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2026-12-26"
+    "checked": "2026-12-27"
    },
    "lagos": 1800,
    "inland": [
@@ -73,7 +73,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2026-12-26"
+    "checked": "2026-12-27"
    },
    "rows": [
     {
@@ -104,7 +104,7 @@ window.DROVJ_DATA = {
     }
    ],
    "notes": [
-    "Latest table published. No September to November table found as of 26 Dec 2026.",
+    "Latest table published. No September to November table found as of 27 Dec 2026.",
     "Carriers dispute NCAA flight counts."
    ],
    "source": {
@@ -114,7 +114,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "kind": "checked"
    },
    "inService": [
@@ -166,7 +166,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "kind": "checked"
    },
    "items": [
@@ -284,7 +284,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "kind": "checked"
    },
    "market": {
@@ -357,7 +357,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2026-12-26"
+    "checked": "2026-12-27"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -920,7 +920,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CFY entry into service",
-    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 26 Dec. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
+    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 27 Dec. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
     "dial": 3
    },
    {
@@ -930,12 +930,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 26 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 27 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 26 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 27 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -1602,6 +1602,24 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-26",
    "text": "Timetable rechecked for Saturday 26 Dec, 36 scheduled flights. The Calabar rotation VK602 Lagos to Calabar 09:00, VK612 Calabar to Abuja 10:55, VK613 Abuja to Calabar 12:50 and VK603 Calabar to Lagos 14:40 was corrected to include Saturday, as listings show it six times a week, Monday to Thursday, Saturday and Sunday. VK264 Lagos to Owerri and VK265 Owerri to Lagos were corrected to Monday to Thursday and Sunday; a Saturday VK264 listing on 26 Dec is not added to the pattern. VK207 Abuja to Lagos is listed at 12:50 on 26 and 27 Dec, so the weekend 13:35 time was removed. VK217 duplicate departure times remain unresolved."
+  },
+  {
+   "date": "2026-12-27",
+   "section": "news",
+   "added": "2026-12-27",
+   "text": "Headlines checked to 27 Dec. No item promoted: the Yuletide airfare headline repeated Christmas Day fare complaints already recorded at higher surveyed levels, the NCAA refund and compensation headline restated guidance first reported on 18 Dec, and the remaining new headlines were repeats or added no operational fact for Nigerian carriers."
+  },
+  {
+   "date": "2026-12-27",
+   "section": "fleet",
+   "added": "2026-12-27",
+   "text": "No report found that 5N-CFY has started passenger service at 27 Dec. It stays in the pipeline, with 9 aircraft in service. No new airline paid Jet A1 reading and no NCAA September to November delays table were found."
+  },
+  {
+   "date": "2026-12-27",
+   "section": "fleet",
+   "added": "2026-12-27",
+   "text": "Timetable checked for Sunday 27 Dec, 49 scheduled flights. VK252 Lagos to Jos 07:30, VK600 Lagos to Calabar 08:00, VK110 Lagos to Accra 08:00 and Accra to Banjul 09:00, VK610 Calabar to Abuja 09:55, VK207 Abuja to Lagos 12:50, VK221 Port Harcourt to Lagos 13:45 and VK601 Calabar to Lagos 17:25 sampled matched listings. VK217 duplicate departure times remain unresolved."
   }
  ],
  "glossary": [
@@ -2123,8 +2141,8 @@ window.DROVJ_DATA = {
   ]
  },
  "schedule": {
-  "checked": "2026-12-26",
-  "source": "Public flight status listings, checked 26 December 2026",
+  "checked": "2026-12-27",
+  "source": "Public flight status listings, checked 27 December 2026",
   "tz": "Africa/Lagos",
   "flights": [
    {
