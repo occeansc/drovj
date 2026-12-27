@@ -1620,6 +1620,24 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-27",
    "text": "Timetable checked for Sunday 27 Dec, 49 scheduled flights. VK252 Lagos to Jos 07:30, VK600 Lagos to Calabar 08:00, VK110 Lagos to Accra 08:00 and Accra to Banjul 09:00, VK610 Calabar to Abuja 09:55, VK207 Abuja to Lagos 12:50, VK221 Port Harcourt to Lagos 13:45 and VK601 Calabar to Lagos 17:25 sampled matched listings. VK217 duplicate departure times remain unresolved."
+  },
+  {
+   "date": "2026-12-27",
+   "section": "news",
+   "added": "2026-12-27",
+   "text": "Headlines checked again on 27 Dec. No item promoted: the Leadership operating costs headline repeated cost pressures already recorded, and the other headline dated 27 Dec added no operational fact for Nigerian carriers."
+  },
+  {
+   "date": "2026-12-27",
+   "section": "fleet",
+   "added": "2026-12-27",
+   "text": "No report found that 5N-CFY has started passenger service at 27 Dec. It stays in the pipeline, with 9 aircraft in service. No new airline paid Jet A1 reading and no NCAA September to November delays table were found."
+  },
+  {
+   "date": "2026-12-27",
+   "section": "fleet",
+   "added": "2026-12-27",
+   "text": "Timetable rechecked for Sunday 27 Dec, 49 scheduled flights. VK600 Lagos to Calabar 08:00, VK261 Owerri to Lagos 09:30, VK207 Abuja to Lagos 12:50, VK221 Port Harcourt to Lagos 13:45 and VK601 Calabar to Lagos 17:25 sampled matched listings. VK217 duplicate departure times remain unresolved."
   }
  ],
  "glossary": [
