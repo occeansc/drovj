@@ -4,7 +4,7 @@ window.DROVJ_DATA = {
   "updated": "2026-12-28",
   "baseline": "Fleet, routes and news checked 28 Dec 2026.",
   "schema": 2,
-  "read": "ValueJet Boeing 737-800 5N-CGA is operating passenger flights, seen on VK602 on 24 December and VK613 on Christmas Day, with 5N-CFY not yet seen in commercial service. Monday has 42 scheduled ValueJet flights. The NCAA is monitoring Bi-Courtney compliance over the MMA2 cooling failures it raised on 24 December. Jet A1 is about NGN 1,800 a litre in Lagos and the V-Pass deadline closes on 31 December."
+  "read": "ValueJet Boeing 737-800 5N-CGA is operating passenger flights, seen on VK602 on 24 December and VK613 on Christmas Day, with 5N-CFY not yet seen in commercial service. Monday has 44 scheduled ValueJet flights. The NCAA is monitoring Bi-Courtney compliance over the MMA2 cooling failures it raised on 24 December. Jet A1 is about NGN 1,800 a litre in Lagos and the V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
@@ -1656,6 +1656,24 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-28",
    "text": "Timetable checked for Monday 28 Dec, 42 scheduled flights. VK252 Lagos to Jos 07:30, VK260 Lagos to Owerri 07:40, VK600 Lagos to Calabar 08:00, VK261 Owerri to Lagos 09:30, VK610 Calabar to Abuja 09:55, VK207 Abuja to Lagos 12:50, VK651 Owerri to Abuja 13:40, VK281 Asaba to Lagos 15:30 and VK601 Calabar to Lagos 17:25 sampled matched listings. VK217 duplicate departure times remain unresolved."
+  },
+  {
+   "date": "2026-12-28",
+   "section": "news",
+   "added": "2026-12-28",
+   "text": "Headlines checked again on 28 Dec. No item promoted: the ValueJet Boeing and IATA headline repeated the 18 Dec fleet event already recorded, the airfare headlines repeated the airline cost defence already recorded, and the shorter African flight paths headline repeated the AFRAA Free Route Airspace savings already recorded."
+  },
+  {
+   "date": "2026-12-28",
+   "section": "fleet",
+   "added": "2026-12-28",
+   "text": "No report found that 5N-CFY has started passenger service at 28 Dec. It stays in the pipeline, with 9 aircraft in service. No new airline paid Jet A1 reading and no NCAA September to November delays table were found."
+  },
+  {
+   "date": "2026-12-28",
+   "section": "fleet",
+   "added": "2026-12-28",
+   "text": "Timetable rechecked for Monday 28 Dec, 44 scheduled flights. VK262 Lagos to Owerri 15:15 and VK263 Owerri to Lagos 17:05 were corrected to include Monday, as listings show them on 21 and 28 Dec, and VK671 Benin City to Lagos was corrected to 12:25 on Monday. VK600 08:00, VK261 09:30, VK610 09:55, VK207 12:50, VK651 13:40 and VK601 17:25 sampled matched listings. VK217 still shows both 14:35 and 16:00 departures on 28 Dec, so the duplicate remains unresolved."
   }
  ],
  "glossary": [
@@ -2431,10 +2449,6 @@ window.DROVJ_DATA = {
     ],
     "days": "1234567",
     "x": {
-     "1": [
-      "12:15",
-      "13:05"
-     ],
      "7": [
       "12:15",
       "13:05"
@@ -2739,7 +2753,7 @@ window.DROVJ_DATA = {
      "15:15",
      "16:25"
     ],
-    "days": "3567"
+    "days": "13567"
    },
    {
     "f": "VK263",
@@ -2749,7 +2763,7 @@ window.DROVJ_DATA = {
      "17:05",
      "18:15"
     ],
-    "days": "3567"
+    "days": "13567"
    },
    {
     "f": "VK265",
