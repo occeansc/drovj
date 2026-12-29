@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-28",
-  "baseline": "Fleet, routes and news checked 28 Dec 2026.",
+  "updated": "2026-12-29",
+  "baseline": "Fleet, routes and news checked 29 Dec 2026.",
   "schema": 2,
-  "read": "ValueJet Boeing 737-800 5N-CGA is operating passenger flights, seen on VK602 on 24 December and VK613 on Christmas Day, with 5N-CFY not yet seen in commercial service. Monday has 44 scheduled ValueJet flights. The NCAA is monitoring Bi-Courtney compliance over the MMA2 cooling failures it raised on 24 December. Jet A1 is about NGN 1,800 a litre in Lagos and the V-Pass deadline closes on 31 December."
+  "read": "ValueJet Boeing 737-800 5N-CGA is operating passenger flights, seen on VK602 on 24 December and VK613 on Christmas Day, with 5N-CFY not yet seen in commercial service. Tuesday has 44 scheduled ValueJet flights, including the Lagos to Accra to Banjul rotation. The NCAA is monitoring Bi-Courtney compliance over the MMA2 cooling failures it raised on 24 December. Jet A1 is about NGN 1,800 a litre in Lagos and the V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
    },
    "lagos": 1800,
    "inland": [
@@ -73,7 +73,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
    },
    "rows": [
     {
@@ -104,7 +104,7 @@ window.DROVJ_DATA = {
     }
    ],
    "notes": [
-    "Latest table published. No September to November table found as of 28 Dec 2026.",
+    "Latest table published. No September to November table found as of 29 Dec 2026.",
     "Carriers dispute NCAA flight counts."
    ],
    "source": {
@@ -114,7 +114,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "kind": "checked"
    },
    "inService": [
@@ -166,7 +166,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "kind": "checked"
    },
    "items": [
@@ -284,7 +284,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "kind": "checked"
    },
    "market": {
@@ -357,7 +357,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -882,6 +882,14 @@ window.DROVJ_DATA = {
    "url": "https://thisday.com.ng/tinubu-names-egua-to-replace-tukur-on-icao-council/",
    "added": "2026-12-26",
    "text": "President Bola Tinubu appointed Dr Horatius Egua as Nigeria’s Permanent Representative to the Council of the International Civil Aviation Organisation (ICAO) in Montreal, announced on 8 December with immediate effect. Egua, a former NCAA Director of Special Duties who oversaw the State Safety Programme, replaces Engr Ben Tukur, whose tenure has expired."
+  },
+  {
+   "date": "2026-12-06",
+   "scope": "nigeria",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/umza-air-leads-ciotas-ranking-of-nigerias-top-10-airlines/",
+   "added": "2026-12-29",
+   "text": "CIOTA ranked Umza Air first in its new top 10 Nigerian airlines ranking, unveiled in Lagos on 3 December, followed in the list by Aero Contractors and ValueJet. The assessment covers operational reliability and consistency, affordability, consumer experience, customer care, service quality and punctuality."
   }
  ],
  "watch": {
@@ -920,7 +928,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CFY entry into service",
-    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 28 Dec. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
+    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 29 Dec. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
     "dial": 3
    },
    {
@@ -930,12 +938,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 28 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 29 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 28 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 29 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -1674,6 +1682,24 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-28",
    "text": "Timetable rechecked for Monday 28 Dec, 44 scheduled flights. VK262 Lagos to Owerri 15:15 and VK263 Owerri to Lagos 17:05 were corrected to include Monday, as listings show them on 21 and 28 Dec, and VK671 Benin City to Lagos was corrected to 12:25 on Monday. VK600 08:00, VK261 09:30, VK610 09:55, VK207 12:50, VK651 13:40 and VK601 17:25 sampled matched listings. VK217 still shows both 14:35 and 16:00 departures on 28 Dec, so the duplicate remains unresolved."
+  },
+  {
+   "date": "2026-12-29",
+   "section": "news",
+   "added": "2026-12-29",
+   "text": "Headlines checked to 29 Dec. One item promoted: CIOTA's top 10 Nigerian airlines ranking, unveiled on 3 Dec and resurfacing in headlines on 28 Dec, with Umza Air first and ValueJet third in the list. The Nigeria flight seats, Africa capacity, open African skies and domestic fuel intervention headlines repeated the OAG December capacity, AFRAA Free Route Airspace and 10 Dec Jet A1 items already recorded."
+  },
+  {
+   "date": "2026-12-29",
+   "section": "fleet",
+   "added": "2026-12-29",
+   "text": "No report found that 5N-CFY has started passenger service at 29 Dec. It stays in the pipeline, with 9 aircraft in service. No new airline paid Jet A1 reading and no NCAA September to November delays table were found."
+  },
+  {
+   "date": "2026-12-29",
+   "section": "fleet",
+   "added": "2026-12-29",
+   "text": "Timetable checked for Tuesday 29 Dec, 44 scheduled flights. VK200 Lagos to Abuja 06:45, VK260 Lagos to Owerri 07:40, VK600 Lagos to Calabar 08:00, VK110 Lagos to Accra 08:00, VK602 Lagos to Calabar 09:00, VK261 Owerri to Lagos 09:30, VK206 Lagos to Abuja 10:55, VK207 Abuja to Lagos 12:50, VK613 Abuja to Calabar 12:50, VK651 Owerri to Abuja 13:40, VK264 Lagos to Owerri 16:30 and VK601 Calabar to Lagos 17:25 sampled matched listings. VK217 still shows both 14:35 and 16:00 departures on 29 Dec, so the duplicate remains unresolved."
   }
  ],
  "glossary": [
@@ -2195,8 +2221,8 @@ window.DROVJ_DATA = {
   ]
  },
  "schedule": {
-  "checked": "2026-12-28",
-  "source": "Public flight status listings, checked 28 December 2026",
+  "checked": "2026-12-29",
+  "source": "Public flight status listings, checked 29 December 2026",
   "tz": "Africa/Lagos",
   "flights": [
    {
