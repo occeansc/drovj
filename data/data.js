@@ -4,7 +4,7 @@ window.DROVJ_DATA = {
   "updated": "2026-12-29",
   "baseline": "Fleet, routes and news checked 29 Dec 2026.",
   "schema": 2,
-  "read": "ValueJet Boeing 737-800 5N-CGA is operating passenger flights, seen on VK602 on 24 December and VK613 on Christmas Day, with 5N-CFY not yet seen in commercial service. Tuesday has 44 scheduled ValueJet flights, including the Lagos to Accra to Banjul rotation. The NCAA is monitoring Bi-Courtney compliance over the MMA2 cooling failures it raised on 24 December. Jet A1 is about NGN 1,800 a litre in Lagos and the V-Pass deadline closes on 31 December."
+  "read": "An XEJet Embraer ERJ-145 crashed on approach to Owerri on Monday night on a crew-only flight from Abuja, killing four of the five crew; the first officer survived and the NSIB is investigating. ValueJet has 44 scheduled flights on Tuesday, including Lagos to Accra to Banjul, with 5N-CFY not yet seen in commercial service. Jet A1 is about NGN 1,800 a litre in Lagos; the V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
@@ -890,6 +890,14 @@ window.DROVJ_DATA = {
    "url": "https://businessday.ng/aviation/article/umza-air-leads-ciotas-ranking-of-nigerias-top-10-airlines/",
    "added": "2026-12-29",
    "text": "CIOTA ranked Umza Air first in its new top 10 Nigerian airlines ranking, unveiled in Lagos on 3 December, followed in the list by Aero Contractors and ValueJet. The assessment covers operational reliability and consistency, affordability, consumer experience, customer care, service quality and punctuality."
+  },
+  {
+   "date": "2026-12-29",
+   "scope": "nigeria",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/nsib-launches-investigation-into-xejet-owerri-crash/",
+   "added": "2026-12-29",
+   "text": "The NSIB has opened an investigation into the XEJet Embraer ERJ-145 crash near Sam Mbakwe International Cargo Airport, Owerri, on Monday night, 28 December. The aircraft, 5N-BZN, was on a crew-only positioning flight from Abuja to collect passengers when it came down at Afiogu Village on approach, after landing clearance, with contact then lost. Four of the five crew died: Captain Sergiy Sharayevskyy, cabin crew Amina Abu and Goodness Victoria Uzowuihe, and flight engineer Okousun Erie-Queensley Okweriata. First Officer Benita Ndoms survived and is in hospital. The NSIB says the cause has not been established and a preliminary report is due within 30 days."
   }
  ],
  "watch": {
@@ -949,6 +957,11 @@ window.DROVJ_DATA = {
    {
     "title": "Third CRJ1000",
     "text": "Reported to be going to Aero Contractors, not confirmed.",
+    "dial": 4
+   },
+   {
+    "title": "XEJet preliminary report",
+    "text": "The NSIB investigation into the 28 Dec 2026 XEJet crash at Owerri is under way, with a preliminary report due within 30 days. The cause has not been established.",
     "dial": 4
    }
   ]
@@ -1700,6 +1713,24 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-29",
    "text": "Timetable checked for Tuesday 29 Dec, 44 scheduled flights. VK200 Lagos to Abuja 06:45, VK260 Lagos to Owerri 07:40, VK600 Lagos to Calabar 08:00, VK110 Lagos to Accra 08:00, VK602 Lagos to Calabar 09:00, VK261 Owerri to Lagos 09:30, VK206 Lagos to Abuja 10:55, VK207 Abuja to Lagos 12:50, VK613 Abuja to Calabar 12:50, VK651 Owerri to Abuja 13:40, VK264 Lagos to Owerri 16:30 and VK601 Calabar to Lagos 17:25 sampled matched listings. VK217 still shows both 14:35 and 16:00 departures on 29 Dec, so the duplicate remains unresolved."
+  },
+  {
+   "date": "2026-12-29",
+   "section": "news",
+   "added": "2026-12-29",
+   "text": "Headlines checked again on 29 Dec. One item promoted: the XEJet crash at Owerri on Monday night and the NSIB investigation. The IATA African airlines profit headline repeated the earlier 2026 forecast since superseded by the 8 Dec outlook, and the Green Africa, kerosene price and year review headlines repeated items already recorded."
+  },
+  {
+   "date": "2026-12-29",
+   "section": "fleet",
+   "added": "2026-12-29",
+   "text": "No report found that 5N-CFY has started passenger service at 29 Dec. It stays in the pipeline, with 9 aircraft in service. No new airline paid Jet A1 reading and no NCAA September to November delays table were found."
+  },
+  {
+   "date": "2026-12-29",
+   "section": "fleet",
+   "added": "2026-12-29",
+   "text": "Timetable rechecked for Tuesday 29 Dec, 44 scheduled flights. VK200 Lagos to Abuja 06:45, VK260 Lagos to Owerri 07:40, VK600 Lagos to Calabar 08:00, VK110 Lagos to Accra 08:00 and Accra to Banjul 10:00 Lagos time, VK602 Lagos to Calabar 09:00, VK207 Abuja to Lagos 12:50, VK613 Abuja to Calabar 12:50, VK651 Owerri to Abuja 13:40, VK264 Lagos to Owerri 16:30 and VK601 Calabar to Lagos 17:25 sampled matched listings. VK217 still shows both 14:35 and 16:00 departures on 29 Dec, so the duplicate remains unresolved."
   }
  ],
  "glossary": [
