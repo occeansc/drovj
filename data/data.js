@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-29",
-  "baseline": "Fleet, routes and news checked 29 Dec 2026.",
+  "updated": "2026-12-30",
+  "baseline": "Fleet, routes and news checked 30 Dec 2026.",
   "schema": 2,
-  "read": "An XEJet Embraer ERJ-145 crashed on approach to Owerri on Monday night on a crew-only flight from Abuja, killing four of the five crew; the first officer survived and the NSIB is investigating. ValueJet has 44 scheduled flights on Tuesday, including Lagos to Accra to Banjul, with 5N-CFY not yet seen in commercial service. Jet A1 is about NGN 1,800 a litre in Lagos; the V-Pass deadline closes on 31 December."
+  "read": "Investigators have recovered the flight recorders from the XEJet Embraer ERJ-145 that crashed on approach to Owerri on Monday night, and the NSIB examination is under way in Abuja. ValueJet has 46 scheduled flights on Wednesday, with 5N-CFY not yet seen in commercial service. Jet A1 is about NGN 1,800 a litre in Lagos; the V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2026-12-29"
+    "checked": "2026-12-30"
    },
    "lagos": 1800,
    "inland": [
@@ -73,7 +73,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2026-12-29"
+    "checked": "2026-12-30"
    },
    "rows": [
     {
@@ -104,7 +104,7 @@ window.DROVJ_DATA = {
     }
    ],
    "notes": [
-    "Latest table published. No September to November table found as of 29 Dec 2026.",
+    "Latest table published. No September to November table found as of 30 Dec 2026.",
     "Carriers dispute NCAA flight counts."
    ],
    "source": {
@@ -114,7 +114,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "kind": "checked"
    },
    "inService": [
@@ -166,7 +166,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "kind": "checked"
    },
    "items": [
@@ -284,7 +284,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "kind": "checked"
    },
    "market": {
@@ -357,7 +357,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2026-12-29"
+    "checked": "2026-12-30"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -898,6 +898,14 @@ window.DROVJ_DATA = {
    "url": "https://businessday.ng/aviation/article/nsib-launches-investigation-into-xejet-owerri-crash/",
    "added": "2026-12-29",
    "text": "The NSIB has opened an investigation into the XEJet Embraer ERJ-145 crash near Sam Mbakwe International Cargo Airport, Owerri, on Monday night, 28 December. The aircraft, 5N-BZN, was on a crew-only positioning flight from Abuja to collect passengers when it came down at Afiogu Village on approach, after landing clearance, with contact then lost. Four of the five crew died: Captain Sergiy Sharayevskyy, cabin crew Amina Abu and Goodness Victoria Uzowuihe, and flight engineer Okousun Erie-Queensley Okweriata. First Officer Benita Ndoms survived and is in hospital. The NSIB says the cause has not been established and a preliminary report is due within 30 days."
+  },
+  {
+   "date": "2026-12-29",
+   "scope": "nigeria",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/investigators-recover-black-box-from-xejet-crash-site-return-to-abuja-for-probe/",
+   "added": "2026-12-30",
+   "text": "Investigators have recovered the flight data recorder and cockpit voice recorder from the XEJet Embraer ERJ-145, 5N-BZN, at Afiogu Village near Owerri and taken them to the NSIB laboratory in Abuja for examination. The NCAA has warned against speculation about the cause, which has not been established, and First Officer Benita Ndoms remains in intensive care in Owerri. A preliminary report is due within 30 days."
   }
  ],
  "watch": {
@@ -936,7 +944,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CFY entry into service",
-    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 29 Dec. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
+    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 30 Dec. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
     "dial": 3
    },
    {
@@ -946,12 +954,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 29 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 30 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 29 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 30 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -961,7 +969,7 @@ window.DROVJ_DATA = {
    },
    {
     "title": "XEJet preliminary report",
-    "text": "The NSIB investigation into the 28 Dec 2026 XEJet crash at Owerri is under way, with a preliminary report due within 30 days. The cause has not been established.",
+    "text": "The NSIB investigation into the 28 Dec 2026 XEJet crash at Owerri is under way, the flight recorders have been recovered for examination in Abuja, and a preliminary report is due within 30 days. The cause has not been established.",
     "dial": 4
    }
   ]
@@ -1731,6 +1739,24 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-29",
    "text": "Timetable rechecked for Tuesday 29 Dec, 44 scheduled flights. VK200 Lagos to Abuja 06:45, VK260 Lagos to Owerri 07:40, VK600 Lagos to Calabar 08:00, VK110 Lagos to Accra 08:00 and Accra to Banjul 10:00 Lagos time, VK602 Lagos to Calabar 09:00, VK207 Abuja to Lagos 12:50, VK613 Abuja to Calabar 12:50, VK651 Owerri to Abuja 13:40, VK264 Lagos to Owerri 16:30 and VK601 Calabar to Lagos 17:25 sampled matched listings. VK217 still shows both 14:35 and 16:00 departures on 29 Dec, so the duplicate remains unresolved."
+  },
+  {
+   "date": "2026-12-30",
+   "section": "news",
+   "added": "2026-12-30",
+   "text": "Headlines checked to 30 Dec. One item promoted: recovery of the XEJet flight recorders and the NSIB examination in Abuja. The ValueJet 737NG and IATA membership, CIOTA state transport ranking, Egua ICAO appointment and XEJet condolence headlines repeated items already recorded."
+  },
+  {
+   "date": "2026-12-30",
+   "section": "fleet",
+   "added": "2026-12-30",
+   "text": "No report found that 5N-CFY has started passenger service at 30 Dec, and flight listings show no flights for it on 28 to 30 Dec. It stays in the pipeline, with 9 aircraft in service. No new airline paid Jet A1 reading and no NCAA September to November delays table were found."
+  },
+  {
+   "date": "2026-12-30",
+   "section": "fleet",
+   "added": "2026-12-30",
+   "text": "Timetable checked for Wednesday 30 Dec, 46 scheduled flights, with no Accra or Banjul legs. VK203 Abuja to Lagos 06:30, VK200 Lagos to Abuja 06:45, VK220 Lagos to Port Harcourt 07:00, VK252 Lagos to Jos 07:30, VK260 Lagos to Owerri 07:40, VK600 Lagos to Calabar 08:00 and VK207 Abuja to Lagos 12:50 sampled matched listings. VK602 and VK613 were not shown in the listings checked for 30 Dec, so their Wednesday operation could not be confirmed from listings alone. VK217 still shows both 14:35 and 16:00 departures on 30 Dec, so the duplicate remains unresolved."
   }
  ],
  "glossary": [
@@ -2252,8 +2278,8 @@ window.DROVJ_DATA = {
   ]
  },
  "schedule": {
-  "checked": "2026-12-29",
-  "source": "Public flight status listings, checked 29 December 2026",
+  "checked": "2026-12-30",
+  "source": "Public flight status listings, checked 30 December 2026",
   "tz": "Africa/Lagos",
   "flights": [
    {
