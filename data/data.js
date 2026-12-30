@@ -4,7 +4,7 @@ window.DROVJ_DATA = {
   "updated": "2026-12-30",
   "baseline": "Fleet, routes and news checked 30 Dec 2026.",
   "schema": 2,
-  "read": "Investigators have recovered the flight recorders from the XEJet Embraer ERJ-145 that crashed on approach to Owerri on Monday night, and the NSIB examination is under way in Abuja. ValueJet has 46 scheduled flights on Wednesday, with 5N-CFY not yet seen in commercial service. Jet A1 is about NGN 1,800 a litre in Lagos; the V-Pass deadline closes on 31 December."
+  "read": "First Officer Benita Ndoms, the sole survivor of Monday night's XEJet crash near Owerri, died in hospital early on Wednesday, taking the toll to all five crew, and XEJet has suspended all scheduled flights from 30 December for a safety review. ValueJet has 46 scheduled flights on Wednesday, with 5N-CFY not yet seen in commercial service. Jet A1 is about NGN 1,800 a litre in Lagos; the V-Pass deadline closes on 31 December."
  },
  "dials": {
   "fuel": {
@@ -906,6 +906,24 @@ window.DROVJ_DATA = {
    "url": "https://businessday.ng/aviation/article/investigators-recover-black-box-from-xejet-crash-site-return-to-abuja-for-probe/",
    "added": "2026-12-30",
    "text": "Investigators have recovered the flight data recorder and cockpit voice recorder from the XEJet Embraer ERJ-145, 5N-BZN, at Afiogu Village near Owerri and taken them to the NSIB laboratory in Abuja for examination. The NCAA has warned against speculation about the cause, which has not been established, and First Officer Benita Ndoms remains in intensive care in Owerri. A preliminary report is due within 30 days."
+  },
+  {
+   "date": "2026-12-30",
+   "scope": "nigeria",
+   "source": "Nairametrics",
+   "via": "globalnigerianews.com",
+   "url": "https://globalnigerianews.com/index.php/2026/12/30/owerri-crash-xejet-first-officer-dies-bringing-death-toll-to-five/",
+   "added": "2026-12-30",
+   "text": "First Officer Benita Ndoms, the sole survivor of the XEJet Embraer ERJ-145 crash near Owerri on Monday night, died at about 02:00 on Wednesday at the Federal Medical Centre, Owerri, Aviation Minister Festus Keyamo said on Channels Television. All five crew on board have now died. The NSIB investigation is under way and the cause has not been established."
+  },
+  {
+   "date": "2026-12-30",
+   "scope": "nigeria",
+   "source": "Nairametrics",
+   "via": "globalnigerianews.com",
+   "url": "https://globalnigerianews.com/index.php/2026/12/30/xejet-suspends-scheduled-flights-after-withdrawing-erj-145-crj-200-fleet/",
+   "added": "2026-12-30",
+   "text": "XEJet has suspended all scheduled flights from 30 December after voluntarily withdrawing its Embraer ERJ-145 and Bombardier CRJ-200 aircraft, which make up its scheduled fleet, for a review of its systems, processes and procedures. Group Chief Executive Emmanuel Ayuba Iza said the move was precautionary, was not a regulatory directive, and that the NCAA was consulted. No resumption date has been given; services resume only after the review and the necessary safety and regulatory clearances."
   }
  ],
  "watch": {
@@ -969,7 +987,7 @@ window.DROVJ_DATA = {
    },
    {
     "title": "XEJet preliminary report",
-    "text": "The NSIB investigation into the 28 Dec 2026 XEJet crash at Owerri is under way, the flight recorders have been recovered for examination in Abuja, and a preliminary report is due within 30 days. The cause has not been established.",
+    "text": "The NSIB investigation into the 28 Dec 2026 XEJet crash at Owerri is under way, the flight recorders have been recovered for examination in Abuja, and a preliminary report is due within 30 days. All five crew have died, including First Officer Benita Ndoms on 30 Dec, and XEJet has suspended all scheduled flights from 30 Dec pending its safety review. The cause has not been established.",
     "dial": 4
    }
   ]
@@ -1757,6 +1775,24 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-30",
    "text": "Timetable checked for Wednesday 30 Dec, 46 scheduled flights, with no Accra or Banjul legs. VK203 Abuja to Lagos 06:30, VK200 Lagos to Abuja 06:45, VK220 Lagos to Port Harcourt 07:00, VK252 Lagos to Jos 07:30, VK260 Lagos to Owerri 07:40, VK600 Lagos to Calabar 08:00 and VK207 Abuja to Lagos 12:50 sampled matched listings. VK602 and VK613 were not shown in the listings checked for 30 Dec, so their Wednesday operation could not be confirmed from listings alone. VK217 still shows both 14:35 and 16:00 departures on 30 Dec, so the duplicate remains unresolved."
+  },
+  {
+   "date": "2026-12-30",
+   "section": "news",
+   "added": "2026-12-30",
+   "text": "Headlines checked again on 30 Dec. Two items promoted: the death of First Officer Benita Ndoms, taking the XEJet toll to five, and XEJet's suspension of all scheduled flights from 30 Dec. The United Nigeria brand, NYSC fare, Air Peace IOSA and China, and Arik EFCC headlines repeated items already recorded or older stories."
+  },
+  {
+   "date": "2026-12-30",
+   "section": "fleet",
+   "added": "2026-12-30",
+   "text": "No report found that 5N-CFY has started passenger service at 30 Dec. It stays in the pipeline, with 9 aircraft in service. No new airline paid Jet A1 reading and no NCAA September to November delays table were found."
+  },
+  {
+   "date": "2026-12-30",
+   "section": "fleet",
+   "added": "2026-12-30",
+   "text": "Timetable rechecked for Wednesday 30 Dec, 46 scheduled flights, with no Accra or Banjul legs. VK200 Lagos to Abuja 06:45, VK201 Abuja to Lagos 09:00, VK206 Lagos to Abuja 10:55, VK207 Abuja to Lagos 12:50, VK600 Lagos to Calabar 08:00, VK610 Calabar to Abuja 09:55, VK611 Abuja to Calabar 15:30 and VK601 Calabar to Lagos 17:25 sampled matched listings. VK602 and VK613 were not shown in the listings checked for 30 Dec, so their Wednesday operation could not be confirmed from listings alone. VK217 still shows both 14:35 and 16:00 departures on 30 Dec, so the duplicate remains unresolved."
   }
  ],
  "glossary": [
