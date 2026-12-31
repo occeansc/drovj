@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-30",
-  "baseline": "Fleet, routes and news checked 30 Dec 2026.",
+  "updated": "2026-12-31",
+  "baseline": "Fleet, routes and news checked 31 Dec 2026.",
   "schema": 2,
-  "read": "First Officer Benita Ndoms, the sole survivor of Monday night's XEJet crash near Owerri, died in hospital early on Wednesday, taking the toll to all five crew, and XEJet has suspended all scheduled flights from 30 December for a safety review. ValueJet has 46 scheduled flights on Wednesday, with 5N-CFY not yet seen in commercial service. Jet A1 is about NGN 1,800 a litre in Lagos; the V-Pass deadline closes on 31 December."
+  "read": "United Nigeria Airlines has withdrawn an aircraft after a bird strike at Kano on Tuesday night, disrupting some flights, while XEJet remains suspended after Monday night's crash near Owerri killed all five crew. ValueJet has 46 scheduled flights on Thursday, including Lagos to Accra and Banjul, with 5N-CFY not yet seen in commercial service. Jet A1 is about NGN 1,800 a litre in Lagos; the V-Pass integration deadline closes today, 31 December."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2026-12-30"
+    "checked": "2026-12-31"
    },
    "lagos": 1800,
    "inland": [
@@ -73,7 +73,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2026-12-30"
+    "checked": "2026-12-31"
    },
    "rows": [
     {
@@ -104,7 +104,7 @@ window.DROVJ_DATA = {
     }
    ],
    "notes": [
-    "Latest table published. No September to November table found as of 30 Dec 2026.",
+    "Latest table published. No September to November table found as of 31 Dec 2026.",
     "Carriers dispute NCAA flight counts."
    ],
    "source": {
@@ -114,7 +114,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "kind": "checked"
    },
    "inService": [
@@ -166,7 +166,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "kind": "checked"
    },
    "items": [
@@ -284,7 +284,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "kind": "checked"
    },
    "market": {
@@ -357,7 +357,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2026-12-30"
+    "checked": "2026-12-31"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -924,6 +924,22 @@ window.DROVJ_DATA = {
    "url": "https://globalnigerianews.com/index.php/2026/12/30/xejet-suspends-scheduled-flights-after-withdrawing-erj-145-crj-200-fleet/",
    "added": "2026-12-30",
    "text": "XEJet has suspended all scheduled flights from 30 December after voluntarily withdrawing its Embraer ERJ-145 and Bombardier CRJ-200 aircraft, which make up its scheduled fleet, for a review of its systems, processes and procedures. Group Chief Executive Emmanuel Ayuba Iza said the move was precautionary, was not a regulatory directive, and that the NCAA was consulted. No resumption date has been given; services resume only after the review and the necessary safety and regulatory clearances."
+  },
+  {
+   "date": "2026-12-30",
+   "scope": "nigeria",
+   "source": "Punch",
+   "url": "https://punchng.com/united-nigeria-airlines-grounds-aircraft-after-bird-strike-in-kano/",
+   "added": "2026-12-31",
+   "text": "United Nigeria Airlines has withdrawn one aircraft from service for inspection and maintenance after a bird strike during flight NUA0578 at Mallam Aminu Kano International Airport at about 22:20 on 29 December, the airline said on 30 December. Some flights will be disrupted; no return to service date was given."
+  },
+  {
+   "date": "2026-12-08",
+   "scope": "nigeria",
+   "source": "BusinessDay",
+   "url": "https://businessday.ng/aviation/article/united-nigeria-airlines-activates-direct-kano-to-owerri-flights",
+   "added": "2026-12-31",
+   "text": "United Nigeria Airlines commenced direct scheduled flights between Kano and Owerri on 8 December, with a flight time of less than one hour, and activated single ticket connecting routes through Lagos and Abuja, including Ekiti to Asaba, Asaba to Kano and Enugu to Kano."
   }
  ],
  "watch": {
@@ -962,7 +978,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CFY entry into service",
-    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 30 Dec. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
+    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 31 Dec. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
     "dial": 3
    },
    {
@@ -972,12 +988,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 30 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 31 Dec 2026.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 30 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 31 Dec 2026. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -1793,6 +1809,24 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-30",
    "text": "Timetable rechecked for Wednesday 30 Dec, 46 scheduled flights, with no Accra or Banjul legs. VK200 Lagos to Abuja 06:45, VK201 Abuja to Lagos 09:00, VK206 Lagos to Abuja 10:55, VK207 Abuja to Lagos 12:50, VK600 Lagos to Calabar 08:00, VK610 Calabar to Abuja 09:55, VK611 Abuja to Calabar 15:30 and VK601 Calabar to Lagos 17:25 sampled matched listings. VK602 and VK613 were not shown in the listings checked for 30 Dec, so their Wednesday operation could not be confirmed from listings alone. VK217 still shows both 14:35 and 16:00 departures on 30 Dec, so the duplicate remains unresolved."
+  },
+  {
+   "date": "2026-12-31",
+   "section": "news",
+   "added": "2026-12-31",
+   "text": "Headlines checked to 31 Dec. Two items promoted: United Nigeria Airlines withdrawing an aircraft after the 29 Dec Kano bird strike on flight NUA0578, and its direct Kano to Owerri service commenced on 8 Dec and resurfacing in headlines on 30 Dec. The Green Africa NGN 50,000 fare, NYSC fare and XEJet suspension headlines repeated items already recorded."
+  },
+  {
+   "date": "2026-12-31",
+   "section": "fleet",
+   "added": "2026-12-31",
+   "text": "No report found that 5N-CFY has started passenger service at 31 Dec. It stays in the pipeline, with 9 aircraft in service. No new airline paid Jet A1 reading and no NCAA September to November delays table were found."
+  },
+  {
+   "date": "2026-12-31",
+   "section": "fleet",
+   "added": "2026-12-31",
+   "text": "Timetable checked for Thursday 31 Dec, 46 scheduled flights, including the Accra and Banjul legs VK110 Lagos to Accra 08:00 and Accra to Banjul 10:00, and VK111 Banjul to Accra 15:00 and Accra to Lagos 19:00. VK200 Lagos to Abuja 06:45, VK201 Abuja to Lagos 09:00, VK602 Lagos to Calabar 09:00, VK612 Calabar to Abuja 10:55, VK613 Abuja to Calabar 12:50 and VK603 Calabar to Lagos 14:40 sampled matched listings, with the Calabar rotation shown operating on Thursday. VK217 still shows both 14:35 and 16:00 departures on 31 Dec, so the duplicate remains unresolved."
   }
  ],
  "glossary": [
@@ -2314,8 +2348,8 @@ window.DROVJ_DATA = {
   ]
  },
  "schedule": {
-  "checked": "2026-12-30",
-  "source": "Public flight status listings, checked 30 December 2026",
+  "checked": "2026-12-31",
+  "source": "Public flight status listings, checked 31 December 2026",
   "tz": "Africa/Lagos",
   "flights": [
    {
