@@ -4,7 +4,7 @@ window.DROVJ_DATA = {
   "updated": "2026-12-31",
   "baseline": "Fleet, routes and news checked 31 Dec 2026.",
   "schema": 2,
-  "read": "United Nigeria Airlines has withdrawn an aircraft after a bird strike at Kano on Tuesday night, disrupting some flights, while XEJet remains suspended after Monday night's crash near Owerri killed all five crew. ValueJet has 46 scheduled flights on Thursday, including Lagos to Accra and Banjul, with 5N-CFY not yet seen in commercial service. Jet A1 is about NGN 1,800 a litre in Lagos; the V-Pass integration deadline closes today, 31 December."
+  "read": "Air Peace has withdrawn an aircraft after a bird strike on its Port Harcourt to Abuja service on Thursday, while XEJet remains suspended after Monday night's crash near Owerri killed all five crew. ValueJet has 46 scheduled flights on Thursday in the timetable, including Accra and Banjul, with 5N-CFY not yet seen in commercial service. Jet A1 is about NGN 1,800 a litre in Lagos; the V-Pass deadline closes today."
  },
  "dials": {
   "fuel": {
@@ -940,6 +940,14 @@ window.DROVJ_DATA = {
    "url": "https://businessday.ng/aviation/article/united-nigeria-airlines-activates-direct-kano-to-owerri-flights",
    "added": "2026-12-31",
    "text": "United Nigeria Airlines commenced direct scheduled flights between Kano and Owerri on 8 December, with a flight time of less than one hour, and activated single ticket connecting routes through Lagos and Abuja, including Ekiti to Asaba, Asaba to Kano and Enugu to Kano."
+  },
+  {
+   "date": "2026-12-31",
+   "scope": "nigeria",
+   "source": "Vanguard",
+   "url": "https://www.vanguardngr.com/2026/12/bird-strike-forces-air-peace-to-withdraw-aircraft-for-checks/",
+   "added": "2026-12-31",
+   "text": "Air Peace has withdrawn an aircraft from service for technical inspections and safety assessments after a bird strike involving the aircraft operating its Port Harcourt to Abuja service on Thursday, 31 December, the airline said. Another aircraft was deployed to support recovery of the service. The airline did not disclose the aircraft type, flight number or extent of damage in the statement reported."
   }
  ],
  "watch": {
@@ -1827,6 +1835,24 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-31",
    "text": "Timetable checked for Thursday 31 Dec, 46 scheduled flights, including the Accra and Banjul legs VK110 Lagos to Accra 08:00 and Accra to Banjul 10:00, and VK111 Banjul to Accra 15:00 and Accra to Lagos 19:00. VK200 Lagos to Abuja 06:45, VK201 Abuja to Lagos 09:00, VK602 Lagos to Calabar 09:00, VK612 Calabar to Abuja 10:55, VK613 Abuja to Calabar 12:50 and VK603 Calabar to Lagos 14:40 sampled matched listings, with the Calabar rotation shown operating on Thursday. VK217 still shows both 14:35 and 16:00 departures on 31 Dec, so the duplicate remains unresolved."
+  },
+  {
+   "date": "2026-12-31",
+   "section": "news",
+   "added": "2026-12-31",
+   "text": "Headlines checked again on 31 Dec. One item promoted: Air Peace withdrawing an aircraft after a bird strike on its Port Harcourt to Abuja service on Thursday. The ValueJet two additional Boeing 737 headline repeated the 18 Dec Lagos unveiling and IATA membership already recorded, and the XEJet calibration and night operations headline added no confirmed finding."
+  },
+  {
+   "date": "2026-12-31",
+   "section": "fleet",
+   "added": "2026-12-31",
+   "text": "Timetable rechecked for Thursday 31 Dec, 46 scheduled flights in the timetable, including the Accra and Banjul legs VK110 Lagos to Accra 08:00 and VK111 Banjul to Accra 14:00 local listings. VK200 Lagos to Abuja 06:45, VK201 Abuja to Lagos 09:00, VK207 Abuja to Lagos 12:50, VK600 Lagos to Calabar 08:00, VK610 Calabar to Abuja 09:55, VK611 Abuja to Calabar 15:30 and VK601 Calabar to Lagos 17:25 sampled matched listings. VK602, VK612, VK613 and VK603 were not shown in the listings checked for 31 Dec, so their Thursday operation could not be confirmed from listings alone. VK217 still shows both 14:35 and 16:00 departures on 31 Dec, so the duplicate remains unresolved."
+  },
+  {
+   "date": "2026-12-31",
+   "section": "fleet",
+   "added": "2026-12-31",
+   "text": "No report found that 5N-CFY has started passenger service at 31 Dec. It stays in the pipeline, with 9 aircraft in service. No new airline paid Jet A1 reading and no NCAA September to November delays table were found."
   }
  ],
  "glossary": [
