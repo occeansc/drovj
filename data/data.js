@@ -4,7 +4,7 @@ window.DROVJ_DATA = {
   "updated": "2027-01-01",
   "baseline": "Fleet, routes and news checked 1 Jan 2027.",
   "schema": 2,
-  "read": "VAT exemption extends to air passenger transport from today, and the V-Pass no NIN, no boarding rule takes effect for domestic flights. ValueJet has 41 scheduled flights on Friday in the timetable, with 5N-CFY not yet seen in commercial service, while New Year's Day listings show some flights retimed or not shown. Jet A1 is about NGN 1,800 a litre in Lagos, and XEJet remains suspended after Monday night's crash near Owerri."
+  "read": "VAT exemption extends to air passenger transport from today, and the V-Pass no NIN, no boarding rule takes effect for domestic flights. ValueJet has 41 scheduled flights on Friday in the timetable, with 5N-CFY not yet seen in commercial service, while New Year's Day listings show a much thinner service, with sampled afternoon and evening flights not shown. Jet A1 is about NGN 1,800 a litre in Lagos, and XEJet remains suspended after Monday night's crash near Owerri."
  },
  "dials": {
   "fuel": {
@@ -1880,6 +1880,24 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2027-01-01",
    "text": "Timetable checked for Friday 1 Jan, 41 scheduled flights in the Friday pattern, with no Accra or Banjul legs. New Year's Day listings show VK260 Lagos to Owerri at 07:40 as timetabled, with VK200 Lagos to Abuja retimed to 07:50, VK220 Lagos to Port Harcourt to 07:30 and VK201 Abuja to Lagos to 09:45. VK203, VK600, VK610, VK207, VK611, VK601 and VK217 were not shown in the listings checked for 1 Jan, so the Friday pattern is not confirmed as the New Year's Day service and is retained for normal Fridays. VK217 shows neither 14:35 nor 16:00 on 1 Jan; the duplicate on other days remains unresolved."
+  },
+  {
+   "date": "2027-01-01",
+   "section": "news",
+   "added": "2027-01-01",
+   "text": "Headlines checked again on 1 Jan. No item promoted: the Guardian 2026 year review and The Nation AMCON and Arik court piece added no new operating fact, the Daily Monitor headline was general context, and the Air Peace bird strike and XEJet solidarity headlines repeated items already recorded."
+  },
+  {
+   "date": "2027-01-01",
+   "section": "fleet",
+   "added": "2027-01-01",
+   "text": "No report found that 5N-CFY has started passenger service at 1 Jan. It stays in the pipeline, with 9 aircraft in service. No new airline paid Jet A1 reading for Lagos and no NCAA September to November delays table were found."
+  },
+  {
+   "date": "2027-01-01",
+   "section": "fleet",
+   "added": "2027-01-01",
+   "text": "Timetable rechecked for Friday 1 Jan, 41 scheduled flights in the Friday pattern, with no Accra or Banjul legs. New Year's Day listings checked in the afternoon show a much thinner service: sampled afternoon and evening flights VK216, VK226, VK611, VK214, VK217, VK227, VK601, VK215, VK212, VK213, VK262 and VK263 were not shown for 1 Jan, and VK600 and VK610 remain not shown. VK217 shows neither 14:35 nor 16:00 on 1 Jan; the duplicate on other days remains unresolved. The Friday pattern is retained for normal Fridays."
   }
  ],
  "glossary": [
