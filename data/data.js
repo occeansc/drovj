@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2026-12-31",
-  "baseline": "Fleet, routes and news checked 31 Dec 2026.",
+  "updated": "2027-01-01",
+  "baseline": "Fleet, routes and news checked 1 Jan 2027.",
   "schema": 2,
-  "read": "Air Peace has withdrawn an aircraft after a bird strike on its Port Harcourt to Abuja service on Thursday, while XEJet remains suspended after Monday night's crash near Owerri killed all five crew. ValueJet has 46 scheduled flights on Thursday in the timetable, including Accra and Banjul, with 5N-CFY not yet seen in commercial service. Jet A1 is about NGN 1,800 a litre in Lagos; the V-Pass deadline closes today."
+  "read": "VAT exemption extends to air passenger transport from today, and the V-Pass no NIN, no boarding rule takes effect for domestic flights. ValueJet has 41 scheduled flights on Friday in the timetable, with 5N-CFY not yet seen in commercial service, while New Year's Day listings show some flights retimed or not shown. Jet A1 is about NGN 1,800 a litre in Lagos, and XEJet remains suspended after Monday night's crash near Owerri."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2026-12-31"
+    "checked": "2027-01-01"
    },
    "lagos": 1800,
    "inland": [
@@ -73,7 +73,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2026-12-31"
+    "checked": "2027-01-01"
    },
    "rows": [
     {
@@ -104,7 +104,7 @@ window.DROVJ_DATA = {
     }
    ],
    "notes": [
-    "Latest table published. No September to November table found as of 31 Dec 2026.",
+    "Latest table published. No September to November table found as of 1 Jan 2027.",
     "Carriers dispute NCAA flight counts."
    ],
    "source": {
@@ -114,7 +114,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "kind": "checked"
    },
    "inService": [
@@ -166,7 +166,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "kind": "checked"
    },
    "items": [
@@ -284,7 +284,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "kind": "checked"
    },
    "market": {
@@ -357,7 +357,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2026-12-31"
+    "checked": "2027-01-01"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -948,6 +948,15 @@ window.DROVJ_DATA = {
    "url": "https://www.vanguardngr.com/2026/12/bird-strike-forces-air-peace-to-withdraw-aircraft-for-checks/",
    "added": "2026-12-31",
    "text": "Air Peace has withdrawn an aircraft from service for technical inspections and safety assessments after a bird strike involving the aircraft operating its Port Harcourt to Abuja service on Thursday, 31 December, the airline said. Another aircraft was deployed to support recovery of the service. The airline did not disclose the aircraft type, flight number or extent of damage in the statement reported."
+  },
+  {
+   "date": "2026-12-31",
+   "scope": "nigeria",
+   "source": "TheRadar",
+   "via": "Arise News",
+   "url": "https://theradar.ng/business/christmas-flights-passed-naira300000-on-five-routes-and-no-date-is-set-for-cheaper-fares",
+   "added": "2027-01-01",
+   "text": "VAT exemption extends to air passenger transport from 1 January 2027 under a new government order. The change is a tax relief for the sector, with no guarantee that airlines pass the saving on in cheaper fares."
   }
  ],
  "watch": {
@@ -986,7 +995,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CFY entry into service",
-    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 31 Dec. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
+    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 1 Jan 2027. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
     "dial": 3
    },
    {
@@ -996,12 +1005,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 31 Dec 2026.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 1 Jan 2027.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 31 Dec 2026. August 2026 is still the latest.",
+    "text": "Not found as of 1 Jan 2027. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -1853,6 +1862,24 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2026-12-31",
    "text": "No report found that 5N-CFY has started passenger service at 31 Dec. It stays in the pipeline, with 9 aircraft in service. No new airline paid Jet A1 reading and no NCAA September to November delays table were found."
+  },
+  {
+   "date": "2027-01-01",
+   "section": "news",
+   "added": "2027-01-01",
+   "text": "Headlines checked to 1 Jan. One item promoted: VAT exemption extending to air passenger transport from 1 Jan, reported on 31 Dec. The FCCPC festive fare, Egua ICAO appointment and Ethiopian Airlines and Air Peace interline headlines repeated older stories, and the Air Peace bird strike headlines repeated the item already recorded."
+  },
+  {
+   "date": "2027-01-01",
+   "section": "fleet",
+   "added": "2027-01-01",
+   "text": "No report found that 5N-CFY has started passenger service at 1 Jan, and flight listings show no flights for it. It stays in the pipeline, with 9 aircraft in service. No new airline paid Jet A1 reading for Lagos and no NCAA September to November delays table were found."
+  },
+  {
+   "date": "2027-01-01",
+   "section": "fleet",
+   "added": "2027-01-01",
+   "text": "Timetable checked for Friday 1 Jan, 41 scheduled flights in the Friday pattern, with no Accra or Banjul legs. New Year's Day listings show VK260 Lagos to Owerri at 07:40 as timetabled, with VK200 Lagos to Abuja retimed to 07:50, VK220 Lagos to Port Harcourt to 07:30 and VK201 Abuja to Lagos to 09:45. VK203, VK600, VK610, VK207, VK611, VK601 and VK217 were not shown in the listings checked for 1 Jan, so the Friday pattern is not confirmed as the New Year's Day service and is retained for normal Fridays. VK217 shows neither 14:35 nor 16:00 on 1 Jan; the duplicate on other days remains unresolved."
   }
  ],
  "glossary": [
@@ -2374,8 +2401,8 @@ window.DROVJ_DATA = {
   ]
  },
  "schedule": {
-  "checked": "2026-12-31",
-  "source": "Public flight status listings, checked 31 December 2026",
+  "checked": "2027-01-01",
+  "source": "Public flight status listings, checked 1 January 2027",
   "tz": "Africa/Lagos",
   "flights": [
    {
