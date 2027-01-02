@@ -1,17 +1,17 @@
 /* DROVJ data. Edit this file to refresh the app. Keep it valid JSON inside the assignment. */
 window.DROVJ_DATA = {
  "meta": {
-  "updated": "2027-01-01",
-  "baseline": "Fleet, routes and news checked 1 Jan 2027.",
+  "updated": "2027-01-02",
+  "baseline": "Fleet, routes and news checked 2 Jan 2027.",
   "schema": 2,
-  "read": "VAT exemption extends to air passenger transport from today, and the V-Pass no NIN, no boarding rule takes effect for domestic flights. ValueJet has 41 scheduled flights on Friday in the timetable, with 5N-CFY not yet seen in commercial service, while New Year's Day listings show a much thinner service, with sampled afternoon and evening flights not shown. Jet A1 is about NGN 1,800 a litre in Lagos, and XEJet remains suspended after Monday night's crash near Owerri."
+  "read": "United Nigeria has withdrawn three aircraft after incidents in Kano, Anambra and Benin within 72 hours, warning of disruptions on some routes. ValueJet has 36 scheduled flights on Saturday in the timetable, with VK207 retimed to 13:35 at weekends in listings and 5N-CFY not yet seen in commercial service. Jet A1 is about NGN 1,800 a litre in Lagos, VAT exemption now extends to air passenger transport, and XEJet remains suspended after Monday night's crash near Owerri."
  },
  "dials": {
   "fuel": {
    "fresh": {
     "date": "2026-12-10",
     "kind": "reading",
-    "checked": "2027-01-01"
+    "checked": "2027-01-02"
    },
    "lagos": 1800,
    "inland": [
@@ -73,7 +73,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-09-13",
     "kind": "reading",
-    "checked": "2027-01-01"
+    "checked": "2027-01-02"
    },
    "rows": [
     {
@@ -104,7 +104,7 @@ window.DROVJ_DATA = {
     }
    ],
    "notes": [
-    "Latest table published. No September to November table found as of 1 Jan 2027.",
+    "Latest table published. No September to November table found as of 2 Jan 2027.",
     "Carriers dispute NCAA flight counts."
    ],
    "source": {
@@ -114,7 +114,7 @@ window.DROVJ_DATA = {
   },
   "fleet": {
    "fresh": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "kind": "checked"
    },
    "inService": [
@@ -166,7 +166,7 @@ window.DROVJ_DATA = {
   },
   "routes": {
    "fresh": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "kind": "checked"
    },
    "items": [
@@ -284,7 +284,7 @@ window.DROVJ_DATA = {
   },
   "competitors": {
    "fresh": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "kind": "checked"
    },
    "market": {
@@ -357,7 +357,7 @@ window.DROVJ_DATA = {
    "fresh": {
     "date": "2026-12-08",
     "kind": "reading",
-    "checked": "2027-01-01"
+    "checked": "2027-01-02"
    },
    "short": "Global margins are squeezing on a record fuel bill. Africa is the fastest growing region and barely profitable.",
    "global": {
@@ -957,6 +957,14 @@ window.DROVJ_DATA = {
    "url": "https://theradar.ng/business/christmas-flights-passed-naira300000-on-five-routes-and-no-date-is-set-for-cheaper-fares",
    "added": "2027-01-01",
    "text": "VAT exemption extends to air passenger transport from 1 January 2027 under a new government order. The change is a tax relief for the sector, with no guarantee that airlines pass the saving on in cheaper fares."
+  },
+  {
+   "date": "2027-01-01",
+   "scope": "nigeria",
+   "source": "Vanguard",
+   "url": "https://www.vanguardngr.com/2027/01/passengers-face-possible-disruptions-as-united-nigeria-grounds-three-aircraft/",
+   "added": "2027-01-02",
+   "text": "United Nigeria Airlines has temporarily withdrawn three aircraft for comprehensive repairs after three incidents within 72 hours, the airline said in a travel advisory on Friday, 1 January. After the Kano bird strike on 29 December, an Airbus operating flight NUA0544 was struck by foreign object debris at Chinua Achebe International Airport, Anambra, on 31 December, damaging engine fan blades and the acoustic panel. On 1 January, flight NUA0560 was damaged on the ground at Benin Airport when its left-hand wing flap section struck another aircraft's stairway and a walkway pole, which the airline attributed to misdirection by a marshaller. The rest of the fleet continues to operate, with disruptions expected on some routes and no return to service dates given."
   }
  ],
  "watch": {
@@ -995,7 +1003,7 @@ window.DROVJ_DATA = {
   "open": [
    {
     "title": "5N-CFY entry into service",
-    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 1 Jan 2027. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
+    "text": "5N-CFY landed in Lagos on 12 Dec 2026 and has not yet been seen in commercial service at 2 Jan 2027. The other additional Boeing 737-800, 5N-CGA, was seen operating VK602 on 24 Dec and VK613 on 25 Dec, with no entry into service date announced for either aircraft.",
     "dial": 3
    },
    {
@@ -1005,12 +1013,12 @@ window.DROVJ_DATA = {
    },
    {
     "title": "Libreville, Abidjan, Douala and Monrovia",
-    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 1 Jan 2027.",
+    "text": "Announced or planned, not launched. No start dates found for Libreville, Abidjan or Douala at 2 Jan 2027.",
     "dial": 3
    },
    {
     "title": "NCAA September to November table",
-    "text": "Not found as of 1 Jan 2027. August 2026 is still the latest.",
+    "text": "Not found as of 2 Jan 2027. August 2026 is still the latest.",
     "dial": 2
    },
    {
@@ -1898,6 +1906,24 @@ window.DROVJ_DATA = {
    "section": "fleet",
    "added": "2027-01-01",
    "text": "Timetable rechecked for Friday 1 Jan, 41 scheduled flights in the Friday pattern, with no Accra or Banjul legs. New Year's Day listings checked in the afternoon show a much thinner service: sampled afternoon and evening flights VK216, VK226, VK611, VK214, VK217, VK227, VK601, VK215, VK212, VK213, VK262 and VK263 were not shown for 1 Jan, and VK600 and VK610 remain not shown. VK217 shows neither 14:35 nor 16:00 on 1 Jan; the duplicate on other days remains unresolved. The Friday pattern is retained for normal Fridays."
+  },
+  {
+   "date": "2027-01-02",
+   "section": "news",
+   "added": "2027-01-02",
+   "text": "Headlines checked to 2 Jan. One item promoted: United Nigeria withdrawing three aircraft after the Kano bird strike, foreign object debris damage in Anambra on 31 Dec and a ground incident at Benin on 1 Jan. The 2026 year reviews and Air Peace bird strike headlines repeated items already recorded."
+  },
+  {
+   "date": "2027-01-02",
+   "section": "fleet",
+   "added": "2027-01-02",
+   "text": "No report found that 5N-CFY has started passenger service at 2 Jan. It stays in the pipeline, with 9 aircraft in service. No new airline paid Jet A1 reading for Lagos and no NCAA September to November delays table were found."
+  },
+  {
+   "date": "2027-01-02",
+   "section": "fleet",
+   "added": "2027-01-02",
+   "text": "Timetable checked for Saturday 2 Jan, 36 scheduled flights in the Saturday pattern, with no Accra or Banjul legs. Listings show VK200 Lagos to Abuja at 08:00, VK220 Lagos to Port Harcourt at 08:15, VK201 Abuja to Lagos at 10:15, VK206 Lagos to Abuja at 11:40, VK214 Lagos to Abuja at 16:00, VK227 Port Harcourt to Lagos at 17:05 and VK601 Calabar to Lagos at 17:25 as timetabled. VK207 Abuja to Lagos is listed at 13:35 on Saturday and Sunday, against 12:50 on weekdays, so the weekend time is updated to 13:35 to 14:50. VK602, VK612, VK613 and VK603 were not shown in the listings checked for 2 Jan, so their Saturday operation could not be confirmed from listings alone. VK217 does not operate on Saturday; the duplicate 14:35 and 16:00 departures on weekdays remain unresolved."
   }
  ],
  "glossary": [
@@ -2419,8 +2445,8 @@ window.DROVJ_DATA = {
   ]
  },
  "schedule": {
-  "checked": "2027-01-01",
-  "source": "Public flight status listings, checked 1 January 2027",
+  "checked": "2027-01-02",
+  "source": "Public flight status listings, checked 2 January 2027",
   "tz": "Africa/Lagos",
   "flights": [
    {
@@ -2631,7 +2657,17 @@ window.DROVJ_DATA = {
      "12:50",
      "14:05"
     ],
-    "days": "1234567"
+    "days": "1234567",
+    "x": {
+     "6": [
+      "13:35",
+      "14:50"
+     ],
+     "7": [
+      "13:35",
+      "14:50"
+     ]
+    }
    },
    {
     "f": "VK223",
