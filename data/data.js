@@ -970,18 +970,6 @@ window.DROVJ_DATA = {
  "watch": {
   "dates": [
    {
-    "date": "2026-12-31",
-    "title": "V-Pass integration deadline",
-    "text": "Every Nigerian carrier must integrate passenger verification.",
-    "dial": 4
-   },
-   {
-    "date": "2027-01-01",
-    "title": "No NIN, no boarding",
-    "text": "Passengers without a NIN are not boarded from this date.",
-    "dial": 4
-   },
-   {
     "month": "2027-02",
     "title": "Air Peace Guangzhou relaunch announced start",
     "text": "Non-stop passenger and cargo services to Guangzhou announced for February 2027. No exact start date or frequency yet.",
